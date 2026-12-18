@@ -253,6 +253,7 @@ foreign-trade-site/
 │   │   └── add-navigation-footer.ts      # 仅重置 Header Menu / Footer Global（不重置其他数据）
 │   ├── scripts/
 │   │   ├── generate-block-previews.ts    # ★ 布局预览生成入口（npm run generate:previews）
+│   │   ├── patch-payload-root-layout.mjs # postinstall：为 Payload Admin 的 <body> 补 suppressHydrationWarning
 │   │   ├── preview-kit.ts                # SVG 原语、色板、图案与图标
 │   │   ├── preview-art.ts                # 汇总 89 个区块画面
 │   │   └── art/                          # 按 6 个分组拆分的预览画面绘制函数
@@ -288,6 +289,7 @@ foreign-trade-site/
 | 命令 | 说明 |
 |---|---|
 | `npm run dev` | 启动 Payload 开发服务器（`:3001`） |
+| `npm run postinstall` | `npm install` 后自动运行 `scripts/patch-payload-root-layout.mjs`：为 `@payloadcms/next` 的 Admin `<body>` 注入 `suppressHydrationWarning`（幂等），消除浏览器扩展导致的开发模式 hydration 误报 |
 | `npm run seed` | 重置并写入演示数据与管理员账号（⚠️ 清空 products / categories / testimonials / pages / media，并覆盖 Header Menu / Footer Global） |
 | `npm run generate:previews` | 按 `blockPresentation.ts` 重新生成 89 张区块布局预览 SVG |
 | `npm run generate:types` | 根据集合配置重新生成 `src/payload-types.ts` |
@@ -354,7 +356,7 @@ foreign-trade-site/
 ## 常见问题与实现说明
 
 1. **为什么固定 Payload 3.91.0？**
-   本项目验证环境为 Node 24.12；Payload ≥ 3.92 对 Node 小版本有更高要求。升级 Node 后可同步升级前后端（`@payloadcms/*` 与 `payload` 版本号必须一致）。
+   本项目验证环境为 Node 24.12；Payload ≥ 3.92 对 Node 小版本有更高要求。升级 Node 后可同步升级前后端（`@payloadcms/*` 与 `payload` 版本号必须一致）。升级后请检查 `backend/scripts/patch-payload-root-layout.mjs` 是否仍能匹配新版 `RootLayout` 的 `<body>`（见第 10 条）。
 2. **为什么双语内容多用 `xxxEn` / `xxxZh` 成对字段？**
    当前版本的 SQLite 适配器对 `localized: true` 的 `textarea` 字段序列化存在兼容问题，因此长文本统一使用 `text` 类型；数组字段（规格、特点、里程碑等）及页面区块内容采用 `xxxEn` / `xxxZh` 成对字段方案。`seed` 按 `locale: 'en'` / `'zh'` 分别写入，API 读取时返回对应语言的纯字符串。
 3. **Next 16 的语言路由为什么是 `proxy.ts`？**
@@ -371,6 +373,8 @@ foreign-trade-site/
    品牌色在 `frontend/src/app/globals.css` 的 CSS 变量中（`--navy`、`--teal`、`--accent` 等）；界面文案在 `frontend/src/messages/en.json` 与 `zh.json` 中，键名一一对应，开发模式热更新。
 9. **如何自定义顶部菜单与页脚？**
    登录后台进入 **Globals → Header Menu** / **Globals → Footer** 修改并保存，前台约 60 秒内自动生效（`fetchPayload` 的 `revalidate: 60` 缓存）；如需立即看到效果可重启前端开发服务器。站内链接填写 `/` 开头的路径（不要带 `/en`、`/zh` 前缀），外链填写完整 `https://...`。需要恢复演示菜单与页脚时运行 `cd backend; npx tsx add-navigation-footer.ts`，不会影响页面、产品与询盘数据。
+10. **后台开发模式出现 hydration 报错（`data-new-gr-c-s-check-loaded` / `data-gr-ext-installed` 等）？**
+    这是 Grammarly、翻译/密码管理等浏览器扩展在 React hydration 之前向 `<html>` / `<body>` 注入属性导致的误报，不影响生产构建与后台功能。项目已内置处理：`payload.config.ts` 开启 `admin.suppressHydrationWarning`（作用于 `<html>`）；由于 Payload 3.91 的 `RootLayout` 未把该属性传给 `<body>`，`backend/scripts/patch-payload-root-layout.mjs` 会在 `npm install`（`postinstall`）时为 `@payloadcms/next` 编译产物中的 `<body>` 补上 `suppressHydrationWarning: true`。若曾用 `npm install --ignore-scripts` 安装或升级了 Payload，请在后端目录重新运行 `npm install`（或 `node scripts/patch-payload-root-layout.mjs`）并重启 `npm run dev`；若脚本提示找不到 `<body>`，需按新版 Payload 的 `RootLayout` 调整脚本。前端 `[locale]/layout.tsx` 的 `<html>` / `<body>` 也已直接声明 `suppressHydrationWarning`。临时禁用对应扩展并刷新页面同样可以消除该报错。
 
 ---
 

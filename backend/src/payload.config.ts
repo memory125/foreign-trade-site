@@ -31,6 +31,10 @@ export default buildConfig({
     meta: {
       titleSuffix: '· NovaTrade CMS',
     },
+    // Browser extensions (Grammarly, language tools) inject attributes into
+    // <html>/<body> before hydration. Payload forwards this flag to <html>;
+    // scripts/patch-payload-root-layout.mjs (postinstall) adds it to <body> too.
+    suppressHydrationWarning: true,
   },
   collections: [
     Users,
