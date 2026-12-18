@@ -7,7 +7,14 @@ import { routing } from '@/i18n/routing'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { fetchPayload } from '@/lib/payload'
-import { pick, type Category, type Page, type SiteSettings } from '@/lib/types'
+import {
+  pick,
+  type Category,
+  type FooterSettings,
+  type NavigationSettings,
+  type Page,
+  type SiteSettings,
+} from '@/lib/types'
 
 import '../globals.css'
 
@@ -44,7 +51,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const [settings, categories, pageResponse] = await Promise.all([
+  const [settings, categories, navigation, footer, pageResponse] = await Promise.all([
     fetchPayload<SiteSettings | null>('globals/site-settings', locale, {}, null),
     fetchPayload<{ docs: Category[] }>(
       'categories',
@@ -52,6 +59,9 @@ export default async function LocaleLayout({
       { limit: 20, sort: 'sortOrder' },
       { docs: [] },
     ),
+    fetchPayload<NavigationSettings | null>('globals/navigation', locale, {}, null),
+    fetchPayload<FooterSettings | null>('globals/footer', locale, {}, null),
+    // Only used as a fallback when the Header Menu / Footer globals are not configured yet.
     fetchPayload<{ docs: Page[] }>(
       'pages',
       locale,
@@ -93,9 +103,14 @@ export default async function LocaleLayout({
         />
         <NextIntlClientProvider>
           <span id="top" />
-          <SiteHeader pages={navPages} />
+          <SiteHeader navigation={navigation} pages={navPages} />
           <main className="min-h-[60vh]">{children}</main>
-          <SiteFooter settings={settings} categories={categories.docs || []} pages={navPages} />
+          <SiteFooter
+            settings={settings}
+            categories={categories.docs || []}
+            pages={navPages}
+            footer={footer}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

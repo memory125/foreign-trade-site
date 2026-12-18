@@ -2,9 +2,9 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示。后台 **Add Layout** 抽屉为每个区块提供 **3:2 布局预览图**，按 6 个分组展示，选择区块时一眼看懂版式。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台 **Add Layout** 抽屉为每个区块提供 **3:2 布局预览图**，按 6 个分组展示，选择区块时一眼看懂版式。
 
-[界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
+[界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
 > 示例业务为虚构的工业品出口企业 **NovaTrade Industrial Co., Ltd.**。所有公司信息、产品、图片与客户评价均为演示数据，上线前请替换为真实内容。
 
@@ -30,6 +30,7 @@
 - **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块在抽屉里都有定制的 **3:2 布局预览 SVG**，支持按名称搜索过滤。
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
+- **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。
 - **产品目录与详情**：支持按分类筛选、按名称/SKU 搜索；产品详情包含规格、特点、应用场景、图片画廊与相关产品，全部在后台维护。
 - **询盘与转化闭环**：联系页表单、Inquiry form 区块、Quote wizard 报价向导、Newsletter capture 订阅模块均直接写入 CMS 的 `inquiries` 集合，后台可集中查看。
 - **组件展示页**：`/en/component-showcase`（中文 `/zh/component-showcase`）本身就是一个由 CMS 区块拼装的长页面，集中展示各区块的真实渲染效果。
@@ -91,7 +92,7 @@ npm run seed                  # 首次运行：写入演示数据并创建管理
 npm run dev                   # http://localhost:3001/admin
 ```
 
-> `npm run seed` 会清空并重建 `products` / `categories` / `testimonials` / `pages` / `media` 中的演示内容（不会删除 `inquiries` 与已有管理员）。如已有真实数据请勿重复执行。
+> `npm run seed` 会清空并重建 `products` / `categories` / `testimonials` / `pages` / `media` 中的演示内容，并写入/覆盖 **Header Menu** 与 **Footer** 两个 Global 的演示配置（不会删除 `inquiries` 与已有管理员）。如已有真实数据请勿重复执行。
 
 ### 2. 启动前端站点
 
@@ -133,6 +134,7 @@ npm run dev                   # http://localhost:3000
 | <http://localhost:3000/en/component-showcase> · `/zh/component-showcase` | 组件展示页（全部区块拼装演示） |
 | <http://localhost:3000/en/about> · `/en/contact` | 关于我们 · 联系我们 / 询盘表单 |
 | <http://localhost:3001/admin> | Payload 管理后台 |
+| <http://localhost:3001/admin/globals/navigation> · `/admin/globals/footer` | 后台自定义顶部菜单 · 页脚 |
 | <http://localhost:3001/block-previews/hero.svg> | 区块布局预览图示例（静态 SVG） |
 
 ---
@@ -148,7 +150,7 @@ npm run dev                   # http://localhost:3000
    - 顶部搜索框按区块名称实时过滤；
    - 点击卡片即添加该区块并关闭抽屉。
 4. 在页面中拖拽调整区块顺序、折叠/展开编辑字段、复制或删除区块；区块内的中英文内容通过成对的 `xxxEn` / `xxxZh` 字段分别维护。
-5. 勾选 **Show in header navigation** 后，保存后的页面会出现在前台页头与页脚导航中；点击 **Save** 后访问 `/{locale}/{slug}` 即可查看。
+5. 点击 **Save** 后访问 `/{locale}/{slug}` 即可查看。若勾选 **Show in fallback navigation**，该页面会在尚未保存 **Header Menu** / **Footer** Global 时作为回退项出现在默认页头与页脚导航中；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
 
 ### 6 个区块分组
 
@@ -183,6 +185,39 @@ npm run dev                   # http://localhost:3000
 
 ---
 
+## 自定义菜单与页脚
+
+顶部导航与页脚由两个独立的 Payload Global 管理，入口在后台左侧 **Globals → Header Menu** 与 **Globals → Footer**。保存后前台 SSR 页面最多约 60 秒（`fetchPayload` 的 `revalidate: 60`）自动更新，无需重启服务或修改代码。
+
+### 顶部菜单（Header Menu，slug `navigation`）
+
+| 配置 | 字段与说明 |
+|---|---|
+| Menu items | 菜单项列表，拖拽调整顺序。每项含 **Label (EN)**（必填）、**Label (ZH)**（留空回退英文）、**URL or path**、**Open in new tab**。 |
+| Dropdown items | 每个菜单项下的单层下拉子项，同样支持双语标签、URL 与新窗口。父项 URL 留空时只作下拉分组标题（桌面端悬停或键盘聚焦展开；移动端抽屉内分组平铺）。 |
+| Header CTA button | 页头右侧按钮：`Show CTA button` 开关、前端双语文案（留空回退 `Get a Quote` / `获取报价`）、URL（默认 `/contact`）与是否新窗口。 |
+
+- **链接规则**：以 `/` 开头的站内路径（可带查询串或 `#hash`）自动拼接当前语言前缀，例如 `/products` 在英文站输出 `/en/products`、中文站输出 `/zh/products`，`/about#team` 输出 `/en/about#team`；`https://`、`http://`、`mailto:`、`tel:`、`#anchor` 原样输出；勾选新窗口的链接自动附加 `rel="noopener noreferrer"`。后台填写字面路径即可，**不要**带 `/en` 或 `/zh` 前缀。
+- **当前页高亮**：根据当前路径自动高亮对应菜单项（含查询串/锚点链接）；下拉子项命中时父项同步高亮。下拉标题（空 URL）无链接但可键盘聚焦。
+- **清空菜单**：保存后若 `Menu items` 为空，桌面端不渲染主导航；若同时关闭 CTA，移动端也不显示菜单按钮。要恢复演示配置可运行 `npx tsx add-navigation-footer.ts`。
+
+### 页脚（Footer，slug `footer`）
+
+| 后台区块 | 字段与说明 |
+|---|---|
+| Brand & social | 品牌标语覆盖（默认读取 **Site Settings → Tagline**）；`Show social links` 控制是否显示 Site Settings 中的社交链接。 |
+| Link columns | `Columns` 自定义链接栏目（可拖拽排序），每栏含双语标题（中文留空回退英文）和多条 `Links`（双语标签、URL、新窗口）。自定义栏目排在分类与联系方式之前；删除全部栏目即不再显示自定义栏目。 |
+| Built-in sections | `Show product categories` 与分类标题（固定显示前 6 个分类，链接到 `/products?category=<slug>`）；`Show contact` 与联系方式标题（邮箱、电话、地址来自 Site Settings）；`Show newsletter` 与订阅标题/描述（英文留空回退界面文案，表单仍为演示用本地状态）。 |
+| Bottom bar | `Copyright (EN/ZH)` 支持 `{year}`、`{company}` 占位符，留空使用默认版权行（自动处理公司名末尾句点）；`Legal links` 为版权行旁的底部链接（双语标签、URL、新窗口）。 |
+
+- **栏目布局**：右侧自定义栏目与分类、联系方式按配置数量自适应：1–3 个区块并排，4 个区块自动排成 2×2（避免长邮箱/长标题被挤压换行），5 个及以上使用 3 列；移动端自动降为 1–2 列。左侧品牌区始终显示 Logo、标语与（可选的）社交按钮。
+- **未保存全局的回退**：若 `navigation` 或 `footer` 从未保存过（API 响应无 `id`），前台自动使用内置默认菜单（Home / Products / About / Contact + 勾选 **Show in fallback navigation** 的页面）和默认页脚（快速链接、分类、联系方式、订阅、社交与版权）。一旦在后台保存（即使清空全部项目），即按已保存配置渲染。
+- **恢复演示配置**：`cd backend` 后运行 `npx tsx add-navigation-footer.ts`（PowerShell 可先执行 `$env:NODE_ENV='production'`），只重置 `navigation` 与 `footer`，不会改动页面、产品、询盘或用户。
+
+前台实现位置：`frontend/src/app/[locale]/layout.tsx` 并行拉取 `globals/navigation`、`globals/footer` 并传入页头/页脚；`frontend/src/lib/site-navigation.ts` 负责双语取值、链接解析、激活态匹配与 `{token}` 模板替换；`frontend/src/components/layout/site-header.tsx`、`site-footer.tsx`、`nav-link.tsx` 负责渲染。
+
+---
+
 ## 区块目录
 
 完整目录（含 89 张预览图、slug、中文说明与英文 `alt` 描述）见 **[`docs/BLOCKS.md`](docs/BLOCKS.md)**。
@@ -208,12 +243,14 @@ foreign-trade-site/
 │   │   ├── blocks/                       # ★ 89 个页面区块定义 + blockPresentation.ts（分组与预览目录）
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
 │   │   ├── components/AutoFillLogin.tsx  # 开发模式登录页自动填充
-│   │   ├── globals/SiteSettings.ts       # 公司信息 / 数据 / 里程碑 / 联系方式（双语）
-│   │   ├── payload.config.ts             # 数据库、本地化、CORS、Admin 配置
+│   │   ├── globals/                      # 全局配置：SiteSettings / Navigation（顶部菜单）/ Footer（页脚）
+│   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 配置
 │   │   ├── payload-types.ts              # 自动生成的 TS 类型
 │   │   ├── seed.ts                       # 演示数据 + 管理员账号（sharp 生成产品图）
 │   │   ├── seed-showcase.ts              # 组件展示页数据
-│   │   └── add-showcase.ts               # 仅重建组件展示页（不重置其他数据）
+│   │   ├── seed-site-chrome.ts           # Header Menu / Footer Global 演示配置
+│   │   ├── add-showcase.ts               # 仅重建组件展示页（不重置其他数据）
+│   │   └── add-navigation-footer.ts      # 仅重置 Header Menu / Footer Global（不重置其他数据）
 │   ├── scripts/
 │   │   ├── generate-block-previews.ts    # ★ 布局预览生成入口（npm run generate:previews）
 │   │   ├── preview-kit.ts                # SVG 原语、色板、图案与图标
@@ -231,6 +268,7 @@ foreign-trade-site/
 │   │   ├── i18n/                         # next-intl 路由与请求配置
 │   │   ├── messages/{en,zh}.json         # 界面文案
 │   │   ├── lib/payload.ts                # 服务端取数 / 媒体 URL / 询盘提交
+│   │   ├── lib/site-navigation.ts        # 菜单/页脚双语取值、链接解析、激活态与模板占位符
 │   │   └── proxy.ts                      # 语言路由（Next 16 Proxy）
 │   ├── .env.example
 │   └── package.json
@@ -250,12 +288,13 @@ foreign-trade-site/
 | 命令 | 说明 |
 |---|---|
 | `npm run dev` | 启动 Payload 开发服务器（`:3001`） |
-| `npm run seed` | 重置并写入演示数据与管理员账号（⚠️ 清空 products / categories / testimonials / pages / media） |
+| `npm run seed` | 重置并写入演示数据与管理员账号（⚠️ 清空 products / categories / testimonials / pages / media，并覆盖 Header Menu / Footer Global） |
 | `npm run generate:previews` | 按 `blockPresentation.ts` 重新生成 89 张区块布局预览 SVG |
 | `npm run generate:types` | 根据集合配置重新生成 `src/payload-types.ts` |
 | `npm run generate:importmap` | 重新生成 Admin importMap（新增自定义 Admin 组件后使用） |
 | `npm run build` · `npm run start` | 生产构建 / 启动（`:3001`） |
 | `npx tsx add-showcase.ts` | 仅重建 `/en/component-showcase` 页面，不重置其他数据（PowerShell 可先 `$env:NODE_ENV='production'`） |
+| `npx tsx add-navigation-footer.ts` | 仅重置 Header Menu 与 Footer 两个 Global 为演示配置，不重置其他数据（PowerShell 可先 `$env:NODE_ENV='production'`） |
 
 ### 前端（`frontend/`）
 
@@ -330,6 +369,8 @@ foreign-trade-site/
    `withBlockPresentation()` 会对缺失元数据的区块直接报错；在 `blockPresentation.ts` 补齐目录、并在 `scripts/art/` 补充画面后运行 `npm run generate:previews` 即可。详见 [`docs/BLOCKS.md`](docs/BLOCKS.md#新增区块时如何同步预览与分组)。
 8. **如何修改品牌色与界面文案？**
    品牌色在 `frontend/src/app/globals.css` 的 CSS 变量中（`--navy`、`--teal`、`--accent` 等）；界面文案在 `frontend/src/messages/en.json` 与 `zh.json` 中，键名一一对应，开发模式热更新。
+9. **如何自定义顶部菜单与页脚？**
+   登录后台进入 **Globals → Header Menu** / **Globals → Footer** 修改并保存，前台约 60 秒内自动生效（`fetchPayload` 的 `revalidate: 60` 缓存）；如需立即看到效果可重启前端开发服务器。站内链接填写 `/` 开头的路径（不要带 `/en`、`/zh` 前缀），外链填写完整 `https://...`。需要恢复演示菜单与页脚时运行 `cd backend; npx tsx add-navigation-footer.ts`，不会影响页面、产品与询盘数据。
 
 ---
 

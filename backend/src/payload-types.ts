@@ -99,9 +99,13 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'zh') | ('en' | 'zh')[];
   globals: {
     'site-settings': SiteSetting;
+    navigation: Navigation;
+    footer: Footer;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
   };
   locale: 'en' | 'zh';
   widgets: {
@@ -2068,6 +2072,9 @@ export interface Page {
           }
       )[]
     | null;
+  /**
+   * Only used when the Header Menu global has not been configured yet. Once the menu is managed in Globals → Header Menu, add pages there instead.
+   */
   showInNavigation?: boolean | null;
   sortOrder?: number | null;
   updatedAt: string;
@@ -4505,6 +4512,165 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  /**
+   * Header navigation links. Drag to reorder. Internal paths start with "/" (e.g. /products) and are prefixed with the active locale automatically; external links start with https://. Add dropdown items to turn an item into a dropdown.
+   */
+  menuItems?:
+    | {
+        labelEn: string;
+        /**
+         * Falls back to the English label when empty.
+         */
+        labelZh?: string | null;
+        /**
+         * e.g. /products, /about#team, https://example.com, mailto:sales@example.com. Leave empty only for a dropdown group heading.
+         */
+        url?: string | null;
+        newTab?: boolean | null;
+        /**
+         * Optional one-level dropdown links shown under this item.
+         */
+        children?:
+          | {
+              labelEn: string;
+              /**
+               * Falls back to the English label when empty.
+               */
+              labelZh?: string | null;
+              /**
+               * e.g. /quality-control, /about#team, https://example.com.
+               */
+              url: string;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    showCta?: boolean | null;
+    /**
+     * Defaults to "Get a Quote" when empty.
+     */
+    labelEn?: string | null;
+    /**
+     * Defaults to "获取报价" when empty.
+     */
+    labelZh?: string | null;
+    /**
+     * Defaults to /contact when empty.
+     */
+    url?: string | null;
+    newTab?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  /**
+   * Leave empty to use the tagline from Site Settings.
+   */
+  taglineEn?: string | null;
+  taglineZh?: string | null;
+  /**
+   * Social links are managed in Site Settings → Social links.
+   */
+  showSocialLinks?: boolean | null;
+  /**
+   * Custom link columns rendered between the brand block and the built-in Categories / Contact sections. Drag to reorder; remove all columns to show none.
+   */
+  columns?:
+    | {
+        titleEn: string;
+        /**
+         * Falls back to the English heading when empty.
+         */
+        titleZh?: string | null;
+        links?:
+          | {
+              labelEn: string;
+              /**
+               * Falls back to the English label when empty.
+               */
+              labelZh?: string | null;
+              /**
+               * Internal path starting with "/" (e.g. /products, /contact) or a full URL (https://, mailto:, tel:, #anchor).
+               */
+              url: string;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lists up to 6 product categories from the Categories collection.
+   */
+  showCategories?: boolean | null;
+  /**
+   * Defaults to "Categories" when empty.
+   */
+  categoriesTitleEn?: string | null;
+  categoriesTitleZh?: string | null;
+  /**
+   * Email, phone and address come from Site Settings.
+   */
+  showContact?: boolean | null;
+  /**
+   * Defaults to "Contact" when empty.
+   */
+  contactTitleEn?: string | null;
+  contactTitleZh?: string | null;
+  showNewsletter?: boolean | null;
+  /**
+   * Defaults to "Stay in the loop" when empty.
+   */
+  newsletterTitleEn?: string | null;
+  newsletterTitleZh?: string | null;
+  newsletterDescriptionEn?: string | null;
+  newsletterDescriptionZh?: string | null;
+  /**
+   * Use {year} and {company} as placeholders, e.g. "© {year} {company} · All rights reserved." Leave empty for the default line.
+   */
+  copyrightEn?: string | null;
+  /**
+   * Same placeholders as the English version: {year} and {company}.
+   */
+  copyrightZh?: string | null;
+  /**
+   * Optional links shown next to the copyright line (e.g. Privacy Policy, Terms).
+   */
+  legalLinks?:
+    | {
+        labelEn: string;
+        /**
+         * Falls back to the English label when empty.
+         */
+        labelZh?: string | null;
+        /**
+         * Internal path starting with "/" (e.g. /products, /contact) or a full URL (https://, mailto:, tel:, #anchor).
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -4541,6 +4707,92 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         platform?: T;
         url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  menuItems?:
+    | T
+    | {
+        labelEn?: T;
+        labelZh?: T;
+        url?: T;
+        newTab?: T;
+        children?:
+          | T
+          | {
+              labelEn?: T;
+              labelZh?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        showCta?: T;
+        labelEn?: T;
+        labelZh?: T;
+        url?: T;
+        newTab?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  taglineEn?: T;
+  taglineZh?: T;
+  showSocialLinks?: T;
+  columns?:
+    | T
+    | {
+        titleEn?: T;
+        titleZh?: T;
+        links?:
+          | T
+          | {
+              labelEn?: T;
+              labelZh?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  showCategories?: T;
+  categoriesTitleEn?: T;
+  categoriesTitleZh?: T;
+  showContact?: T;
+  contactTitleEn?: T;
+  contactTitleZh?: T;
+  showNewsletter?: T;
+  newsletterTitleEn?: T;
+  newsletterTitleZh?: T;
+  newsletterDescriptionEn?: T;
+  newsletterDescriptionZh?: T;
+  copyrightEn?: T;
+  copyrightZh?: T;
+  legalLinks?:
+    | T
+    | {
+        labelEn?: T;
+        labelZh?: T;
+        url?: T;
+        newTab?: T;
         id?: T;
       };
   updatedAt?: T;

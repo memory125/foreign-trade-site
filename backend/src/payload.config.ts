@@ -12,6 +12,8 @@ import { Pages } from './collections/Pages'
 import { Products } from './collections/Products'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { Footer } from './globals/Footer'
+import { Navigation } from './globals/Navigation'
 import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -39,7 +41,7 @@ export default buildConfig({
     Inquiries,
     Testimonials,
   ],
-  globals: [SiteSettings],
+  globals: [SiteSettings, Navigation, Footer],
   editor: lexicalEditor(),
   localization: {
     defaultLocale: 'en',

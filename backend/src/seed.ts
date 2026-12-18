@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import { getPayload } from 'payload'
 import config from './payload.config'
 import { createShowcasePage } from './seed-showcase'
+import { seedSiteChrome } from './seed-site-chrome'
 
 type Locale = 'en' | 'zh'
 type L = { en: string; zh: string }
@@ -757,6 +758,9 @@ async function main() {
     await payload.updateGlobal({ slug: 'site-settings', locale: 'en', data: settingsEn })
   }
   await payload.updateGlobal({ slug: 'site-settings', locale: 'zh', data: settingsZh })
+
+  // Custom header menu and footer globals
+  await seedSiteChrome(payload)
 
   console.log('\nSeed complete.')
   process.exit(0)

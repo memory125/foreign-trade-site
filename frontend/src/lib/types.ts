@@ -88,6 +88,69 @@ export interface SiteSettings {
   socialLinks?: { platform: string; url: string }[] | null
 }
 
+/** A header menu item. When `children` is non-empty the item renders as a dropdown. */
+export interface MenuLink {
+  id?: string
+  labelEn: string
+  labelZh?: string | null
+  url?: string | null
+  newTab?: boolean | null
+  children?: MenuLink[] | null
+}
+
+export interface NavigationSettings {
+  id?: string | number | null
+  menuItems?: MenuLink[] | null
+  cta?: {
+    showCta?: boolean | null
+    labelEn?: string | null
+    labelZh?: string | null
+    url?: string | null
+    newTab?: boolean | null
+  } | null
+  updatedAt?: string | null
+  createdAt?: string | null
+}
+
+export interface FooterLink {
+  id?: string
+  labelEn: string
+  labelZh?: string | null
+  url: string
+  newTab?: boolean | null
+}
+
+export interface FooterColumn {
+  id?: string
+  titleEn: string
+  titleZh?: string | null
+  links?: FooterLink[] | null
+}
+
+export interface FooterSettings {
+  id?: string | number | null
+  taglineEn?: string | null
+  taglineZh?: string | null
+  showSocialLinks?: boolean | null
+  columns?: FooterColumn[] | null
+  showCategories?: boolean | null
+  categoriesTitleEn?: string | null
+  categoriesTitleZh?: string | null
+  showContact?: boolean | null
+  contactTitleEn?: string | null
+  contactTitleZh?: string | null
+  showNewsletter?: boolean | null
+  newsletterTitleEn?: string | null
+  newsletterTitleZh?: string | null
+  newsletterDescriptionEn?: string | null
+  newsletterDescriptionZh?: string | null
+  copyrightEn?: string | null
+  copyrightZh?: string | null
+  legalLinks?: FooterLink[] | null
+  updatedAt?: string | null
+  createdAt?: string | null
+}
+
 export interface PageBlock {
   id?: string
   blockType:

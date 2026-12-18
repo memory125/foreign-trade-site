@@ -224,7 +224,11 @@ export const Pages: CollectionConfig = {
       name: 'showInNavigation',
       type: 'checkbox',
       defaultValue: false,
-      label: 'Show in header navigation',
+      label: 'Show in fallback navigation',
+      admin: {
+        description:
+          'Only used when the Header Menu global has not been configured yet. Once the menu is managed in Globals → Header Menu, add pages there instead.',
+      },
     },
     { name: 'sortOrder', type: 'number', defaultValue: 0 },
   ],
