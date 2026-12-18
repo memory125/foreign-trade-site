@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: #ffffff;
+  --foreground: #0b1a2e;
+  --card: #ffffff;
+  --card-foreground: #0b1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #0b1a2e;
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --secondary: #eef4f5;
+  --secondary-foreground: #0b1a2e;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #0ea5e9;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0d9488;
+  --navy: #0b1a2e;
+  --teal: #14b8a6;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Reusable design helpers ---------- */
+
+.container-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-shell { padding-inline: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .container-shell { padding-inline: 3rem; }
+}
+
+.section-pad {
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-pad { padding-block: 7rem; }
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, #0ea5e9 0%, #14b8a6 45%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 60px -25px rgba(11, 26, 46, 0.25);
+}
+
+.product-frame {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #0b1a2e, #134e4a);
+}
+
+/* Image shapes for the media + text block */
+.shape-rounded { border-radius: 1.5rem; }
+.shape-square { border-radius: 0; }
+.shape-squircle { border-radius: 2.75rem; }
+.shape-circle { border-radius: 9999px; }
+.shape-arch { border-radius: 999px 999px 0 0; }
+.shape-blob { border-radius: 42% 58% 62% 38% / 52% 42% 58% 48%; }
+
+.product-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.group:hover .product-frame img {
+  transform: scale(1.06);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.reveal-up {
+  animation: reveal-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.16) translate3d(-1.5%, -1.5%, 0); }
+}
+
+.animate-kenburns {
+  animation: kenburns 18s ease-out both;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit {
+  animation: orbit-spin 56s linear infinite;
+}
+
+.animate-orbit-inner {
+  animation: orbit-spin 72s linear infinite reverse;
+}
+
+.animate-orbit-counter-outer {
+  animation: orbit-spin 56s linear infinite reverse;
+}
+
+.animate-orbit-counter-inner {
+  animation: orbit-spin 72s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-inner,
+  .animate-orbit-counter-outer,
+  .animate-orbit-counter-inner {
+    animation: none;
+  }
+}
+
+@keyframes flip-word-in {
+  from { opacity: 0; transform: translateY(0.55em); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes flip-word-out {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-0.55em); filter: blur(6px); }
+}
+
+.flip-word-in {
+  animation: flip-word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.flip-word-out {
+  animation: flip-word-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-word-in,
+  .flip-word-out {
+    animation: none;
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes route-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: route-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-draw {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+::selection {
+  background: #99f6e4;
+  color: #0b1a2e;
+}

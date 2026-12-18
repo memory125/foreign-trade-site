@@ -1,0 +1,46 @@
+import type { Block } from 'payload'
+
+export const ProductCompareBlock: Block = {
+  slug: 'product-compare',
+  labels: { singular: 'Product comparison board', plural: 'Product comparison boards' },
+  fields: [
+    { name: 'eyebrowEn', type: 'text' },
+    { name: 'eyebrowZh', type: 'text' },
+    { name: 'headingEn', type: 'text' },
+    { name: 'headingZh', type: 'text' },
+    { name: 'subheadingEn', type: 'textarea' },
+    { name: 'subheadingZh', type: 'textarea' },
+    { name: 'pickerLabelEn', type: 'text', defaultValue: 'Choose products to compare' },
+    { name: 'pickerLabelZh', type: 'text', defaultValue: '选择要对比的产品' },
+    {
+      name: 'defaultSlugs',
+      type: 'text',
+      admin: {
+        description: 'Comma-separated product slugs selected initially, e.g. cnc-milling-machine, power-module-48v',
+      },
+    },
+    { name: 'maxItems', type: 'number', defaultValue: 3, min: 2, max: 4 },
+    {
+      name: 'categorySlug',
+      type: 'text',
+      admin: { description: 'Optional: limit the picker to one product category slug' },
+    },
+    { name: 'moqLabelEn', type: 'text', defaultValue: 'MOQ' },
+    { name: 'moqLabelZh', type: 'text', defaultValue: '起订量' },
+    { name: 'leadLabelEn', type: 'text', defaultValue: 'Lead time' },
+    { name: 'leadLabelZh', type: 'text', defaultValue: '交期' },
+    { name: 'certLabelEn', type: 'text', defaultValue: 'Certifications' },
+    { name: 'certLabelZh', type: 'text', defaultValue: '认证' },
+    { name: 'categoryLabelEn', type: 'text', defaultValue: 'Category' },
+    { name: 'categoryLabelZh', type: 'text', defaultValue: '分类' },
+    { name: 'summaryLabelEn', type: 'text', defaultValue: 'Overview' },
+    { name: 'summaryLabelZh', type: 'text', defaultValue: '概览' },
+    { name: 'specsLabelEn', type: 'text', defaultValue: 'Key specifications' },
+    { name: 'specsLabelZh', type: 'text', defaultValue: '核心规格' },
+    { name: 'quoteLabelEn', type: 'text', defaultValue: 'Request quote' },
+    { name: 'quoteLabelZh', type: 'text', defaultValue: '获取报价' },
+    { name: 'viewLabelEn', type: 'text', defaultValue: 'View details' },
+    { name: 'viewLabelZh', type: 'text', defaultValue: '查看详情' },
+    { name: 'quoteHref', type: 'text', defaultValue: '/contact' },
+  ],
+}

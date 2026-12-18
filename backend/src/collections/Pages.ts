@@ -1,0 +1,231 @@
+import type { CollectionConfig } from 'payload'
+
+import { withBlockPresentation } from '../blocks/blockPresentation'
+import { AnnouncementBlock } from '../blocks/AnnouncementBlock'
+import { BeforeAfterBlock } from '../blocks/BeforeAfterBlock'
+import { BentoBlock } from '../blocks/BentoBlock'
+import { CalculatorBlock } from '../blocks/CalculatorBlock'
+import { CaseStudyBlock } from '../blocks/CaseStudyBlock'
+import { CertificatesBlock } from '../blocks/CertificatesBlock'
+import { CollageBlock } from '../blocks/CollageBlock'
+import { ContainerPlannerBlock } from '../blocks/ContainerPlannerBlock'
+import { CookieConsentBlock } from '../blocks/CookieConsentBlock'
+import { ComparisonBlock } from '../blocks/ComparisonBlock'
+import { ContactActionsBlock } from '../blocks/ContactActionsBlock'
+import { ContentBlock } from '../blocks/ContentBlock'
+import { CountdownBlock } from '../blocks/CountdownBlock'
+import { CounterBlock } from '../blocks/CounterBlock'
+import { CtaBlock } from '../blocks/CtaBlock'
+import { CtaSplitBlock } from '../blocks/CtaSplitBlock'
+import { DownloadBlock } from '../blocks/DownloadBlock'
+import { FeatureSplitBlock } from '../blocks/FeatureSplitBlock'
+import { LanguageCardsBlock } from '../blocks/LanguageCardsBlock'
+import { FaqSearchBlock } from '../blocks/FaqSearchBlock'
+import { FaqTabsBlock } from '../blocks/FaqTabsBlock'
+import { FeatureTabsBlock } from '../blocks/FeatureTabsBlock'
+import { FaqBlock } from '../blocks/FaqBlock'
+import { FeatureBlock } from '../blocks/FeatureBlock'
+import { FilterableGalleryBlock } from '../blocks/FilterableGalleryBlock'
+import { FlipCardsBlock } from '../blocks/FlipCardsBlock'
+import { GalleryBlock } from '../blocks/GalleryBlock'
+import { HeroBlock } from '../blocks/HeroBlock'
+import { ImageAccordionBlock } from '../blocks/ImageAccordionBlock'
+import { HotspotBlock } from '../blocks/HotspotBlock'
+import { HeroCarouselBlock } from '../blocks/HeroCarouselBlock'
+import { ImageHeroBlock } from '../blocks/ImageHeroBlock'
+import { ImageMarqueeBlock } from '../blocks/ImageMarqueeBlock'
+import { IndustryCardsBlock } from '../blocks/IndustryCardsBlock'
+import { InquiryFormBlock } from '../blocks/InquiryFormBlock'
+import { HorizontalShowcaseBlock } from '../blocks/HorizontalShowcaseBlock'
+import { HorizontalTimelineBlock } from '../blocks/HorizontalTimelineBlock'
+import { HoverRevealListBlock } from '../blocks/HoverRevealListBlock'
+import { IncotermsGuideBlock } from '../blocks/IncotermsGuideBlock'
+import { LogoOrbitBlock } from '../blocks/LogoOrbitBlock'
+import { ParallaxDuoBlock } from '../blocks/ParallaxDuoBlock'
+import { QuoteParallaxBlock } from '../blocks/QuoteParallaxBlock'
+import { SpecTableBlock } from '../blocks/SpecTableBlock'
+import { StackingCardsBlock } from '../blocks/StackingCardsBlock'
+import { FaqSplitBlock } from '../blocks/FaqSplitBlock'
+import { FlipWordsBlock } from '../blocks/FlipWordsBlock'
+import { ProductSpotlightBlock } from '../blocks/ProductSpotlightBlock'
+import { RadialProcessBlock } from '../blocks/RadialProcessBlock'
+import { RevealImageBlock } from '../blocks/RevealImageBlock'
+import { ScrollHighlightTextBlock } from '../blocks/ScrollHighlightTextBlock'
+import { TestimonialMarqueeBlock } from '../blocks/TestimonialMarqueeBlock'
+import { VerticalTabsBlock } from '../blocks/VerticalTabsBlock'
+import { LogoCloudBlock } from '../blocks/LogoCloudBlock'
+import { LogoStripBlock } from '../blocks/LogoStripBlock'
+import { MapBlock } from '../blocks/MapBlock'
+import { PageListBlock } from '../blocks/PageListBlock'
+import { MasonryBlock } from '../blocks/MasonryBlock'
+import { MediaTextBlock } from '../blocks/MediaTextBlock'
+import { NewsletterBlock } from '../blocks/NewsletterBlock'
+import { NewsBlock } from '../blocks/NewsBlock'
+import { PricingBlock } from '../blocks/PricingBlock'
+import { PricingToggleBlock } from '../blocks/PricingToggleBlock'
+import { Product360Block } from '../blocks/Product360Block'
+import { ProductCompareBlock } from '../blocks/ProductCompareBlock'
+import { ProductConfiguratorBlock } from '../blocks/ProductConfiguratorBlock'
+import { ProductListBlock } from '../blocks/ProductListBlock'
+import { ProgressBlock } from '../blocks/ProgressBlock'
+import { ProductBlock } from '../blocks/ProductBlock'
+import { ProductTabsBlock } from '../blocks/ProductTabsBlock'
+import { QcDashboardBlock } from '../blocks/QcDashboardBlock'
+import { QuoteBlock } from '../blocks/QuoteBlock'
+import { QuoteWizardBlock } from '../blocks/QuoteWizardBlock'
+import { ScrollRevealBlock } from '../blocks/ScrollRevealBlock'
+import { TestimonialListBlock } from '../blocks/TestimonialListBlock'
+import { SpotlightCardsBlock } from '../blocks/SpotlightCardsBlock'
+import { StatsBlock } from '../blocks/StatsBlock'
+import { TeamBlock } from '../blocks/TeamBlock'
+import { TradeMarketsBlock } from '../blocks/TradeMarketsBlock'
+import { StepsBlock } from '../blocks/StepsBlock'
+import { StickyScrollBlock } from '../blocks/StickyScrollBlock'
+import { TestimonialCarouselBlock } from '../blocks/TestimonialCarouselBlock'
+import { VideoGalleryBlock } from '../blocks/VideoGalleryBlock'
+import { TextMarqueeBlock } from '../blocks/TextMarqueeBlock'
+import { VideoBlock } from '../blocks/VideoBlock'
+import { VideoHeroBlock } from '../blocks/VideoHeroBlock'
+import { TestimonialsBlock } from '../blocks/TestimonialsBlock'
+import { TimelineBlock } from '../blocks/TimelineBlock'
+import { TimelineVerticalBlock } from '../blocks/TimelineVerticalBlock'
+import { VideoTestimonialsBlock } from '../blocks/VideoTestimonialsBlock'
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  admin: {
+    useAsTitle: 'titleEn',
+    defaultColumns: ['titleEn', 'slug', 'showInNavigation', 'sortOrder'],
+    description: 'Create custom pages from reusable content blocks.',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'titleEn', type: 'text', required: true, label: 'Title (EN)' },
+        { name: 'titleZh', type: 'text', required: true, label: 'Title (ZH)' },
+      ],
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: { description: 'URL path, e.g. quality-control (renders at /en/quality-control)' },
+    },
+    {
+      name: 'layout',
+      type: 'blocks',
+      label: { en: 'Page layout', zh: '页面内容' },
+      blocks: withBlockPresentation([
+        // Heroes & banners
+        HeroBlock,
+        HeroCarouselBlock,
+        ImageHeroBlock,
+        VideoHeroBlock,
+        CollageBlock,
+        AnnouncementBlock,
+        CountdownBlock,
+        TextMarqueeBlock,
+        FlipWordsBlock,
+        // Content & storytelling
+        ContentBlock,
+        MediaTextBlock,
+        FeatureSplitBlock,
+        FeatureBlock,
+        BentoBlock,
+        StatsBlock,
+        CounterBlock,
+        TimelineBlock,
+        TimelineVerticalBlock,
+        HorizontalTimelineBlock,
+        StepsBlock,
+        ProgressBlock,
+        RadialProcessBlock,
+        BeforeAfterBlock,
+        FeatureTabsBlock,
+        VerticalTabsBlock,
+        ScrollRevealBlock,
+        StickyScrollBlock,
+        ScrollHighlightTextBlock,
+        RevealImageBlock,
+        QuoteBlock,
+        QuoteParallaxBlock,
+        FlipCardsBlock,
+        SpotlightCardsBlock,
+        // Products & trade tools
+        ProductBlock,
+        ProductListBlock,
+        ProductTabsBlock,
+        ProductSpotlightBlock,
+        Product360Block,
+        ProductConfiguratorBlock,
+        ProductCompareBlock,
+        ContainerPlannerBlock,
+        TradeMarketsBlock,
+        QcDashboardBlock,
+        IncotermsGuideBlock,
+        SpecTableBlock,
+        ComparisonBlock,
+        PricingBlock,
+        PricingToggleBlock,
+        CalculatorBlock,
+        DownloadBlock,
+        IndustryCardsBlock,
+        // Media & galleries
+        GalleryBlock,
+        MasonryBlock,
+        FilterableGalleryBlock,
+        VideoBlock,
+        VideoGalleryBlock,
+        ImageMarqueeBlock,
+        ImageAccordionBlock,
+        HorizontalShowcaseBlock,
+        StackingCardsBlock,
+        HotspotBlock,
+        HoverRevealListBlock,
+        ParallaxDuoBlock,
+        // Social proof & company
+        TestimonialsBlock,
+        TestimonialListBlock,
+        TestimonialCarouselBlock,
+        TestimonialMarqueeBlock,
+        VideoTestimonialsBlock,
+        LogoCloudBlock,
+        LogoStripBlock,
+        LogoOrbitBlock,
+        TeamBlock,
+        NewsBlock,
+        CaseStudyBlock,
+        CertificatesBlock,
+        FaqBlock,
+        FaqTabsBlock,
+        FaqSearchBlock,
+        FaqSplitBlock,
+        // Conversion & utilities
+        CtaBlock,
+        CtaSplitBlock,
+        InquiryFormBlock,
+        QuoteWizardBlock,
+        NewsletterBlock,
+        ContactActionsBlock,
+        MapBlock,
+        PageListBlock,
+        LanguageCardsBlock,
+        CookieConsentBlock,
+      ]),
+      minRows: 1,
+    },
+    {
+      name: 'showInNavigation',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Show in header navigation',
+    },
+    { name: 'sortOrder', type: 'number', defaultValue: 0 },
+  ],
+}
