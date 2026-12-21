@@ -1,5 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
+import { enhancedArray } from '../components/admin/arrayAdmin'
+
 const linkFields = (): Field[] => [
   {
     name: 'labelEn',
@@ -72,7 +74,7 @@ export const Footer: GlobalConfig = {
       type: 'collapsible',
       label: { en: 'Link columns', zh: '链接栏目' },
       fields: [
-        {
+        enhancedArray({
           name: 'columns',
           type: 'array',
           label: { en: 'Columns', zh: '栏目' },
@@ -99,7 +101,7 @@ export const Footer: GlobalConfig = {
                 description: 'Falls back to the English heading when empty.',
               },
             },
-            {
+            enhancedArray({
               name: 'links',
               type: 'array',
               label: 'Links',
@@ -108,9 +110,9 @@ export const Footer: GlobalConfig = {
                 plural: { en: 'Links', zh: '链接' },
               },
               fields: linkFields(),
-            },
+            }),
           ],
-        },
+        }),
       ],
     },
     {
@@ -213,7 +215,7 @@ export const Footer: GlobalConfig = {
             description: 'Same placeholders as the English version: {year} and {company}.',
           },
         },
-        {
+        enhancedArray({
           name: 'legalLinks',
           type: 'array',
           label: { en: 'Legal links', zh: '底部链接' },
@@ -225,7 +227,7 @@ export const Footer: GlobalConfig = {
             description: 'Optional links shown next to the copyright line (e.g. Privacy Policy, Terms).',
           },
           fields: linkFields(),
-        },
+        }),
       ],
     },
   ],

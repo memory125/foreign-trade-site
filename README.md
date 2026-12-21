@@ -31,6 +31,7 @@
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
 - **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。主菜单、下拉子菜单、页面绑定、CTA 与页脚链接的逐步说明见后台 **Menu guide**（`/admin/menu-guide`）。
+- **数组字段快速添加**：Site Settings（公司数据 / 发展历程 / 社交链接）、Header Menu（菜单项 / 下拉子项）、Footer（栏目 / 链接 / 底部链接）与 Products（规格 / 核心特点）的数组字段在列表**顶部**内置 **Quick add** 面板：一次填完一整条，按回车或点击按钮即追加到列表末尾（必填校验、自动清空、焦点回到首个输入框、Toast 确认），无需滚动到列表底部；列表行默认折叠并显示 `序号 · 内容摘要`（如 `05 25+ · Years of experience`、`07 Catalog · /catalog`），展开后子字段以多列网格排布，原有数据结构、拖拽排序与行操作菜单保持不变。
 - **产品目录与详情**：支持按分类筛选、按名称/SKU 搜索；产品详情包含规格、特点、应用场景、图片画廊与相关产品，全部在后台维护。
 - **询盘与转化闭环**：联系页表单、Inquiry form 区块、Quote wizard 报价向导、Newsletter capture 订阅模块均直接写入 CMS 的 `inquiries` 集合，后台可集中查看。
 - **组件展示页**：`/en/component-showcase`（中文 `/zh/component-showcase`）本身就是一个由 CMS 区块拼装的长页面，集中展示各区块的真实渲染效果。
@@ -202,10 +203,13 @@ npm run dev                   # http://localhost:3000
 | `components/admin/MenuGuideView.tsx` | **Menu guide** 独立菜单与页面绑定指南（6 步教程 + 菜单结构示例 + 链接填写速查表 + 检查清单 + FAQ） |
 | `components/admin/BlockPalette.tsx` | 编辑页 `layout` 字段 `beforeInput` 快捷面板：搜索/分组、点击追加、HTML5 拖拽插入（插入线 + 命中行判定） |
 | `components/admin/BlockRowLabel.tsx` | 每个区块行的摘要标题：序号 + 区块中英文名 + 内容摘要 |
+| `components/admin/ArrayQuickAdd.tsx` | 数组字段 `beforeInput` 快捷添加面板（**Quick add**）：自动读取子字段生成紧凑表单，校验必填、回车/点击追加、Toast 与焦点管理，新行自动折叠 |
+| `components/admin/ArrayRowLabel.tsx` · `arraySummary.ts` | 数组行摘要标题（`序号 · 主要内容 · 次要内容`，如 `25+ · Years of experience`、`2015 · Founded`、`4 links`）与中英文标签解析 |
+| `components/admin/arrayAdmin.ts` | `enhancedArray()` 配置 helper：为数组字段统一注入 Quick add、行摘要、默认折叠与紧凑网格类名 `pb-array-compact` |
 | `components/admin/PageBuilderNav.tsx` · `BuilderDashboard.tsx` · `PagesListBanner.tsx` | 侧边栏快捷入口（4 项）、Dashboard 三步卡片、Pages 列表顶部横幅 |
 | `blocks/blockCatalog.ts` | 布局库展示目录：逐区块中文名、英文名、中文简介、分组与预览图（由 `BLOCK_PRESENTATION` 派生） |
 | `pageTemplates.ts` | 6 套合法双语页面模板（`blank` / `landing` / `company` / `product` / `contact` / `faq`），供向导与布局库共用 |
-| `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `block-palette*` / `block-row-label*`），适配明暗主题与响应式 |
+| `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `pb-quick-add*` / `pb-array-*` / `block-palette*` / `block-row-label*`），适配明暗主题与响应式 |
 
 ### Layout 布局预览图
 
@@ -258,6 +262,16 @@ npm run dev                   # http://localhost:3000
 
 前台实现位置：`frontend/src/app/[locale]/layout.tsx` 并行拉取 `globals/navigation`、`globals/footer` 并传入页头/页脚；`frontend/src/lib/site-navigation.ts` 负责双语取值、链接解析、激活态匹配与 `{token}` 模板替换；`frontend/src/components/layout/site-header.tsx`、`site-footer.tsx`、`nav-link.tsx` 负责渲染。
 
+### 数组字段：顶部快速添加与紧凑行
+
+后台的列表型字段（Site Settings 的公司数据 / 发展历程 / 社交链接、Header Menu 的菜单项与下拉子项、Footer 的栏目 / 栏目链接 / 底部链接、Products 的规格参数与核心特点）统一通过 `enhancedArray()` 包装（`backend/src/components/admin/arrayAdmin.ts`），在不改变字段名、数据结构与校验规则的前提下优化编辑体验：
+
+- **Quick add 面板（列表顶部）**：按子字段自动生成紧凑表单（文本 / 多行文本 / 邮箱 / 数字 / 下拉 / 复选框；必填项带 `*`），填写后按 **Enter** 或点击 **Add …** 即把完整的一条追加到数组末尾；自动校验必填、清空表单、把焦点移回第一个输入框，并用 Toast 显示刚添加的摘要与总数。原有的底部 **Add** 按钮由顶部面板取代，添加再多条目也不需要向下滚动；`maxRows` 达到上限时会显示提示并禁用提交。
+- **折叠行 + 内容摘要**：数组行默认折叠，行头显示 `序号 · 内容摘要`（如 `05 25+ · Years of experience`、`04 2022 · Global expansion`、`02 Products · /products`、`01 Quick links · 6 links`、`07 Catalog · /catalog`）；点击行头或箭头即可展开编辑。
+- **行内多列网格**：展开后行内子字段自动排成多列网格（嵌套数组、复选框、多行文本、上传/关联等字段独占整行），比原生纵向堆叠更紧凑；移动端自动降为单列。
+- **与原功能完全兼容**：拖拽排序、行右侧 `…` 菜单（上移 / 下移 / 下方插入 / 复制 / 粘贴 / 删除）、**Collapse All / Show All** 与文档保存校验均沿用 Payload 原生实现；Quick add 写入的是正常的表单状态，保存后与手动添加的行完全一致。新增的完整条目自动保持折叠，并记录到字段折叠偏好中。
+- **应用到其他数组**：在字段定义外包裹 `enhancedArray({ name, type: 'array', ... }, { compact: true, initCollapsed: true })` 即可；新增或移动组件后运行 `npm run generate:importmap` 并重启后端。当前未改造 89 个区块内部的数组字段。
+
 ---
 
 ## 区块目录
@@ -286,7 +300,7 @@ foreign-trade-site/
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
 │   │   ├── components/
 │   │   │   ├── AutoFillLogin.tsx         # 开发模式登录页自动填充
-│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/菜单指南/布局面板/行摘要/导航/仪表盘横幅）
+│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/菜单指南/布局面板/行摘要/导航/仪表盘横幅）+ 数组快速添加与紧凑行（ArrayQuickAdd / ArrayRowLabel / arrayAdmin / arraySummary）
 │   │   ├── globals/                      # 全局配置：SiteSettings / Navigation（顶部菜单）/ Footer（页脚）
 │   │   ├── pageTemplates.ts              # ★ 6 套页面模板（Create page 向导与 Layout library 共用）
 │   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 视图与组件配置

@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { enhancedArray } from '../components/admin/arrayAdmin'
+
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: { en: 'Header Menu', zh: '顶部菜单' },
@@ -7,7 +9,7 @@ export const Navigation: GlobalConfig = {
     read: () => true,
   },
   fields: [
-    {
+    enhancedArray({
       name: 'menuItems',
       type: 'array',
       label: { en: 'Menu items', zh: '菜单项' },
@@ -49,7 +51,7 @@ export const Navigation: GlobalConfig = {
           label: 'Open in new tab',
           defaultValue: false,
         },
-        {
+        enhancedArray({
           name: 'children',
           type: 'array',
           label: 'Dropdown items',
@@ -91,9 +93,9 @@ export const Navigation: GlobalConfig = {
               defaultValue: false,
             },
           ],
-        },
+        }),
       ],
-    },
+    }),
     {
       name: 'cta',
       type: 'group',

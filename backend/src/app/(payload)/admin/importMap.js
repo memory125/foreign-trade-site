@@ -24,6 +24,8 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { ArrayQuickAdd as ArrayQuickAdd_dda6057e5fe8ed4e2cbaa158cc4359c7 } from '../../../components/admin/ArrayQuickAdd'
+import { ArrayRowLabel as ArrayRowLabel_a1600cef3e6fe181b2487742bff2558a } from '../../../components/admin/ArrayRowLabel'
 import { BuilderDashboard as BuilderDashboard_57d1f58adf782db4ddf3498086385be4 } from '../../../components/admin/BuilderDashboard'
 import { AutoFillLogin as AutoFillLogin_f82b284bbe115dcf1794837b3f1d1f84 } from '../../../components/AutoFillLogin'
 import { PageBuilderNav as PageBuilderNav_35746e038f0b1b5f65ec9ec85dc85bfd } from '../../../components/admin/PageBuilderNav'
@@ -61,6 +63,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/ArrayQuickAdd#ArrayQuickAdd": ArrayQuickAdd_dda6057e5fe8ed4e2cbaa158cc4359c7,
+  "/components/admin/ArrayRowLabel#ArrayRowLabel": ArrayRowLabel_a1600cef3e6fe181b2487742bff2558a,
   "/components/admin/BuilderDashboard#BuilderDashboard": BuilderDashboard_57d1f58adf782db4ddf3498086385be4,
   "/components/AutoFillLogin#AutoFillLogin": AutoFillLogin_f82b284bbe115dcf1794837b3f1d1f84,
   "/components/admin/PageBuilderNav#PageBuilderNav": PageBuilderNav_35746e038f0b1b5f65ec9ec85dc85bfd,

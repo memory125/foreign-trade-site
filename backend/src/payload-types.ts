@@ -4481,6 +4481,9 @@ export interface SiteSetting {
   aboutText?: string | null;
   mission?: string | null;
   vision?: string | null;
+  /**
+   * Key numbers shown on the About page and stat strips. Use Quick add above to append a stat without scrolling; click a row to edit it, or drag to reorder.
+   */
   stats?:
     | {
         value: string;
@@ -4489,6 +4492,9 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Timeline entries shown on the About page. Use Quick add above to append a milestone without scrolling; click a row to edit it, or drag to reorder.
+   */
   milestones?:
     | {
         year: string;
@@ -4503,6 +4509,9 @@ export interface SiteSetting {
   phone?: string | null;
   whatsapp?: string | null;
   address?: string | null;
+  /**
+   * Profiles shown in the footer and contact sections. Use Quick add above to append a link without scrolling.
+   */
   socialLinks?:
     | {
         platform: string;

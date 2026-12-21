@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { enhancedArray } from '../components/admin/arrayAdmin'
+
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
@@ -62,26 +64,34 @@ export const Products: CollectionConfig = {
       hasMany: true,
       label: { en: 'Gallery', zh: '图库' },
     },
-    {
+    enhancedArray({
       name: 'specs',
       type: 'array',
       label: { en: 'Specifications', zh: '规格参数' },
+      labels: {
+        singular: { en: 'Specification', zh: '规格' },
+        plural: { en: 'Specifications', zh: '规格' },
+      },
       fields: [
-        { name: 'labelEn', type: 'text', required: true },
-        { name: 'labelZh', type: 'text', required: true },
-        { name: 'valueEn', type: 'text', required: true },
-        { name: 'valueZh', type: 'text', required: true },
+        { name: 'labelEn', type: 'text', required: true, label: 'Label (EN)' },
+        { name: 'labelZh', type: 'text', required: true, label: 'Label (ZH)' },
+        { name: 'valueEn', type: 'text', required: true, label: 'Value (EN)' },
+        { name: 'valueZh', type: 'text', required: true, label: 'Value (ZH)' },
       ],
-    },
-    {
+    }),
+    enhancedArray({
       name: 'features',
       type: 'array',
       label: { en: 'Key features', zh: '核心特点' },
+      labels: {
+        singular: { en: 'Feature', zh: '特点' },
+        plural: { en: 'Key features', zh: '核心特点' },
+      },
       fields: [
-        { name: 'textEn', type: 'text', required: true },
-        { name: 'textZh', type: 'text', required: true },
+        { name: 'textEn', type: 'text', required: true, label: 'Text (EN)' },
+        { name: 'textZh', type: 'text', required: true, label: 'Text (ZH)' },
       ],
-    },
+    }),
     {
       name: 'moq',
       type: 'text',
