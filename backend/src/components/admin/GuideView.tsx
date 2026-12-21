@@ -128,9 +128,11 @@ const STEPS: StepCard[] = [
           '这个开关只在 Header Menu 从未保存过时作为兜底菜单使用。一旦你在 Header Menu 里保存过内容，页面就以 Header Menu 为准，所以常规做法是：创建页面 → 到 Header Menu 手动添加菜单项。',
       },
     ],
-    tip: '前台导航数据有缓存，保存菜单或页面后最多约 60 秒生效；想立刻确认可以稍等刷新。',
+    tip:
+      '页面内容保存后即时生效；页头菜单属于布局数据，前台默认有约 60 秒缓存，保存菜单后最多约 1 分钟生效。主菜单、下拉子菜单与页面绑定的完整图解见「菜单与页面绑定指南」。',
     links: [
       { href: '/admin/globals/navigation', label: '打开 Header Menu →' },
+      { href: '/admin/menu-guide', label: '菜单与页面绑定完整指南 →' },
       { href: '/admin/globals/site-settings', label: '站点设置' },
     ],
   },
@@ -168,7 +170,7 @@ const STEPS: StepCard[] = [
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: '保存了页面或菜单，前台为什么没有立刻变化？',
-    a: '前台为了性能做了约 60 秒的数据缓存（revalidate）。保存后稍等半分钟到一分钟再刷新即可；如果仍未变化，确认页面已点击 Save changes 且访问的是 /en/… 或 /zh/… 对应地址。',
+    a: '页面内容保存后即时生效，刷新 /en/<slug> 或 /zh/<slug> 即可看到。页头菜单与页脚属于布局数据，前台默认有约 60 秒缓存（revalidate: 60），保存后最多约 1 分钟自动更新；重启前端 dev 可立即生效。如果仍未变化，确认已点击 Save changes 且访问的是 /en/… 或 /zh/… 对应地址。',
   },
   {
     q: '点击创建页面后提示失败怎么办？',
@@ -213,6 +215,9 @@ export function GuideView(props: AdminViewServerProps) {
             </a>
             <a className="pb-btn" href="/admin/layout-library">
               Layout library · 布局库
+            </a>
+            <a className="pb-btn" href="/admin/menu-guide">
+              Menu guide · 菜单指南
             </a>
           </div>
         </header>
@@ -283,7 +288,7 @@ export function GuideView(props: AdminViewServerProps) {
             <li>已点击右上角 Save changes，看到保存成功提示。</li>
             <li>如页面需要出现在页头，已到 Header Menu 添加 URL 为「/slug」的菜单项并保存。</li>
             <li>
-              前台访问 <code>/en/你的slug</code> 与 <code>/zh/你的slug</code> 检查双语内容；数据缓存最多约 60 秒。
+              前台访问 <code>/en/你的slug</code> 与 <code>/zh/你的slug</code> 检查双语内容（页面保存后即时生效；页头/页脚导航最多约 60 秒生效）。
             </li>
           </ul>
         </section>
@@ -319,6 +324,9 @@ export function GuideView(props: AdminViewServerProps) {
             </a>
             <a className="pb-btn" href="/admin/globals/navigation">
               Header Menu · 页头菜单
+            </a>
+            <a className="pb-btn" href="/admin/menu-guide">
+              Menu guide · 菜单指南
             </a>
           </div>
         </div>

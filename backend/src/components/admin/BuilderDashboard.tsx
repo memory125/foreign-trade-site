@@ -48,6 +48,9 @@ export function BuilderDashboard() {
         <a className="pb-btn" href="/admin/guide">
           Build guide · 操作指南
         </a>
+        <a className="pb-btn" href="/admin/menu-guide">
+          Menu guide · 菜单指南
+        </a>
       </div>
     </section>
   )

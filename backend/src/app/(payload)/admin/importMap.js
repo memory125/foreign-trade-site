@@ -30,6 +30,7 @@ import { PageBuilderNav as PageBuilderNav_35746e038f0b1b5f65ec9ec85dc85bfd } fro
 import { LayoutLibraryView as LayoutLibraryView_0927139f182f33c3fc7f27fd2b6b3fb1 } from '../../../components/admin/LayoutLibraryView'
 import { CreatePageView as CreatePageView_73967c11defe9a6f1514ca64c69f62de } from '../../../components/admin/CreatePageView'
 import { GuideView as GuideView_54d44cd49c89c834e169ea5d4c72900d } from '../../../components/admin/GuideView'
+import { MenuGuideView as MenuGuideView_ce7af819e3bc9287312abe8fe5c03688 } from '../../../components/admin/MenuGuideView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -66,5 +67,6 @@ export const importMap = {
   "/components/admin/LayoutLibraryView#LayoutLibraryView": LayoutLibraryView_0927139f182f33c3fc7f27fd2b6b3fb1,
   "/components/admin/CreatePageView#CreatePageView": CreatePageView_73967c11defe9a6f1514ca64c69f62de,
   "/components/admin/GuideView#GuideView": GuideView_54d44cd49c89c834e169ea5d4c72900d,
+  "/components/admin/MenuGuideView#MenuGuideView": MenuGuideView_ce7af819e3bc9287312abe8fe5c03688,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

@@ -48,6 +48,12 @@ export default buildConfig({
           path: '/guide',
           meta: { title: 'Build Guide' },
         },
+        menuGuide: {
+          Component: '/components/admin/MenuGuideView#MenuGuideView',
+          exact: true,
+          path: '/menu-guide',
+          meta: { title: 'Menu Guide' },
+        },
       },
     },
     meta: {

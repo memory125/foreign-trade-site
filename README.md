@@ -2,7 +2,7 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库与中文 **操作指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松。
 
 [界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
@@ -26,11 +26,11 @@
 
 ## 主要特性
 
-- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并直接进入编辑页）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 89 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页内置 **Layout palette** 快捷面板：点击追加、拖拽插入到指定行（带插入线）、中英文搜索与分组筛选；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
+- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并直接进入编辑页）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 89 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页内置 **Layout palette** 快捷面板：点击追加、拖拽插入到指定行（带插入线）、中英文搜索与分组筛选；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）与 **菜单指南**（`/admin/menu-guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
 - **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 与 Add Layout 抽屉中展示。
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
-- **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。
+- **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。主菜单、下拉子菜单、页面绑定、CTA 与页脚链接的逐步说明见后台 **Menu guide**（`/admin/menu-guide`）。
 - **产品目录与详情**：支持按分类筛选、按名称/SKU 搜索；产品详情包含规格、特点、应用场景、图片画廊与相关产品，全部在后台维护。
 - **询盘与转化闭环**：联系页表单、Inquiry form 区块、Quote wizard 报价向导、Newsletter capture 订阅模块均直接写入 CMS 的 `inquiries` 集合，后台可集中查看。
 - **组件展示页**：`/en/component-showcase`（中文 `/zh/component-showcase`）本身就是一个由 CMS 区块拼装的长页面，集中展示各区块的真实渲染效果。
@@ -133,11 +133,12 @@ npm run dev                   # http://localhost:3000
 | <http://localhost:3000/en/products/automatic-packaging-line> | 产品详情示例 |
 | <http://localhost:3000/en/component-showcase> · `/zh/component-showcase` | 组件展示页（全部区块拼装演示） |
 | <http://localhost:3000/en/about> · `/en/contact` | 关于我们 · 联系我们 / 询盘表单 |
-| <http://localhost:3001/admin> | Payload 管理后台（侧边栏 **Page Builder** 分组含以下三个入口） |
+| <http://localhost:3001/admin> | Payload 管理后台（侧边栏 **Page Builder** 分组含以下四个入口） |
 | <http://localhost:3001/admin/create-page> | **Create page** 页面向导（选择模板 → 填写标题/Slug → 一键创建） |
 | <http://localhost:3001/admin/layout-library> | **Layout library** 布局库（89 个区块 + 6 套页面模板） |
-| <http://localhost:3001/admin/guide> | **Build guide** 中文操作指南 |
-| <http://localhost:3001/admin/collections/pages> | Pages 页面列表（顶部有创建页/布局库/指南横幅） |
+| <http://localhost:3001/admin/guide> | **Build guide** 中文操作指南（页面搭建） |
+| <http://localhost:3001/admin/menu-guide> | **Menu guide** 菜单与页面绑定指南（主菜单 / 子菜单 / 绑定页面 / CTA / 页脚） |
+| <http://localhost:3001/admin/collections/pages> | Pages 页面列表（顶部有创建页/布局库/指南/菜单指南横幅） |
 | <http://localhost:3001/admin/globals/navigation> · `/admin/globals/footer` | 后台自定义顶部菜单 · 页脚 |
 | <http://localhost:3001/block-previews/hero.svg> | 区块布局预览图示例（静态 SVG） |
 
@@ -152,10 +153,11 @@ npm run dev                   # http://localhost:3000
 | **Create page** 创建页面向导 | `/admin/create-page` | 两步向导：选择模板（6 套）→ 填写中英文标题与 Slug，一键创建并自动进入编辑页 |
 | **Layout library** 布局库 | `/admin/layout-library` | 独立浏览全部 89 个区块与 6 套模板：搜索、分组筛选、预览图与介绍；模板卡片可一键带入创建向导（`?template=<id>`） |
 | **Build guide** 操作指南 | `/admin/guide` | 中文新手引导：创建页面 → 添加/拖拽布局 → 配置 Header Menu 并绑定页面 → 配置 Footer，附发布前检查清单与 FAQ |
-| Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上三个入口 |
+| **Menu guide** 菜单与页面绑定指南 | `/admin/menu-guide` | 独立菜单指引：先创建并发布页面 → 添加主菜单项 → 用 `/slug` 绑定页面 → 添加下拉子菜单 → CTA 按钮/保存/验证 → 页脚链接；附菜单结构示例、链接填写速查表、发布前检查清单与 FAQ |
+| Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上四个入口 |
 | 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部内置 **Layout palette** 快捷面板，点击追加或拖拽插入到指定位置 |
 
-以上入口同时出现在后台侧边栏 **Page Builder** 分组与 Dashboard 顶部卡片中。
+以上入口同时出现在后台侧边栏 **Page Builder** 分组（Create page / Layout library / Build guide / Menu guide）与 Dashboard 顶部卡片中。
 
 ### 新建页面
 
@@ -197,9 +199,10 @@ npm run dev                   # http://localhost:3000
 | `components/admin/CreatePageWizard.tsx` · `CreatePageView.tsx` | **Create page** 两步向导：模板选择、已选区块移除/恢复、字段校验、`POST /api/pages` 创建并跳转编辑页 |
 | `components/admin/LayoutLibraryBrowser.tsx` · `LayoutLibraryView.tsx` | **Layout library** 浏览器：区块/模板双标签页、搜索、分组筛选、卡片网格与模板「使用此模板」链接 |
 | `components/admin/GuideView.tsx` | **Build guide** 独立中文操作指南（4 步教程 + 发布前清单 + FAQ + 快捷链接） |
+| `components/admin/MenuGuideView.tsx` | **Menu guide** 独立菜单与页面绑定指南（6 步教程 + 菜单结构示例 + 链接填写速查表 + 检查清单 + FAQ） |
 | `components/admin/BlockPalette.tsx` | 编辑页 `layout` 字段 `beforeInput` 快捷面板：搜索/分组、点击追加、HTML5 拖拽插入（插入线 + 命中行判定） |
 | `components/admin/BlockRowLabel.tsx` | 每个区块行的摘要标题：序号 + 区块中英文名 + 内容摘要 |
-| `components/admin/PageBuilderNav.tsx` · `BuilderDashboard.tsx` · `PagesListBanner.tsx` | 侧边栏快捷入口、Dashboard 三步卡片、Pages 列表顶部横幅 |
+| `components/admin/PageBuilderNav.tsx` · `BuilderDashboard.tsx` · `PagesListBanner.tsx` | 侧边栏快捷入口（4 项）、Dashboard 三步卡片、Pages 列表顶部横幅 |
 | `blocks/blockCatalog.ts` | 布局库展示目录：逐区块中文名、英文名、中文简介、分组与预览图（由 `BLOCK_PRESENTATION` 派生） |
 | `pageTemplates.ts` | 6 套合法双语页面模板（`blank` / `landing` / `company` / `product` / `contact` / `faq`），供向导与布局库共用 |
 | `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `block-palette*` / `block-row-label*`），适配明暗主题与响应式 |
@@ -283,7 +286,7 @@ foreign-trade-site/
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
 │   │   ├── components/
 │   │   │   ├── AutoFillLogin.tsx         # 开发模式登录页自动填充
-│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/布局面板/行摘要/导航/仪表盘横幅）
+│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/菜单指南/布局面板/行摘要/导航/仪表盘横幅）
 │   │   ├── globals/                      # 全局配置：SiteSettings / Navigation（顶部菜单）/ Footer（页脚）
 │   │   ├── pageTemplates.ts              # ★ 6 套页面模板（Create page 向导与 Layout library 共用）
 │   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 视图与组件配置

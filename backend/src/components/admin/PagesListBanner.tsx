@@ -19,6 +19,9 @@ export function PagesListBanner() {
         <a className="pb-btn" href="/admin/guide">
           Build guide
         </a>
+        <a className="pb-btn" href="/admin/menu-guide">
+          Menu guide
+        </a>
       </div>
     </div>
   )

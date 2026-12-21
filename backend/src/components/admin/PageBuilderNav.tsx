@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/admin/create-page', label: 'Create page', icon: '+' },
   { href: '/admin/layout-library', label: 'Layout library', icon: '▦' },
   { href: '/admin/guide', label: 'Build guide', icon: '?' },
+  { href: '/admin/menu-guide', label: 'Menu guide', icon: '≡' },
 ]
 
 export function PageBuilderNav() {
