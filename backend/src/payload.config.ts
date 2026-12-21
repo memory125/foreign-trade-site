@@ -26,7 +26,29 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
+      beforeDashboard: ['/components/admin/BuilderDashboard#BuilderDashboard'],
       beforeLogin: ['/components/AutoFillLogin#AutoFillLogin'],
+      beforeNavLinks: ['/components/admin/PageBuilderNav#PageBuilderNav'],
+      views: {
+        layoutLibrary: {
+          Component: '/components/admin/LayoutLibraryView#LayoutLibraryView',
+          exact: true,
+          path: '/layout-library',
+          meta: { title: 'Layout Library' },
+        },
+        createPage: {
+          Component: '/components/admin/CreatePageView#CreatePageView',
+          exact: true,
+          path: '/create-page',
+          meta: { title: 'Create Page' },
+        },
+        guide: {
+          Component: '/components/admin/GuideView#GuideView',
+          exact: true,
+          path: '/guide',
+          meta: { title: 'Build Guide' },
+        },
+      },
     },
     meta: {
       titleSuffix: '· NovaTrade CMS',

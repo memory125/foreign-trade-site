@@ -6,12 +6,20 @@ import { PageRenderer } from '@/components/page-renderer'
 import { fetchPayload } from '@/lib/payload'
 import type { Locale, Page, Product } from '@/lib/types'
 
+// CMS pages are created/edited in Payload at any time, so resolve pages,
+// metadata and products per request instead of serving a cached 60s snapshot
+// (which would briefly return 404 for a freshly created page or its locale).
+export const dynamic = 'force-dynamic'
+
+const FRESH = { cache: 'no-store', revalidate: 0 } as const
+
 async function getPages(locale: string): Promise<Page[]> {
   const response = await fetchPayload<{ docs: Page[] }>(
     'pages',
     locale,
     { limit: 100, sort: 'sortOrder' },
     { docs: [] },
+    FRESH,
   )
   return response.docs || []
 }
@@ -22,15 +30,9 @@ async function getProducts(locale: string): Promise<Product[]> {
     locale,
     { limit: 100, sort: 'sortOrder' },
     { docs: [] },
+    FRESH,
   )
   return response.docs || []
-}
-
-export async function generateStaticParams() {
-  const pages = await getPages('en')
-  return pages.flatMap((page) =>
-    ['en', 'zh'].map((locale) => ({ locale, slug: page.slug.split('/') })),
-  )
 }
 
 export async function generateMetadata({

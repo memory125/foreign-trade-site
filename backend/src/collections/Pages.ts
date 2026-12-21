@@ -97,6 +97,9 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'titleEn',
     defaultColumns: ['titleEn', 'slug', 'showInNavigation', 'sortOrder'],
     description: 'Create custom pages from reusable content blocks.',
+    components: {
+      beforeList: ['/components/admin/PagesListBanner#PagesListBanner'],
+    },
   },
   access: {
     read: () => true,
@@ -121,6 +124,14 @@ export const Pages: CollectionConfig = {
       name: 'layout',
       type: 'blocks',
       label: { en: 'Page layout', zh: '页面内容' },
+      admin: {
+        initCollapsed: true,
+        description:
+          'Use the Layout palette above to click or drag blocks in. Rows start collapsed and show a summary — expand a row to edit its content, drag the handle to reorder. At least one block is required.',
+        components: {
+          beforeInput: ['/components/admin/BlockPalette#BlockPalette'],
+        },
+      },
       blocks: withBlockPresentation([
         // Heroes & banners
         HeroBlock,

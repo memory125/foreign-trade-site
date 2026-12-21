@@ -144,6 +144,12 @@ export function withBlockPresentation(blocks: Block[]): Block[] {
             alt: presentation.alt,
           },
         },
+        components: {
+          ...admin.components,
+          // Blocks read their custom row header from `admin.components.Label`
+          // (arrays use `RowLabel`); see renderField.js in @payloadcms/ui.
+          Label: '/components/admin/BlockRowLabel#BlockRowLabel',
+        },
       },
     }
   })

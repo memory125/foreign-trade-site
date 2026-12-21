@@ -2,7 +2,7 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台 **Add Layout** 抽屉为每个区块提供 **3:2 布局预览图**，按 6 个分组展示，选择区块时一眼看懂版式。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库与中文 **操作指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松。
 
 [界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
@@ -26,8 +26,8 @@
 
 ## 主要特性
 
-- **可视化页面构建器**：在后台 `Pages` 集合中新建页面，通过 **Add Layout** 抽屉选择区块、拖拽排序、折叠编辑并保存；前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
-- **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块在抽屉里都有定制的 **3:2 布局预览 SVG**，支持按名称搜索过滤。
+- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并直接进入编辑页）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 89 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页内置 **Layout palette** 快捷面板：点击追加、拖拽插入到指定行（带插入线）、中英文搜索与分组筛选；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
+- **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 与 Add Layout 抽屉中展示。
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
 - **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。
@@ -68,7 +68,7 @@
                                                               SQLite: payload.db
 ```
 
-- **取数**：前端通过 `frontend/src/lib/payload.ts` 的 `fetchPayload()` 在服务端请求 Payload REST API（`revalidate: 60`），后端不可用时返回空数据并打印警告，前端仍可独立构建。
+- **取数**：前端通过 `frontend/src/lib/payload.ts` 的 `fetchPayload()` 在服务端请求 Payload REST API，默认缓存 `revalidate: 60`（页头/页脚 Global 等）；后端不可用时返回空数据并打印警告，前端仍可独立构建。第 5 个参数可覆盖缓存策略。动态 CMS 页面路由 `/en/<slug>`、`/zh/<slug>`（`app/[locale]/[...slug]/page.tsx`）使用 `dynamic = 'force-dynamic'` 并对 `pages` / `products` 传入 `{ cache: 'no-store', revalidate: 0 }`，新建或修改的页面即时生效。
 - **表单写入**：联系页与询盘表区块通过 Server Action 调用 `POST /api/inquiries` 写入 CMS。
 - **跨域**：后端 CORS 默认仅允许 `http://localhost:3000`（及 `127.0.0.1:3000`），部署到新域名时需在 `backend/src/payload.config.ts` 中同步修改。
 - **页面构建**：`Pages` 集合的 `layout` 为 blocks 字段，`Pages.ts` 通过 `withBlockPresentation()` 为每个区块注入分组与预览缩略图，后台渲染抽屉，前台由 `page-renderer.tsx` 按 slug 映射到对应 React 组件。
@@ -133,7 +133,11 @@ npm run dev                   # http://localhost:3000
 | <http://localhost:3000/en/products/automatic-packaging-line> | 产品详情示例 |
 | <http://localhost:3000/en/component-showcase> · `/zh/component-showcase` | 组件展示页（全部区块拼装演示） |
 | <http://localhost:3000/en/about> · `/en/contact` | 关于我们 · 联系我们 / 询盘表单 |
-| <http://localhost:3001/admin> | Payload 管理后台 |
+| <http://localhost:3001/admin> | Payload 管理后台（侧边栏 **Page Builder** 分组含以下三个入口） |
+| <http://localhost:3001/admin/create-page> | **Create page** 页面向导（选择模板 → 填写标题/Slug → 一键创建） |
+| <http://localhost:3001/admin/layout-library> | **Layout library** 布局库（89 个区块 + 6 套页面模板） |
+| <http://localhost:3001/admin/guide> | **Build guide** 中文操作指南 |
+| <http://localhost:3001/admin/collections/pages> | Pages 页面列表（顶部有创建页/布局库/指南横幅） |
 | <http://localhost:3001/admin/globals/navigation> · `/admin/globals/footer` | 后台自定义顶部菜单 · 页脚 |
 | <http://localhost:3001/block-previews/hero.svg> | 区块布局预览图示例（静态 SVG） |
 
@@ -141,16 +145,36 @@ npm run dev                   # http://localhost:3000
 
 ## 页面构建器
 
+### 后台 Page Builder 快捷入口
+
+| 入口 | 地址 | 说明 |
+|---|---|---|
+| **Create page** 创建页面向导 | `/admin/create-page` | 两步向导：选择模板（6 套）→ 填写中英文标题与 Slug，一键创建并自动进入编辑页 |
+| **Layout library** 布局库 | `/admin/layout-library` | 独立浏览全部 89 个区块与 6 套模板：搜索、分组筛选、预览图与介绍；模板卡片可一键带入创建向导（`?template=<id>`） |
+| **Build guide** 操作指南 | `/admin/guide` | 中文新手引导：创建页面 → 添加/拖拽布局 → 配置 Header Menu 并绑定页面 → 配置 Footer，附发布前检查清单与 FAQ |
+| Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上三个入口 |
+| 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部内置 **Layout palette** 快捷面板，点击追加或拖拽插入到指定位置 |
+
+以上入口同时出现在后台侧边栏 **Page Builder** 分组与 Dashboard 顶部卡片中。
+
 ### 新建页面
 
-1. 登录后台，进入 **Pages** → **Create New**。
-2. 填写 **Title (EN)** / **Title (ZH)** 与 **Slug**（例如 `quality-control`，前台访问路径为 `/en/quality-control`、`/zh/quality-control`）。
-3. 在 **Page layout** 中点击 **Add Layout** 打开区块抽屉：
-   - 抽屉按 6 个分组展示全部 **89 个区块**，每张卡片带 3:2 布局预览缩略图与区块名称；
-   - 顶部搜索框按区块名称实时过滤；
-   - 点击卡片即添加该区块并关闭抽屉。
-4. 在页面中拖拽调整区块顺序、折叠/展开编辑字段、复制或删除区块；区块内的中英文内容通过成对的 `xxxEn` / `xxxZh` 字段分别维护。
-5. 点击 **Save** 后访问 `/{locale}/{slug}` 即可查看。若勾选 **Show in fallback navigation**，该页面会在尚未保存 **Header Menu** / **Footer** Global 时作为回退项出现在默认页头与页脚导航中；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
+**方式一（推荐）：模板向导** — 打开 `/admin/create-page`（或侧边栏 **Create page**）：
+
+1. 选择模板：**空白起步页**（1 个区块）、**产品 / 服务落地页**（3）、**公司介绍**（4）、**产品详情页**（4）、**联系与询盘**（4）、**常见问题页**（3）。
+2. 填写中英文标题后会按英文标题自动生成 **URL Slug**（可手动修改）；右侧显示将创建的区块，可点击 `×` 移除或在创建后从布局面板补回（至少保留 1 个区块）。
+3. 点击 **Create page · 创建并进入编辑**，页面创建成功（直接发布）后自动跳转到该页面的编辑页继续完善。
+4. 在 **Layout library** 的 **Templates** 标签页点击「使用此模板」也会直接进入向导第二步（如 `/admin/create-page?template=product`）。
+
+**方式二：手动创建** — 进入 **Pages** → **Create New**，填写 **Title (EN)** / **Title (ZH)** 与 **Slug**（例如 `quality-control`，前台访问路径为 `/en/quality-control`、`/zh/quality-control`），然后按下述方式添加区块。
+
+### 编辑页：Layout palette 与折叠摘要
+
+- **点击添加**：`Page layout` 顶部的 **Layout palette** 列出全部 89 个区块（带 3:2 预览图、中文名与英文名），支持中英文名称/简介/slug 搜索与 6 个分组筛选；点击卡片即追加到布局末尾，自动提示并滚动到新行。
+- **拖拽插入**：把卡片拖到下方页面布局区域，会出现横向插入线与目标高亮；在目标行上半部松开即插入到该行之前，下半部松开插入到该行之后（越过最后一行则追加到末尾）。
+- **行默认折叠 + 摘要**：每个区块行初始折叠，行头显示 `序号 · 区块类型 · 内容摘要`（如 `01 Hero banner · Quality you can trace`、`02 Feature grid · Our quality checkpoints`），摘要自动取该区块的主标题或首个子项，长页面也能一眼看清结构；面板右上角 **Collapse All / Show All** 可一键收起或展开全部行。
+- **编辑与排序**：点击行头或箭头展开字段；拖动行首手柄排序；行右侧 `…` 菜单可复制/删除区块；`layout` 至少需要 1 个区块。区块内的中英文内容通过成对的 `xxxEn` / `xxxZh` 字段分别维护。
+- **保存与访问**：点击 **Save** 后访问 `/{locale}/{slug}` 查看（`/en/<slug>` 与 `/zh/<slug>` 新建后即时可访问，无需等待缓存刷新）。若勾选 **Show in fallback navigation**，仅在 **Header Menu** / **Footer** Global 尚未保存过时作为默认导航的回退项；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
 
 ### 6 个区块分组
 
@@ -163,7 +187,22 @@ npm run dev                   # http://localhost:3000
 | 口碑与公司 | Social proof & company | 16 | Testimonials、Logo cloud、Logo orbit、Team grid、Certificates wall、FAQ with contact card |
 | 转化与工具 | Conversion & utilities | 10 | CTA banner、Split CTA、Inquiry form、Quote wizard、Newsletter capture、Cookie consent |
 
-> 分组标题与布局预览缩略图由 `Pages.ts` 中的 `withBlockPresentation()` 自动注入；分组标题为 `{ en, zh }` 双语对象，由 Payload 按后台界面语言解析（当前后台默认英文，显示英文分组名；在 `payload.config.ts` 配置后台 i18n 后可自动显示中文）。
+> 分组标题与布局预览缩略图由 `Pages.ts` 中的 `withBlockPresentation()` 自动注入；分组标题为 `{ en, zh }` 双语对象，由 Payload 按后台界面语言解析（当前后台默认英文，显示英文分组名；在 `payload.config.ts` 配置后台 i18n 后可自动显示中文）。同一函数还通过区块的 `admin.components.Label` 注入 `BlockRowLabel`（注意：Payload 3.91 中 Blocks 使用 `Label`，Array 才使用 `RowLabel`），在编辑页行头渲染序号、区块名称与内容摘要。
+
+### Page Builder 视图与组件
+
+| 文件（`backend/src/`） | 作用 |
+|---|---|
+| `components/admin/AdminViewShell.tsx` | 自定义后台顶层视图的外壳：用 `@payloadcms/next/templates` 的 `DefaultTemplate` 包裹，保留侧边栏与后台主题样式 |
+| `components/admin/CreatePageWizard.tsx` · `CreatePageView.tsx` | **Create page** 两步向导：模板选择、已选区块移除/恢复、字段校验、`POST /api/pages` 创建并跳转编辑页 |
+| `components/admin/LayoutLibraryBrowser.tsx` · `LayoutLibraryView.tsx` | **Layout library** 浏览器：区块/模板双标签页、搜索、分组筛选、卡片网格与模板「使用此模板」链接 |
+| `components/admin/GuideView.tsx` | **Build guide** 独立中文操作指南（4 步教程 + 发布前清单 + FAQ + 快捷链接） |
+| `components/admin/BlockPalette.tsx` | 编辑页 `layout` 字段 `beforeInput` 快捷面板：搜索/分组、点击追加、HTML5 拖拽插入（插入线 + 命中行判定） |
+| `components/admin/BlockRowLabel.tsx` | 每个区块行的摘要标题：序号 + 区块中英文名 + 内容摘要 |
+| `components/admin/PageBuilderNav.tsx` · `BuilderDashboard.tsx` · `PagesListBanner.tsx` | 侧边栏快捷入口、Dashboard 三步卡片、Pages 列表顶部横幅 |
+| `blocks/blockCatalog.ts` | 布局库展示目录：逐区块中文名、英文名、中文简介、分组与预览图（由 `BLOCK_PRESENTATION` 派生） |
+| `pageTemplates.ts` | 6 套合法双语页面模板（`blank` / `landing` / `company` / `product` / `contact` / `faq`），供向导与布局库共用 |
+| `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `block-palette*` / `block-row-label*`），适配明暗主题与响应式 |
 
 ### Layout 布局预览图
 
@@ -180,14 +219,14 @@ npm run dev                   # http://localhost:3000
 
 ### 前台渲染
 
-- 动态页面路由：`frontend/src/app/[locale]/[...slug]/page.tsx`，按 slug 从 Payload 获取页面并渲染其 `layout` 区块。
+- 动态页面路由：`frontend/src/app/[locale]/[...slug]/page.tsx`，按 slug 从 Payload 获取页面并渲染其 `layout` 区块。路由声明 `export const dynamic = 'force-dynamic'`，并通过 `fetchPayload()` 的第 5 个参数 `{ cache: 'no-store', revalidate: 0 }` 读取 `pages` 与 `products`，因此后台新建或编辑页面后，`/en/<slug>` 与 `/zh/<slug>` 立即生效（不被 60 秒数据缓存或 404 缓存拖慢）。`fetchPayload()` 默认仍为 `{ revalidate: 60 }`（页头/页脚等布局数据）。
 - 区块映射：`frontend/src/components/page-renderer.tsx` 将每个区块 slug 映射到对应 React 组件；交互型区块的客户端组件位于 `frontend/src/components/`，基础 UI 组件位于 `frontend/src/components/ui/`。
 
 ---
 
 ## 自定义菜单与页脚
 
-顶部导航与页脚由两个独立的 Payload Global 管理，入口在后台左侧 **Globals → Header Menu** 与 **Globals → Footer**。保存后前台 SSR 页面最多约 60 秒（`fetchPayload` 的 `revalidate: 60`）自动更新，无需重启服务或修改代码。
+顶部导航与页脚由两个独立的 Payload Global 管理，入口在后台左侧 **Globals → Header Menu** 与 **Globals → Footer**。保存后前台 SSR 页面中的页头/页脚最多约 60 秒（`[locale]/layout.tsx` 中 `fetchPayload` 的 `revalidate: 60`）自动更新，无需重启服务或修改代码；如需立即看到可重启前端开发服务器。
 
 ### 顶部菜单（Header Menu，slug `navigation`）
 
@@ -239,12 +278,15 @@ npm run dev                   # http://localhost:3000
 foreign-trade-site/
 ├── backend/                              # Payload CMS 3 后端（:3001）
 │   ├── src/
-│   │   ├── app/(payload)/                # Payload 自动生成的 Admin + REST / GraphQL 路由
-│   │   ├── blocks/                       # ★ 89 个页面区块定义 + blockPresentation.ts（分组与预览目录）
+│   │   ├── app/(payload)/                # Payload 自动生成的 Admin + REST / GraphQL 路由；custom.scss 为 Page Builder 样式
+│   │   ├── blocks/                       # ★ 89 个页面区块定义 + blockPresentation.ts（分组/预览/行摘要）+ blockCatalog.ts（布局库目录）
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
-│   │   ├── components/AutoFillLogin.tsx  # 开发模式登录页自动填充
+│   │   ├── components/
+│   │   │   ├── AutoFillLogin.tsx         # 开发模式登录页自动填充
+│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/布局面板/行摘要/导航/仪表盘横幅）
 │   │   ├── globals/                      # 全局配置：SiteSettings / Navigation（顶部菜单）/ Footer（页脚）
-│   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 配置
+│   │   ├── pageTemplates.ts              # ★ 6 套页面模板（Create page 向导与 Layout library 共用）
+│   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 视图与组件配置
 │   │   ├── payload-types.ts              # 自动生成的 TS 类型
 │   │   ├── seed.ts                       # 演示数据 + 管理员账号（sharp 生成产品图）
 │   │   ├── seed-showcase.ts              # 组件展示页数据
@@ -263,12 +305,12 @@ foreign-trade-site/
 │   └── package.json
 ├── frontend/                             # Next.js 16 前端站点（:3000）
 │   ├── src/
-│   │   ├── app/[locale]/                 # 首页 / 产品 / 关于 / 联系 / [...slug] 动态页面 / Server Actions
+│   │   ├── app/[locale]/                 # 首页 / 产品 / 关于 / 联系 / [...slug] 动态页面（force-dynamic 即时生效）/ Server Actions
 │   │   ├── app/{sitemap,robots}.ts       # SEO 路由
 │   │   ├── components/                   # page-renderer.tsx、layout/、sections/、ui/（shadcn/ui）与交互区块组件
 │   │   ├── i18n/                         # next-intl 路由与请求配置
 │   │   ├── messages/{en,zh}.json         # 界面文案
-│   │   ├── lib/payload.ts                # 服务端取数 / 媒体 URL / 询盘提交
+│   │   ├── lib/payload.ts                # fetchPayload()（默认 revalidate 60，可传第 5 参数覆盖缓存）/ 媒体 URL / 询盘提交
 │   │   ├── lib/site-navigation.ts        # 菜单/页脚双语取值、链接解析、激活态与模板占位符
 │   │   └── proxy.ts                      # 语言路由（Next 16 Proxy）
 │   ├── .env.example
@@ -293,7 +335,7 @@ foreign-trade-site/
 | `npm run seed` | 重置并写入演示数据与管理员账号（⚠️ 清空 products / categories / testimonials / pages / media，并覆盖 Header Menu / Footer Global） |
 | `npm run generate:previews` | 按 `blockPresentation.ts` 重新生成 89 张区块布局预览 SVG |
 | `npm run generate:types` | 根据集合配置重新生成 `src/payload-types.ts` |
-| `npm run generate:importmap` | 重新生成 Admin importMap（新增自定义 Admin 组件后使用） |
+| `npm run generate:importmap` | 重新生成 Admin importMap。新增/移动 `components/admin/*`、修改 `payload.config.ts` 的后台视图或区块组件路径后需执行（`importMap.js` 已提交），并重启后端 `npm run dev`（改 `payload.config.ts` 后必须重启） |
 | `npm run build` · `npm run start` | 生产构建 / 启动（`:3001`） |
 | `npx tsx add-showcase.ts` | 仅重建 `/en/component-showcase` 页面，不重置其他数据（PowerShell 可先 `$env:NODE_ENV='production'`） |
 | `npx tsx add-navigation-footer.ts` | 仅重置 Header Menu 与 Footer 两个 Global 为演示配置，不重置其他数据（PowerShell 可先 `$env:NODE_ENV='production'`） |
@@ -375,6 +417,12 @@ foreign-trade-site/
    登录后台进入 **Globals → Header Menu** / **Globals → Footer** 修改并保存，前台约 60 秒内自动生效（`fetchPayload` 的 `revalidate: 60` 缓存）；如需立即看到效果可重启前端开发服务器。站内链接填写 `/` 开头的路径（不要带 `/en`、`/zh` 前缀），外链填写完整 `https://...`。需要恢复演示菜单与页脚时运行 `cd backend; npx tsx add-navigation-footer.ts`，不会影响页面、产品与询盘数据。
 10. **后台开发模式出现 hydration 报错（`data-new-gr-c-s-check-loaded` / `data-gr-ext-installed` 等）？**
     这是 Grammarly、翻译/密码管理等浏览器扩展在 React hydration 之前向 `<html>` / `<body>` 注入属性导致的误报，不影响生产构建与后台功能。项目已内置处理：`payload.config.ts` 开启 `admin.suppressHydrationWarning`（作用于 `<html>`）；由于 Payload 3.91 的 `RootLayout` 未把该属性传给 `<body>`，`backend/scripts/patch-payload-root-layout.mjs` 会在 `npm install`（`postinstall`）时为 `@payloadcms/next` 编译产物中的 `<body>` 补上 `suppressHydrationWarning: true`。若曾用 `npm install --ignore-scripts` 安装或升级了 Payload，请在后端目录重新运行 `npm install`（或 `node scripts/patch-payload-root-layout.mjs`）并重启 `npm run dev`；若脚本提示找不到 `<body>`，需按新版 Payload 的 `RootLayout` 调整脚本。前端 `[locale]/layout.tsx` 的 `<html>` / `<body>` 也已直接声明 `suppressHydrationWarning`。临时禁用对应扩展并刷新页面同样可以消除该报错。
+11. **新建页面或修改布局后，前台多久能看到？**
+    页面即时生效：后台保存即时写入数据库，前台动态路由 `frontend/src/app/[locale]/[...slug]/page.tsx` 声明了 `export const dynamic = 'force-dynamic'`，并通过 `fetchPayload(..., { cache: 'no-store', revalidate: 0 })` 每次请求读取 `pages` 与 `products`，因此新建页面访问 `/en/<slug>`、`/zh/<slug>`（含中文版）以及保存修改后刷新即可看到，不再出现首次 404 或 60 秒延迟。页头/页脚/站点设置等布局数据（`[locale]/layout.tsx`）仍使用默认 `revalidate: 60` 缓存，最多约 1 分钟后更新，或重启前端 dev 立即生效。若数据异常，可直接请求后端 `/api/pages?where[slug][equals]=<slug>&locale=zh` 确认数据已写入。
+12. **为什么后台页面里自定义的区块行摘要不生效 / 新增后台视图 404 或样式丢失？**
+    - 区块行摘要通过区块定义的 `admin.components.Label` 注入（`withBlockPresentation()` 已统一处理）；若在 Array 字段里自定义才使用 `RowLabel`。
+    - 新增或移动 `components/admin/*` 后需运行 `npm run generate:importmap` 并重启后端 `npm run dev`；修改 `payload.config.ts` 中的 `admin.components.views` 后也必须重启后端。
+    - 自定义顶层 Admin 视图不会被 Payload 自动套上 `DefaultTemplate`，必须像 `AdminViewShell.tsx` 那样手动用 `DefaultTemplate` 包裹，否则会丢失侧边栏与后台样式。
 
 ---
 

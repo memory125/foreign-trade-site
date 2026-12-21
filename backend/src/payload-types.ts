@@ -194,6 +194,9 @@ export interface Page {
    * URL path, e.g. quality-control (renders at /en/quality-control)
    */
   slug: string;
+  /**
+   * Use the Layout palette above to click or drag blocks in. Rows start collapsed and show a summary — expand a row to edit its content, drag the handle to reorder. At least one block is required.
+   */
   layout?:
     | (
         | {
