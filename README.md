@@ -2,7 +2,7 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松；Pages、Products 与各 Global 编辑页还提供中英文 **Preview** 一键预览（Draft Mode 绕过缓存）。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 布局抽屉（紧凑工具条一键打开，点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松；Pages、Products 与各 Global 编辑页还提供中英文 **Preview** 一键预览（Draft Mode 绕过缓存）。
 
 [界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [预览功能](#预览功能) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
@@ -26,8 +26,8 @@
 
 ## 主要特性
 
-- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并直接进入编辑页）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 89 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页内置 **Layout palette** 快捷面板：点击追加、拖拽插入到指定行（带插入线）、中英文搜索与分组筛选；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）与 **菜单指南**（`/admin/menu-guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
-- **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 与 Add Layout 抽屉中展示。
+- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并展示预览/进入编辑页入口）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 89 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页通过吸顶的 **Layout palette** 工具条打开右侧布局抽屉：中英文搜索、分组筛选、点击追加、拖拽插入到指定行（拖拽时抽屉自动隐藏并显示插入线）；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）与 **菜单指南**（`/admin/menu-guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
+- **89 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 抽屉与创建页面向导中展示。
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
 - **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。主菜单、下拉子菜单、页面绑定、CTA 与页脚链接的逐步说明见后台 **Menu guide**（`/admin/menu-guide`）。
@@ -157,7 +157,7 @@ npm run dev                   # http://localhost:3000
 | **Build guide** 操作指南 | `/admin/guide` | 中文新手引导：创建页面 → 添加/拖拽布局 → 配置 Header Menu 并绑定页面 → 配置 Footer，附发布前检查清单与 FAQ |
 | **Menu guide** 菜单与页面绑定指南 | `/admin/menu-guide` | 独立菜单指引：先创建并发布页面 → 添加主菜单项 → 用 `/slug` 绑定页面 → 添加下拉子菜单 → CTA 按钮/保存/验证 → 页脚链接；附菜单结构示例、链接填写速查表、发布前检查清单与 FAQ |
 | Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上四个入口 |
-| 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部内置 **Layout palette** 快捷面板，点击追加或拖拽插入到指定位置；右上角提供 **Preview EN / 中文** 预览按钮 |
+| 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部是一条紧凑吸顶的 **Layout palette** 工具条，点击 **+ Add layout** 从右侧滑出布局抽屉（搜索/分组/点击追加/拖拽插入）；右上角提供 **Preview EN / 中文** 预览按钮 |
 
 以上入口同时出现在后台侧边栏 **Page Builder** 分组（Create page / Layout library / Build guide / Menu guide）与 Dashboard 顶部卡片中。
 
@@ -172,10 +172,12 @@ npm run dev                   # http://localhost:3000
 
 **方式二：手动创建** — 进入 **Pages** → **Create New**，填写 **Title (EN)** / **Title (ZH)** 与 **Slug**（例如 `quality-control`，前台访问路径为 `/en/quality-control`、`/zh/quality-control`），然后按下述方式添加区块。
 
-### 编辑页：Layout palette 与折叠摘要
+### 编辑页：Layout palette 抽屉与折叠摘要
 
-- **点击添加**：`Page layout` 顶部的 **Layout palette** 列出全部 89 个区块（带 3:2 预览图、中文名与英文名），支持中英文名称/简介/slug 搜索与 6 个分组筛选；点击卡片即追加到布局末尾，自动提示并滚动到新行。
-- **拖拽插入**：把卡片拖到下方页面布局区域，会出现横向插入线与目标高亮；在目标行上半部松开即插入到该行之前，下半部松开插入到该行之后（越过最后一行则追加到末尾）。
+- **紧凑工具条**：`Page layout` 字段顶部是一条吸顶的 **Layout palette** 工具条（图标、`89 layouts` 徽标、提示文字、**+ Add layout** 按钮与 Layout library / Build guide 链接），不再像旧版那样占据大块页面空间；向下滚动长页面时工具条会停在文档操作栏下方，随时可以添加区块。
+- **右侧布局抽屉**：点击 **+ Add layout** 从右侧滑出 720px 宽的抽屉（移动端全屏），列出全部 89 个区块（3:2 预览图、中文名与英文名），支持中英文名称/简介/slug 搜索与 6 个分组筛选，卡片悬停显示 `+` 角标；支持 `Esc` 关闭、点击遮罩关闭、焦点管理与页面滚动锁定。
+- **点击添加**：点击卡片即追加到布局末尾，抽屉自动关闭、Toast 提示并自动滚动到新行。
+- **拖拽插入**：按住抽屉中的卡片拖到页面布局区域（拖拽时抽屉自动隐藏露出页面），会出现青绿色插入线与目标高亮；在目标行上半部松开即插入到该行之前，下半部松开插入到该行之后（越过最后一行则追加到末尾）。
 - **行默认折叠 + 摘要**：每个区块行初始折叠，行头显示 `序号 · 区块类型 · 内容摘要`（如 `01 Hero banner · Quality you can trace`、`02 Feature grid · Our quality checkpoints`），摘要自动取该区块的主标题或首个子项，长页面也能一眼看清结构；面板右上角 **Collapse All / Show All** 可一键收起或展开全部行。
 - **编辑与排序**：点击行头或箭头展开字段；拖动行首手柄排序；行右侧 `…` 菜单可复制/删除区块；`layout` 至少需要 1 个区块。区块内的中英文内容通过成对的 `xxxEn` / `xxxZh` 字段分别维护。
 - **保存与访问**：点击 **Save** 后访问 `/{locale}/{slug}` 查看（`/en/<slug>` 与 `/zh/<slug>` 新建后即时可访问，无需等待缓存刷新）；也可以直接点击编辑页右上角的 **Preview EN / 中文** 按钮，在新标签页预览并绕过页头/页脚等缓存。若勾选 **Show in fallback navigation**，仅在 **Header Menu** / **Footer** Global 尚未保存过时作为默认导航的回退项；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
@@ -198,11 +200,11 @@ npm run dev                   # http://localhost:3000
 | 文件（`backend/src/`） | 作用 |
 |---|---|
 | `components/admin/AdminViewShell.tsx` | 自定义后台顶层视图的外壳：用 `@payloadcms/next/templates` 的 `DefaultTemplate` 包裹，保留侧边栏与后台主题样式 |
-| `components/admin/CreatePageWizard.tsx` · `CreatePageView.tsx` | **Create page** 两步向导：模板选择、已选区块移除/恢复、字段校验、`POST /api/pages` 创建并跳转编辑页 |
+| `components/admin/CreatePageWizard.tsx` · `CreatePageView.tsx` | **Create page** 两步向导：模板选择、已选区块移除/恢复、字段校验、`POST /api/pages` 创建后展示成功面板（中英文预览 / 进入编辑页） |
 | `components/admin/LayoutLibraryBrowser.tsx` · `LayoutLibraryView.tsx` | **Layout library** 浏览器：区块/模板双标签页、搜索、分组筛选、卡片网格与模板「使用此模板」链接 |
 | `components/admin/GuideView.tsx` | **Build guide** 独立中文操作指南（4 步教程 + 发布前清单 + FAQ + 快捷链接） |
 | `components/admin/MenuGuideView.tsx` | **Menu guide** 独立菜单与页面绑定指南（6 步教程 + 菜单结构示例 + 链接填写速查表 + 检查清单 + FAQ） |
-| `components/admin/BlockPalette.tsx` | 编辑页 `layout` 字段 `beforeInput` 快捷面板：搜索/分组、点击追加、HTML5 拖拽插入（插入线 + 命中行判定） |
+| `components/admin/BlockPalette.tsx` | 编辑页 `layout` 字段 `beforeInput` 组件：紧凑吸顶工具条 + 右侧布局抽屉（搜索/分组、点击追加、HTML5 拖拽插入并自动隐藏抽屉、插入线 + 命中行判定、焦点管理与滚动锁定） |
 | `components/admin/BlockRowLabel.tsx` | 每个区块行的摘要标题：序号 + 区块中英文名 + 内容摘要 |
 | `components/admin/ArrayQuickAdd.tsx` | 数组字段 `beforeInput` 快捷添加面板（**Quick add**）：自动读取子字段生成紧凑表单，校验必填、回车/点击追加、Toast 与焦点管理，新行自动折叠 |
 | `components/admin/ArrayRowLabel.tsx` · `arraySummary.ts` | 数组行摘要标题（`序号 · 主要内容 · 次要内容`，如 `25+ · Years of experience`、`2015 · Founded`、`4 links`）与中英文标签解析 |
@@ -210,7 +212,7 @@ npm run dev                   # http://localhost:3000
 | `components/admin/PageBuilderNav.tsx` · `BuilderDashboard.tsx` · `PagesListBanner.tsx` | 侧边栏快捷入口（4 项）、Dashboard 三步卡片、Pages 列表顶部横幅 |
 | `blocks/blockCatalog.ts` | 布局库展示目录：逐区块中文名、英文名、中文简介、分组与预览图（由 `BLOCK_PRESENTATION` 派生） |
 | `pageTemplates.ts` | 6 套合法双语页面模板（`blank` / `landing` / `company` / `product` / `contact` / `faq`），供向导与布局库共用 |
-| `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `pb-quick-add*` / `pb-array-*` / `block-palette*` / `block-row-label*`），适配明暗主题与响应式 |
+| `app/(payload)/custom.scss` | 上述视图与组件的全部样式（`pb-*` / `pb-quick-add*` / `pb-array-*` / `pb-palette*` / `block-row-label*`），适配明暗主题与响应式 |
 
 ### Layout 布局预览图
 

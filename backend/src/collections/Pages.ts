@@ -131,8 +131,10 @@ export const Pages: CollectionConfig = {
       label: { en: 'Page layout', zh: '页面内容' },
       admin: {
         initCollapsed: true,
-        description:
-          'Use the Layout palette above to click or drag blocks in. Rows start collapsed and show a summary — expand a row to edit its content, drag the handle to reorder. At least one block is required.',
+        description: {
+          en: 'Add sections from the Layout palette above — click a card to append it, or drag it into the layout to insert it anywhere. Rows start collapsed with a summary; expand a row to edit its content.',
+          zh: '通过上方的「布局面板」添加区块：点击卡片追加到末尾，或拖入布局中的指定位置。每行默认折叠并显示摘要，展开即可编辑内容。',
+        },
         components: {
           beforeInput: ['/components/admin/BlockPalette#BlockPalette'],
         },

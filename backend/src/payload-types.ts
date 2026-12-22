@@ -195,7 +195,7 @@ export interface Page {
    */
   slug: string;
   /**
-   * Use the Layout palette above to click or drag blocks in. Rows start collapsed and show a summary — expand a row to edit its content, drag the handle to reorder. At least one block is required.
+   * Add sections from the Layout palette above — click a card to append it, or drag it into the layout to insert it anywhere. Rows start collapsed with a summary; expand a row to edit its content.
    */
   layout?:
     | (
