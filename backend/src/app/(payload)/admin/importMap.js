@@ -1,6 +1,7 @@
 import { BlockRowLabel as BlockRowLabel_6971a98aea2f990fb6f03bf047e00086 } from '../../../components/admin/BlockRowLabel'
 import { BlockPalette as BlockPalette_9e26f19e3de72d244c8264b5d2d4e098 } from '../../../components/admin/BlockPalette'
 import { PagesListBanner as PagesListBanner_e769d9acf38252e094acec2c73ea3ba3 } from '../../../components/admin/PagesListBanner'
+import { PreviewButton as PreviewButton_5f32e6dab79a8c9d0707d0d5893b327a } from '../../../components/admin/PreviewButton'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -40,6 +41,7 @@ export const importMap = {
   "/components/admin/BlockRowLabel#BlockRowLabel": BlockRowLabel_6971a98aea2f990fb6f03bf047e00086,
   "/components/admin/BlockPalette#BlockPalette": BlockPalette_9e26f19e3de72d244c8264b5d2d4e098,
   "/components/admin/PagesListBanner#PagesListBanner": PagesListBanner_e769d9acf38252e094acec2c73ea3ba3,
+  "/components/admin/PreviewButton#PreviewButton": PreviewButton_5f32e6dab79a8c9d0707d0d5893b327a,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,

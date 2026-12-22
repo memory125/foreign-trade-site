@@ -1,11 +1,20 @@
 import type { GlobalConfig } from 'payload'
 
 import { enhancedArray } from '../components/admin/arrayAdmin'
+import { previewButtonComponent, siteSettingsPreviewUrl } from '../components/admin/preview'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   access: {
     read: () => true,
+  },
+  admin: {
+    preview: siteSettingsPreviewUrl,
+    components: {
+      elements: {
+        PreviewButton: previewButtonComponent,
+      },
+    },
   },
   fields: [
     {

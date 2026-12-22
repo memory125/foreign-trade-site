@@ -139,5 +139,10 @@
     "subscribed": "Thanks for subscribing!",
     "copyright": "All rights reserved.",
     "backToTop": "Back to top"
+  },
+  "preview": {
+    "label": "Preview mode · showing latest saved content",
+    "hint": "Front-end cache is bypassed while previewing",
+    "exit": "Exit preview"
   }
 }

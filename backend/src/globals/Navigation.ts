@@ -1,12 +1,21 @@
 import type { GlobalConfig } from 'payload'
 
 import { enhancedArray } from '../components/admin/arrayAdmin'
+import { homePreviewUrl, previewButtonComponent } from '../components/admin/preview'
 
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: { en: 'Header Menu', zh: '顶部菜单' },
   access: {
     read: () => true,
+  },
+  admin: {
+    preview: homePreviewUrl,
+    components: {
+      elements: {
+        PreviewButton: previewButtonComponent,
+      },
+    },
   },
   fields: [
     enhancedArray({

@@ -1,10 +1,18 @@
 import type { CollectionConfig } from 'payload'
 
+import { categoryPreviewUrl, previewButtonComponent } from '../components/admin/preview'
+
 export const Categories: CollectionConfig = {
   slug: 'categories',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'sortOrder'],
+    preview: categoryPreviewUrl,
+    components: {
+      edit: {
+        PreviewButton: previewButtonComponent,
+      },
+    },
   },
   access: {
     read: () => true,

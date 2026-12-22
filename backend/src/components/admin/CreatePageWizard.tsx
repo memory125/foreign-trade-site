@@ -6,6 +6,29 @@ import type { TemplateSummary } from './LayoutLibraryBrowser'
 
 type Props = {
   templates: TemplateSummary[]
+  /** Public front-end origin (no trailing slash), e.g. http://localhost:3000 */
+  previewOrigin: string
+  /** Shared Next.js Draft Mode secret; when set, preview links bypass the front-end cache. */
+  previewSecret?: string | null
+}
+
+type CreatedPage = {
+  id: string | number
+  slug: string
+  title: string
+}
+
+function buildCreatedPreviewUrl(
+  origin: string,
+  secret: string | null | undefined,
+  locale: 'en' | 'zh',
+  slug: string,
+): string {
+  const base = origin.replace(/\/+$/, '')
+  const path = `/${locale}/${slug}`
+  if (!secret) return `${base}${path}`
+  const params = new URLSearchParams({ secret, path })
+  return `${base}/api/preview?${params.toString()}`
 }
 
 function slugify(value: string): string {
@@ -27,8 +50,9 @@ function sanitizeSlugInput(value: string): string {
     .replace(/^-+/, '')
 }
 
-export function CreatePageWizard({ templates }: Props) {
-  const [step, setStep] = useState<1 | 2>(1)
+export function CreatePageWizard({ templates, previewOrigin, previewSecret }: Props) {
+  const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [created, setCreated] = useState<CreatedPage | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [excluded, setExcluded] = useState<Set<number>>(new Set())
   const [titleEn, setTitleEn] = useState('')
@@ -76,6 +100,24 @@ export function CreatePageWizard({ templates }: Props) {
     setStep(1)
     setFieldErrors({})
     setSubmitError(null)
+  }
+
+  const resetWizard = () => {
+    setCreated(null)
+    setSelectedId(null)
+    setExcluded(new Set())
+    setTitleEn('')
+    setTitleZh('')
+    setSlug('')
+    setSlugTouched(false)
+    setShowInNavigation(false)
+    setFieldErrors({})
+    setSubmitError(null)
+    setSubmitting(false)
+    setStep(1)
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
   }
 
   const handleTitleEnChange = (value: string) => {
@@ -177,7 +219,9 @@ export function CreatePageWizard({ templates }: Props) {
       if (!docId) {
         throw new Error('页面已创建，但返回结果中没有页面 ID，请到 Pages 列表查看。')
       }
-      window.location.assign(`/admin/collections/pages/${docId}`)
+      setCreated({ id: docId, slug: cleanSlug, title: titleZh.trim() || titleEn.trim() })
+      setSubmitting(false)
+      setStep(3)
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : '创建页面失败，请稍后重试。')
       setSubmitting(false)
@@ -197,7 +241,7 @@ export function CreatePageWizard({ templates }: Props) {
             Create Page <span>创建页面</span>
           </h1>
           <p className="pb-lead">
-            选一个模板，填写中英文标题和 URL，就能生成包含完整区块的新页面。创建后会自动进入编辑页，可继续增删或拖拽布局。
+            选一个模板，填写中英文标题和 URL，就能生成包含完整区块的新页面。创建后可直接预览中英文前台，或进入编辑页继续增删、拖拽布局。
           </p>
         </div>
         <div className="pb-actions">
@@ -217,11 +261,13 @@ export function CreatePageWizard({ templates }: Props) {
         <li className={`pb-steps__item${step === 1 ? ' is-active' : ' is-done'}`}>
           <span>1</span> 选择模板
         </li>
-        <li className={`pb-steps__item${step === 2 ? ' is-active' : ''}`}>
+        <li
+          className={`pb-steps__item${step === 2 ? ' is-active' : step === 3 ? ' is-done' : ''}`}
+        >
           <span>2</span> 填写页面信息
         </li>
-        <li className="pb-steps__item">
-          <span>3</span> 进入编辑页继续完善
+        <li className={`pb-steps__item${step === 3 ? ' is-active' : ''}`}>
+          <span>3</span> 预览或进入编辑页继续完善
         </li>
       </ol>
 
@@ -276,6 +322,64 @@ export function CreatePageWizard({ templates }: Props) {
               </article>
             ))}
           </div>
+        </section>
+      ) : step === 3 && created ? (
+        <section className="pb-panel pb-created" id="pb-created-panel">
+          <div className="pb-created__head">
+            <span aria-hidden="true" className="pb-created__badge">
+              ✓
+            </span>
+            <div>
+              <h2>Page created · 页面已创建</h2>
+              <p>
+                「{created.title}」已保存到 Pages。现在可以直接在新标签页预览英文或中文前台，也可以进入编辑页继续调整布局与内容。
+              </p>
+            </div>
+          </div>
+
+          <div className="pb-created__urls">
+            <span>
+              EN <code>/en/{created.slug}</code>
+            </span>
+            <span>
+              中文 <code>/zh/{created.slug}</code>
+            </span>
+          </div>
+
+          <div className="pb-actions pb-created__actions">
+            <a
+              className="pb-btn pb-btn--primary pb-btn--lg"
+              href={buildCreatedPreviewUrl(previewOrigin, previewSecret, 'en', created.slug)}
+              id="pb-created-preview-en"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              预览英文前台 · Preview EN ↗
+            </a>
+            <a
+              className="pb-btn pb-btn--primary pb-btn--lg"
+              href={buildCreatedPreviewUrl(previewOrigin, previewSecret, 'zh', created.slug)}
+              id="pb-created-preview-zh"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              预览中文前台 · 中文 ↗
+            </a>
+            <a
+              className="pb-btn pb-btn--lg"
+              href={`/admin/collections/pages/${created.id}`}
+              id="pb-created-open-editor"
+            >
+              进入编辑页继续编辑 →
+            </a>
+            <button className="pb-btn pb-btn--ghost pb-btn--lg" onClick={resetWizard} type="button">
+              + 再创建一个页面
+            </button>
+          </div>
+
+          <p className="pb-field__hint">
+            预览会打开前台对应页面并显示最新保存的内容；之后每次修改，请在编辑页右上角点击 <strong>Preview</strong> 重新预览。
+          </p>
         </section>
       ) : (
         <form className="pb-wizard__form" noValidate onSubmit={handleSubmit}>
@@ -369,7 +473,7 @@ export function CreatePageWizard({ templates }: Props) {
 
               <div className="pb-actions pb-actions--sticky">
                 <button className="pb-btn pb-btn--primary pb-btn--lg" disabled={submitting} type="submit">
-                  {submitting ? '正在创建…' : 'Create page · 创建并进入编辑 →'}
+                  {submitting ? '正在创建…' : 'Create page · 创建页面'}
                 </button>
                 <button className="pb-btn" onClick={backToTemplates} type="button">
                   ← 换一个模板

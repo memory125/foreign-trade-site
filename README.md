@@ -2,9 +2,9 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **89 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 快捷面板（点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松；Pages、Products 与各 Global 编辑页还提供中英文 **Preview** 一键预览（Draft Mode 绕过缓存）。
 
-[界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
+[界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [预览功能](#预览功能) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
 > 示例业务为虚构的工业品出口企业 **NovaTrade Industrial Co., Ltd.**。所有公司信息、产品、图片与客户评价均为演示数据，上线前请替换为真实内容。
 
@@ -32,6 +32,7 @@
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
 - **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。主菜单、下拉子菜单、页面绑定、CTA 与页脚链接的逐步说明见后台 **Menu guide**（`/admin/menu-guide`）。
 - **数组字段快速添加**：Site Settings（公司数据 / 发展历程 / 社交链接）、Header Menu（菜单项 / 下拉子项）、Footer（栏目 / 链接 / 底部链接）与 Products（规格 / 核心特点）的数组字段在列表**顶部**内置 **Quick add** 面板：一次填完一整条，按回车或点击按钮即追加到列表末尾（必填校验、自动清空、焦点回到首个输入框、Toast 确认），无需滚动到列表底部；列表行默认折叠并显示 `序号 · 内容摘要`（如 `05 25+ · Years of experience`、`07 Catalog · /catalog`），展开后子字段以多列网格排布，原有数据结构、拖拽排序与行操作菜单保持不变。
+- **后台一键预览（中英文）**：Pages、Products、Categories、Testimonials 编辑页与 Site Settings、Header Menu、Footer 全局设置页右上角内置醒目的 **Preview EN | 中文** 分体按钮，一键在新标签页打开对应前台页面并可在中英文之间切换；配置 `PREVIEW_SECRET` 后自动启用 Next.js Draft Mode，绕过前台 60 秒缓存直接显示最新保存的内容，预览页底部提供「退出预览」浮条。**Create page** 向导创建成功后直接给出中英文预览入口，**Menu guide** 页头也提供首页预览链接。
 - **产品目录与详情**：支持按分类筛选、按名称/SKU 搜索；产品详情包含规格、特点、应用场景、图片画廊与相关产品，全部在后台维护。
 - **询盘与转化闭环**：联系页表单、Inquiry form 区块、Quote wizard 报价向导、Newsletter capture 订阅模块均直接写入 CMS 的 `inquiries` 集合，后台可集中查看。
 - **组件展示页**：`/en/component-showcase`（中文 `/zh/component-showcase`）本身就是一个由 CMS 区块拼装的长页面，集中展示各区块的真实渲染效果。
@@ -135,7 +136,7 @@ npm run dev                   # http://localhost:3000
 | <http://localhost:3000/en/component-showcase> · `/zh/component-showcase` | 组件展示页（全部区块拼装演示） |
 | <http://localhost:3000/en/about> · `/en/contact` | 关于我们 · 联系我们 / 询盘表单 |
 | <http://localhost:3001/admin> | Payload 管理后台（侧边栏 **Page Builder** 分组含以下四个入口） |
-| <http://localhost:3001/admin/create-page> | **Create page** 页面向导（选择模板 → 填写标题/Slug → 一键创建） |
+| <http://localhost:3001/admin/create-page> | **Create page** 页面向导（选择模板 → 填写标题/Slug → 一键创建 → 预览中英文前台或进入编辑页） |
 | <http://localhost:3001/admin/layout-library> | **Layout library** 布局库（89 个区块 + 6 套页面模板） |
 | <http://localhost:3001/admin/guide> | **Build guide** 中文操作指南（页面搭建） |
 | <http://localhost:3001/admin/menu-guide> | **Menu guide** 菜单与页面绑定指南（主菜单 / 子菜单 / 绑定页面 / CTA / 页脚） |
@@ -151,12 +152,12 @@ npm run dev                   # http://localhost:3000
 
 | 入口 | 地址 | 说明 |
 |---|---|---|
-| **Create page** 创建页面向导 | `/admin/create-page` | 两步向导：选择模板（6 套）→ 填写中英文标题与 Slug，一键创建并自动进入编辑页 |
+| **Create page** 创建页面向导 | `/admin/create-page` | 两步向导：选择模板（6 套）→ 填写中英文标题与 Slug，一键创建；成功页可立即预览中英文前台或进入编辑页 |
 | **Layout library** 布局库 | `/admin/layout-library` | 独立浏览全部 89 个区块与 6 套模板：搜索、分组筛选、预览图与介绍；模板卡片可一键带入创建向导（`?template=<id>`） |
 | **Build guide** 操作指南 | `/admin/guide` | 中文新手引导：创建页面 → 添加/拖拽布局 → 配置 Header Menu 并绑定页面 → 配置 Footer，附发布前检查清单与 FAQ |
 | **Menu guide** 菜单与页面绑定指南 | `/admin/menu-guide` | 独立菜单指引：先创建并发布页面 → 添加主菜单项 → 用 `/slug` 绑定页面 → 添加下拉子菜单 → CTA 按钮/保存/验证 → 页脚链接；附菜单结构示例、链接填写速查表、发布前检查清单与 FAQ |
 | Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上四个入口 |
-| 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部内置 **Layout palette** 快捷面板，点击追加或拖拽插入到指定位置 |
+| 页面编辑页 | `/admin/collections/pages/<id>` | `Page layout` 字段顶部内置 **Layout palette** 快捷面板，点击追加或拖拽插入到指定位置；右上角提供 **Preview EN / 中文** 预览按钮 |
 
 以上入口同时出现在后台侧边栏 **Page Builder** 分组（Create page / Layout library / Build guide / Menu guide）与 Dashboard 顶部卡片中。
 
@@ -166,7 +167,7 @@ npm run dev                   # http://localhost:3000
 
 1. 选择模板：**空白起步页**（1 个区块）、**产品 / 服务落地页**（3）、**公司介绍**（4）、**产品详情页**（4）、**联系与询盘**（4）、**常见问题页**（3）。
 2. 填写中英文标题后会按英文标题自动生成 **URL Slug**（可手动修改）；右侧显示将创建的区块，可点击 `×` 移除或在创建后从布局面板补回（至少保留 1 个区块）。
-3. 点击 **Create page · 创建并进入编辑**，页面创建成功（直接发布）后自动跳转到该页面的编辑页继续完善。
+3. 点击 **Create page · 创建页面**，页面创建成功（直接发布）后进入成功页：可点击 **预览英文前台 · Preview EN** 或 **预览中文前台 · 中文** 在新标签页查看前台效果，或点击 **进入编辑页继续编辑** 继续完善布局。
 4. 在 **Layout library** 的 **Templates** 标签页点击「使用此模板」也会直接进入向导第二步（如 `/admin/create-page?template=product`）。
 
 **方式二：手动创建** — 进入 **Pages** → **Create New**，填写 **Title (EN)** / **Title (ZH)** 与 **Slug**（例如 `quality-control`，前台访问路径为 `/en/quality-control`、`/zh/quality-control`），然后按下述方式添加区块。
@@ -177,7 +178,7 @@ npm run dev                   # http://localhost:3000
 - **拖拽插入**：把卡片拖到下方页面布局区域，会出现横向插入线与目标高亮；在目标行上半部松开即插入到该行之前，下半部松开插入到该行之后（越过最后一行则追加到末尾）。
 - **行默认折叠 + 摘要**：每个区块行初始折叠，行头显示 `序号 · 区块类型 · 内容摘要`（如 `01 Hero banner · Quality you can trace`、`02 Feature grid · Our quality checkpoints`），摘要自动取该区块的主标题或首个子项，长页面也能一眼看清结构；面板右上角 **Collapse All / Show All** 可一键收起或展开全部行。
 - **编辑与排序**：点击行头或箭头展开字段；拖动行首手柄排序；行右侧 `…` 菜单可复制/删除区块；`layout` 至少需要 1 个区块。区块内的中英文内容通过成对的 `xxxEn` / `xxxZh` 字段分别维护。
-- **保存与访问**：点击 **Save** 后访问 `/{locale}/{slug}` 查看（`/en/<slug>` 与 `/zh/<slug>` 新建后即时可访问，无需等待缓存刷新）。若勾选 **Show in fallback navigation**，仅在 **Header Menu** / **Footer** Global 尚未保存过时作为默认导航的回退项；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
+- **保存与访问**：点击 **Save** 后访问 `/{locale}/{slug}` 查看（`/en/<slug>` 与 `/zh/<slug>` 新建后即时可访问，无需等待缓存刷新）；也可以直接点击编辑页右上角的 **Preview EN / 中文** 按钮，在新标签页预览并绕过页头/页脚等缓存。若勾选 **Show in fallback navigation**，仅在 **Header Menu** / **Footer** Global 尚未保存过时作为默认导航的回退项；保存自定义菜单后，请直接在 **Globals → Header Menu** 里添加页面链接（如 `/quality-control`）。
 
 ### 6 个区块分组
 
@@ -231,9 +232,34 @@ npm run dev                   # http://localhost:3000
 
 ---
 
+## 预览功能
+
+后台在编辑页右上角（**Save** 按钮旁）提供醒目的 **Preview EN / 中文** 分体按钮，一键在新标签页打开对应的前台页面，并可在中英文预览之间切换：
+
+| 编辑对象 | 预览地址 | 说明 |
+|---|---|---|
+| Pages | `/{locale}/{slug}` | 按文档 slug 预览动态页面（如 `/en/quality-control`、`/zh/quality-control`）；新建且 slug 为空时不显示按钮 |
+| Products | `/{locale}/products/{slug}` | 产品详情页（名称、描述、规格、图片等，按文档语言预览） |
+| Categories | `/{locale}/products?category={slug}` | 产品列表按该分类筛选的结果 |
+| Testimonials | `/{locale}` | 首页客户评价区域 |
+| Site Settings | `/{locale}/about` | 关于页（stats / milestones / about 文案）与页脚联系方式 |
+| Header Menu（Navigation） | `/{locale}` | 首页（页头菜单、下拉菜单与 CTA） |
+| Footer | `/{locale}` | 首页（页脚全部配置） |
+
+- **按钮状态**：主按钮对应当前编辑的文档语言（`en` → EN，`zh` → 中文），右侧副按钮一键切换到另一种语言；有未保存修改时按钮变为橙色并弹出 Toast 提醒「预览显示的是已保存的内容，请先保存最新修改再预览」。Payload 会在保存后重新计算预览 URL。
+- **绕过前台缓存（Draft Mode）**：在 `backend/.env` 与 `frontend/.env.local` 中配置相同的 `PREVIEW_SECRET` 后，Preview 按钮打开 `/api/preview?secret=...&path=/{locale}/...`（`frontend/src/app/api/preview/route.ts`）：校验密钥与路径（仅允许 `/en`、`/zh` 站内路径，防止开放重定向）后启用 Next.js Draft Mode 并跳转到目标页。预览期间：
+  - 所有 `fetch()`（包括默认 `revalidate: 60` 的页头/页脚/站点设置/产品/首页数据）跳过 Next.js 数据缓存直连 Payload，页面跳过 ISR 响应缓存，因此保存后刷新即可看到最新内容；普通访客仍命中原有缓存。
+  - 页面底部显示「预览模式 · 正在显示最新保存的内容」浮条，点击 **退出预览** 会通过 `/api/preview/exit` 关闭 Draft Mode、清除预览 Cookie 并返回当前页面。
+  - 预览 Cookie 仅对当前浏览器会话生效，关闭浏览器后自动失效；Draft Mode 的 `__prerender_bypass` Cookie 由 Next.js 在每次 `next build` 后自动轮换。
+- **未配置 `PREVIEW_SECRET` 时**：Preview 按钮直接打开前台公开地址（仍可预览，但页头/页脚/产品等使用 60 秒缓存的页面需等待缓存过期或重启前端才能看到最新内容）。
+- **创建页面向导与菜单指南**：`/admin/create-page` 创建成功后停留在成功页，提供 **预览英文前台 · Preview EN**、**预览中文前台 · 中文** 与 **进入编辑页继续编辑** 按钮；**Menu guide**（`/admin/menu-guide`）页头同样提供首页中英文预览入口。
+- **相关实现**：`backend/src/components/admin/preview.ts`（前台地址、`admin.preview` URL 生成、密钥拼接）、`PreviewButton.tsx`（替换 Payload 原生图标按钮的自定义组件）、各 Collection / Global 的 `admin.preview` 与 `PreviewButton` 注册、`frontend/src/lib/preview.ts`（安全路径校验）与 `frontend/src/components/preview-bar.tsx`（预览浮条）。新增或移动后台组件后需运行 `npm run generate:importmap` 并重启后端。
+
+---
+
 ## 自定义菜单与页脚
 
-顶部导航与页脚由两个独立的 Payload Global 管理，入口在后台左侧 **Globals → Header Menu** 与 **Globals → Footer**。保存后前台 SSR 页面中的页头/页脚最多约 60 秒（`[locale]/layout.tsx` 中 `fetchPayload` 的 `revalidate: 60`）自动更新，无需重启服务或修改代码；如需立即看到可重启前端开发服务器。
+顶部导航与页脚由两个独立的 Payload Global 管理，入口在后台左侧 **Globals → Header Menu** 与 **Globals → Footer**。保存后前台 SSR 页面中的页头/页脚最多约 60 秒（`[locale]/layout.tsx` 中 `fetchPayload` 的 `revalidate: 60`）自动更新，无需重启服务或修改代码；如需立即看到，可在编辑页点击 **Preview EN / 中文**（Draft Mode 绕过缓存）或重启前端开发服务器。**Menu guide** 页头也提供首页中英文预览按钮。
 
 ### 顶部菜单（Header Menu，slug `navigation`）
 
@@ -300,7 +326,7 @@ foreign-trade-site/
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
 │   │   ├── components/
 │   │   │   ├── AutoFillLogin.tsx         # 开发模式登录页自动填充
-│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/菜单指南/布局面板/行摘要/导航/仪表盘横幅）+ 数组快速添加与紧凑行（ArrayQuickAdd / ArrayRowLabel / arrayAdmin / arraySummary）
+│   │   │   └── admin/                    # Page Builder 后台视图与组件（向导/布局库/指南/菜单指南/布局面板/行摘要/导航/仪表盘横幅）+ 数组快速添加与紧凑行（ArrayQuickAdd / ArrayRowLabel / arrayAdmin / arraySummary）+ 前台预览（preview.ts / PreviewButton.tsx）
 │   │   ├── globals/                      # 全局配置：SiteSettings / Navigation（顶部菜单）/ Footer（页脚）
 │   │   ├── pageTemplates.ts              # ★ 6 套页面模板（Create page 向导与 Layout library 共用）
 │   │   ├── payload.config.ts             # 数据库、本地化、CORS、Globals 注册、Admin 视图与组件配置
@@ -323,11 +349,13 @@ foreign-trade-site/
 ├── frontend/                             # Next.js 16 前端站点（:3000）
 │   ├── src/
 │   │   ├── app/[locale]/                 # 首页 / 产品 / 关于 / 联系 / [...slug] 动态页面（force-dynamic 即时生效）/ Server Actions
+│   │   ├── app/api/preview/              # Draft Mode 预览入口（route.ts）与退出（exit/route.ts）
 │   │   ├── app/{sitemap,robots}.ts       # SEO 路由
-│   │   ├── components/                   # page-renderer.tsx、layout/、sections/、ui/（shadcn/ui）与交互区块组件
+│   │   ├── components/                   # page-renderer.tsx、preview-bar.tsx（预览浮条）、layout/、sections/、ui/（shadcn/ui）与交互区块组件
 │   │   ├── i18n/                         # next-intl 路由与请求配置
 │   │   ├── messages/{en,zh}.json         # 界面文案
 │   │   ├── lib/payload.ts                # fetchPayload()（默认 revalidate 60，可传第 5 参数覆盖缓存）/ 媒体 URL / 询盘提交
+│   │   ├── lib/preview.ts                # 预览 Cookie 常量与安全路径校验
 │   │   ├── lib/site-navigation.ts        # 菜单/页脚双语取值、链接解析、激活态与模板占位符
 │   │   └── proxy.ts                      # 语言路由（Next 16 Proxy）
 │   ├── .env.example
@@ -379,6 +407,8 @@ foreign-trade-site/
 | `NEXT_PUBLIC_ADMIN_AUTOFILL` | 否 | 未定义（`NODE_ENV=development` 时开启） | 是否在登录页自动填充演示账号；`true` / `false` |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | 否 | `admin@novatrade.example` | 自动填充邮箱 |
 | `NEXT_PUBLIC_ADMIN_PASSWORD` | 否 | `Admin@123456` | 自动填充密码 |
+| `FRONTEND_URL` | 否 | `http://localhost:3000` | 后台 Preview 按钮指向的前台地址（也支持 `NEXT_PUBLIC_FRONTEND_URL` / `NEXT_PUBLIC_SITE_URL` 回退） |
+| `PREVIEW_SECRET` | 否 | — | 与前端相同的 Draft Mode 预览密钥；配置后 Preview 链接经 `/api/preview` 绕过前台缓存，未配置则直接打开前台公开地址 |
 
 ### 前端 `frontend/.env.local`（模板：`frontend/.env.example`）
 
@@ -387,6 +417,7 @@ foreign-trade-site/
 | `PAYLOAD_API_URL` | 否 | `http://localhost:3001` | 服务端取数地址（`fetchPayload`） |
 | `NEXT_PUBLIC_PAYLOAD_URL` | 否 | `http://localhost:3001` | 浏览器访问媒体文件的后端地址（`mediaUrl`） |
 | `NEXT_PUBLIC_SITE_URL` | 否 | `http://localhost:3000` | 用于 `sitemap.ts`、`robots.ts` 与 JSON-LD 的正式站点域名 |
+| `PREVIEW_SECRET` | 否 | — | Draft Mode 预览密钥，必须与 `backend/.env` 中的 `PREVIEW_SECRET` 一致；未配置时 `/api/preview` 返回 401 |
 
 ---
 
@@ -395,7 +426,9 @@ foreign-trade-site/
 1. **修改密钥与账号**：设置强随机 `PAYLOAD_SECRET`，修改或替换默认演示管理员账号与密码，并保持 `NEXT_PUBLIC_ADMIN_AUTOFILL` 关闭（生产构建下未显式设置时默认即为关闭）。
 2. **配置域名与 CORS**：
    - `backend/src/payload.config.ts` 的 `cors` 加入前端正式域名；
-   - 前端设置 `PAYLOAD_API_URL`、`NEXT_PUBLIC_PAYLOAD_URL` 为后端正式地址，`NEXT_PUBLIC_SITE_URL` 为前端正式域名。
+   - 前端设置 `PAYLOAD_API_URL`、`NEXT_PUBLIC_PAYLOAD_URL` 为后端正式地址，`NEXT_PUBLIC_SITE_URL` 为前端正式域名；
+   - 后端设置 `FRONTEND_URL` 为前端正式域名（供 Preview 按钮生成前台链接）；
+   - 前后端设置相同的强随机 `PREVIEW_SECRET`（如 `openssl rand -hex 24`），启用绕过缓存的 Draft Mode 预览。
 3. **构建与启动**：
 
    ```bash
@@ -431,11 +464,11 @@ foreign-trade-site/
 8. **如何修改品牌色与界面文案？**
    品牌色在 `frontend/src/app/globals.css` 的 CSS 变量中（`--navy`、`--teal`、`--accent` 等）；界面文案在 `frontend/src/messages/en.json` 与 `zh.json` 中，键名一一对应，开发模式热更新。
 9. **如何自定义顶部菜单与页脚？**
-   登录后台进入 **Globals → Header Menu** / **Globals → Footer** 修改并保存，前台约 60 秒内自动生效（`fetchPayload` 的 `revalidate: 60` 缓存）；如需立即看到效果可重启前端开发服务器。站内链接填写 `/` 开头的路径（不要带 `/en`、`/zh` 前缀），外链填写完整 `https://...`。需要恢复演示菜单与页脚时运行 `cd backend; npx tsx add-navigation-footer.ts`，不会影响页面、产品与询盘数据。
+   登录后台进入 **Globals → Header Menu** / **Globals → Footer** 修改并保存，前台约 60 秒内自动生效（`fetchPayload` 的 `revalidate: 60` 缓存）；如需立即看到效果，可在编辑页右上角点击 **Preview EN / 中文**（配置 `PREVIEW_SECRET` 后启用 Draft Mode 绕过缓存）或重启前端开发服务器。站内链接填写 `/` 开头的路径（不要带 `/en`、`/zh` 前缀），外链填写完整 `https://...`。需要恢复演示菜单与页脚时运行 `cd backend; npx tsx add-navigation-footer.ts`，不会影响页面、产品与询盘数据。
 10. **后台开发模式出现 hydration 报错（`data-new-gr-c-s-check-loaded` / `data-gr-ext-installed` 等）？**
     这是 Grammarly、翻译/密码管理等浏览器扩展在 React hydration 之前向 `<html>` / `<body>` 注入属性导致的误报，不影响生产构建与后台功能。项目已内置处理：`payload.config.ts` 开启 `admin.suppressHydrationWarning`（作用于 `<html>`）；由于 Payload 3.91 的 `RootLayout` 未把该属性传给 `<body>`，`backend/scripts/patch-payload-root-layout.mjs` 会在 `npm install`（`postinstall`）时为 `@payloadcms/next` 编译产物中的 `<body>` 补上 `suppressHydrationWarning: true`。若曾用 `npm install --ignore-scripts` 安装或升级了 Payload，请在后端目录重新运行 `npm install`（或 `node scripts/patch-payload-root-layout.mjs`）并重启 `npm run dev`；若脚本提示找不到 `<body>`，需按新版 Payload 的 `RootLayout` 调整脚本。前端 `[locale]/layout.tsx` 的 `<html>` / `<body>` 也已直接声明 `suppressHydrationWarning`。临时禁用对应扩展并刷新页面同样可以消除该报错。
 11. **新建页面或修改布局后，前台多久能看到？**
-    页面即时生效：后台保存即时写入数据库，前台动态路由 `frontend/src/app/[locale]/[...slug]/page.tsx` 声明了 `export const dynamic = 'force-dynamic'`，并通过 `fetchPayload(..., { cache: 'no-store', revalidate: 0 })` 每次请求读取 `pages` 与 `products`，因此新建页面访问 `/en/<slug>`、`/zh/<slug>`（含中文版）以及保存修改后刷新即可看到，不再出现首次 404 或 60 秒延迟。页头/页脚/站点设置等布局数据（`[locale]/layout.tsx`）仍使用默认 `revalidate: 60` 缓存，最多约 1 分钟后更新，或重启前端 dev 立即生效。若数据异常，可直接请求后端 `/api/pages?where[slug][equals]=<slug>&locale=zh` 确认数据已写入。
+    页面即时生效：后台保存即时写入数据库，前台动态路由 `frontend/src/app/[locale]/[...slug]/page.tsx` 声明了 `export const dynamic = 'force-dynamic'`，并通过 `fetchPayload(..., { cache: 'no-store', revalidate: 0 })` 每次请求读取 `pages` 与 `products`，因此新建页面访问 `/en/<slug>`、`/zh/<slug>`（含中文版）以及保存修改后刷新即可看到，不再出现首次 404 或 60 秒延迟。页头/页脚/站点设置/产品详情/首页等仍使用默认 `revalidate: 60` 缓存，普通访客最多约 1 分钟后看到更新；编辑时点击编辑页右上角的 **Preview EN / 中文**（配置 `PREVIEW_SECRET` 后启用 Draft Mode）可立即绕过缓存查看最新保存的内容。若数据异常，可直接请求后端 `/api/pages?where[slug][equals]=<slug>&locale=zh` 确认数据已写入。
 12. **为什么后台页面里自定义的区块行摘要不生效 / 新增后台视图 404 或样式丢失？**
     - 区块行摘要通过区块定义的 `admin.components.Label` 注入（`withBlockPresentation()` 已统一处理）；若在 Array 字段里自定义才使用 `RowLabel`。
     - 新增或移动 `components/admin/*` 后需运行 `npm run generate:importmap` 并重启后端 `npm run dev`；修改 `payload.config.ts` 中的 `admin.components.views` 后也必须重启后端。

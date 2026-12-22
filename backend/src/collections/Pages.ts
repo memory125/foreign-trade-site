@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { withBlockPresentation } from '../blocks/blockPresentation'
+import { pagePreviewUrl, previewButtonComponent } from '../components/admin/preview'
 import { AnnouncementBlock } from '../blocks/AnnouncementBlock'
 import { BeforeAfterBlock } from '../blocks/BeforeAfterBlock'
 import { BentoBlock } from '../blocks/BentoBlock'
@@ -97,8 +98,12 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'titleEn',
     defaultColumns: ['titleEn', 'slug', 'showInNavigation', 'sortOrder'],
     description: 'Create custom pages from reusable content blocks.',
+    preview: pagePreviewUrl,
     components: {
       beforeList: ['/components/admin/PagesListBanner#PagesListBanner'],
+      edit: {
+        PreviewButton: previewButtonComponent,
+      },
     },
   },
   access: {

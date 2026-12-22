@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
+import { PreviewBar } from '@/components/preview-bar'
 import { fetchPayload } from '@/lib/payload'
 import {
   pick,
@@ -111,6 +112,7 @@ export default async function LocaleLayout({
             pages={navPages}
             footer={footer}
           />
+          <PreviewBar />
         </NextIntlClientProvider>
       </body>
     </html>

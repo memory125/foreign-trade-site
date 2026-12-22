@@ -2,6 +2,7 @@ import type { AdminViewServerProps } from 'payload'
 import React from 'react'
 
 import { AdminViewShell } from './AdminViewShell'
+import { buildPreviewUrl } from './preview'
 
 interface MenuStep {
   id: string
@@ -376,6 +377,24 @@ export function MenuGuideView(props: AdminViewServerProps) {
           <div className="pb-actions">
             <a className="pb-btn pb-btn--primary" href="/admin/globals/navigation">
               打开 Header Menu →
+            </a>
+            <a
+              className="pb-btn"
+              href={buildPreviewUrl('/en')}
+              rel="noopener noreferrer"
+              target="_blank"
+              title="在新标签页预览英文首页（含页头菜单）"
+            >
+              预览首页 EN ↗
+            </a>
+            <a
+              className="pb-btn"
+              href={buildPreviewUrl('/zh')}
+              rel="noopener noreferrer"
+              target="_blank"
+              title="在新标签页预览中文首页（含页头菜单）"
+            >
+              预览首页 中文 ↗
             </a>
             <a className="pb-btn" href="/admin/globals/footer">
               Footer · 页脚设置

@@ -6,6 +6,7 @@ import { PAGE_TEMPLATES } from '../../pageTemplates'
 import { AdminViewShell } from './AdminViewShell'
 import { CreatePageWizard } from './CreatePageWizard'
 import type { TemplateSummary } from './LayoutLibraryBrowser'
+import { frontendOrigin } from './preview'
 
 export function CreatePageView(props: AdminViewServerProps) {
   const templates: TemplateSummary[] = PAGE_TEMPLATES.map((template) => ({
@@ -29,7 +30,11 @@ export function CreatePageView(props: AdminViewServerProps) {
 
   return (
     <AdminViewShell viewProps={props}>
-      <CreatePageWizard templates={templates} />
+      <CreatePageWizard
+        previewOrigin={frontendOrigin()}
+        previewSecret={process.env.PREVIEW_SECRET || ''}
+        templates={templates}
+      />
     </AdminViewShell>
   )
 }

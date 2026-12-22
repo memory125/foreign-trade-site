@@ -1,12 +1,19 @@
 import type { CollectionConfig } from 'payload'
 
 import { enhancedArray } from '../components/admin/arrayAdmin'
+import { previewButtonComponent, productPreviewUrl } from '../components/admin/preview'
 
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'sku', 'category', 'featured', 'sortOrder'],
+    preview: productPreviewUrl,
+    components: {
+      edit: {
+        PreviewButton: previewButtonComponent,
+      },
+    },
   },
   access: {
     read: () => true,

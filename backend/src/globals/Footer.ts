@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { enhancedArray } from '../components/admin/arrayAdmin'
+import { homePreviewUrl, previewButtonComponent } from '../components/admin/preview'
 
 const linkFields = (): Field[] => [
   {
@@ -40,6 +41,14 @@ export const Footer: GlobalConfig = {
   label: { en: 'Footer', zh: '页脚' },
   access: {
     read: () => true,
+  },
+  admin: {
+    preview: homePreviewUrl,
+    components: {
+      elements: {
+        PreviewButton: previewButtonComponent,
+      },
+    },
   },
   fields: [
     {

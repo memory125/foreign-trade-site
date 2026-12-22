@@ -139,5 +139,10 @@
     "subscribed": "感谢订阅！",
     "copyright": "版权所有。",
     "backToTop": "返回顶部"
+  },
+  "preview": {
+    "label": "预览模式 · 正在显示最新保存的内容",
+    "hint": "预览期间已绕过前台缓存",
+    "exit": "退出预览"
   }
 }
