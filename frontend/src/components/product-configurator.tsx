@@ -133,7 +133,7 @@ export function ProductConfigurator({
       <div className="container-shell relative">
         <SectionHeading label={eyebrow} title={heading} description={subheading} />
 
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
           {/* Live preview card */}
           <div className="lg:sticky lg:top-28">
             <div className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white shadow-[0_50px_100px_-60px_rgba(11,26,46,0.9)] sm:p-8">
@@ -253,7 +253,7 @@ export function ProductConfigurator({
                   </div>
 
                   <div
-                    className="mt-5 grid gap-2.5 sm:grid-cols-2"
+                    className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
                     role="group"
                     aria-label={group.name}
                   >

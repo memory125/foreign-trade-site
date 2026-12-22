@@ -92,7 +92,7 @@ export function TestimonialCarousel({
                 aria-label={`Testimonial ${index + 1}`}
                 onClick={() => setActive(index)}
                 className={cn(
-                  'h-1.5 rounded-full transition-all',
+                  "relative h-1.5 rounded-full transition-all before:absolute before:-inset-x-1 before:-inset-y-3 before:content-['']",
                   active === index ? 'w-8 bg-teal' : 'w-3 bg-slate-300 hover:bg-slate-400',
                 )}
               />

@@ -388,7 +388,7 @@ export async function PageRenderer({
                 const media = (
                   <div
                     className={`relative overflow-hidden ${shape} ${ratio} ${
-                      horizontal ? `col-span-12 ${columns.image}` : 'w-full'
+                      horizontal ? `col-span-full ${columns.image}` : 'w-full'
                     } ${dark ? 'ring-1 ring-white/10' : 'ring-1 ring-slate-200/60'}`}
                   >
                     {image ? (
@@ -401,7 +401,7 @@ export async function PageRenderer({
                 )
 
                 const copy = (
-                  <div className={horizontal ? `col-span-12 ${columns.text}` : ''}>
+                  <div className={horizontal ? `col-span-full ${columns.text}` : ''}>
                     {field(row, 'eyebrow', locale) && (
                       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal">
                         <span className="h-px w-6 bg-teal" />
@@ -466,7 +466,7 @@ export async function PageRenderer({
                   >
                     <div className="container-shell py-16 lg:py-24">
                       {horizontal ? (
-                        <div className={`grid grid-cols-12 gap-10 lg:gap-16 ${align}`}>
+                        <div className={`grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16 ${align}`}>
                           {imageFirst ? (
                             <>
                               {media}
@@ -603,7 +603,7 @@ export async function PageRenderer({
                   title={field(block, 'heading', locale)}
                   description={field(block, 'subheading', locale)}
                 />
-                <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, i) => {
                     const image = isMedia(item.image as MediaItem) ? mediaUrl(item.image as MediaItem) : ''
                     return (
@@ -682,7 +682,7 @@ export async function PageRenderer({
           const embed = String(block.embedUrl || 'https://www.openstreetmap.org/export/embed.html?bbox=113.85%2C22.50%2C114.20%2C22.70&layer=mapnik')
           return (
             <section key={key} className="section-pad bg-slate-50">
-              <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+              <div className="container-shell grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '到访我们' : 'VISIT US'}
@@ -702,7 +702,7 @@ export async function PageRenderer({
                         <p className="text-xs font-bold uppercase tracking-wider text-teal">
                           {locale === 'zh' ? '电话' : 'Phone'}
                         </p>
-                        <a href={`tel:${String(block.phone).replace(/\s/g, '')}`} className="mt-1 block text-sm font-semibold text-navy hover:text-teal">
+                        <a href={`tel:${String(block.phone).replace(/\s/g, '')}`} className="mt-1 block py-1.5 text-sm font-semibold text-navy hover:text-teal">
                           {String(block.phone)}
                         </a>
                       </div>
@@ -712,7 +712,7 @@ export async function PageRenderer({
                         <p className="text-xs font-bold uppercase tracking-wider text-teal">
                           {locale === 'zh' ? '邮箱' : 'Email'}
                         </p>
-                        <a href={`mailto:${String(block.email)}`} className="mt-1 block break-all text-sm font-semibold text-navy hover:text-teal">
+                        <a href={`mailto:${String(block.email)}`} className="mt-1 block break-all py-1.5 text-sm font-semibold text-navy hover:text-teal">
                           {String(block.email)}
                         </a>
                       </div>
@@ -844,7 +844,7 @@ export async function PageRenderer({
                   title={field(block, 'heading', locale)}
                   description={field(block, 'subheading', locale)}
                 />
-                <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, i) => {
                     const Icon = icons[String(item.icon || 'file')] || FileText
                     return (
@@ -903,7 +903,7 @@ export async function PageRenderer({
                   <table className="w-full min-w-[560px] border-collapse text-center">
                     <thead>
                       <tr className="bg-slate-50">
-                        <th className="w-1/4 p-5 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        <th className="sticky left-0 z-10 w-1/4 border-r border-slate-100 bg-slate-50 p-5 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">
                           {locale === 'zh' ? '功能' : 'Feature'}
                         </th>
                         {plans.map((plan, i) => (
@@ -919,7 +919,7 @@ export async function PageRenderer({
                     <tbody>
                       {features.map((feature, i) => (
                         <tr key={i} className="border-t border-slate-100">
-                          <td className="p-5 text-left text-sm font-medium text-navy">
+                          <td className="sticky left-0 z-10 border-r border-slate-100 bg-white p-5 text-left text-sm font-medium text-navy">
                             {field(feature, 'label', locale)}
                           </td>
                           {plans.map((_, p) => (
@@ -932,6 +932,9 @@ export async function PageRenderer({
                     </tbody>
                   </table>
                 </div>
+                <p className="mt-3 text-xs font-medium text-slate-500 sm:hidden">
+                  {locale === 'zh' ? '左右滑动查看全部方案 →' : 'Swipe sideways to compare all plans →'}
+                </p>
               </div>
             </section>
           )
@@ -940,7 +943,7 @@ export async function PageRenderer({
         if (block.blockType === 'inquiry-form') {
           return (
             <section key={key} className="section-pad bg-slate-50">
-              <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+              <div className="container-shell grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '索取报价' : 'GET A QUOTE'}
@@ -1013,7 +1016,7 @@ export async function PageRenderer({
             .filter(Boolean)
           return (
             <section key={key} className="section-pad overflow-hidden bg-slate-50">
-              <div className="container-shell grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="container-shell grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <div className="lg:col-span-5">
                   {field(block, 'eyebrow', locale) && (
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal">
@@ -1171,7 +1174,7 @@ export async function PageRenderer({
           }))
           return (
             <section key={key} className="section-pad bg-slate-50">
-              <div className="container-shell grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center">
+              <div className="container-shell grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '价格估算' : 'ESTIMATE'}
@@ -1214,7 +1217,7 @@ export async function PageRenderer({
           }))
           return (
             <section key={key} className="section-pad bg-white">
-              <div className="container-shell grid gap-12 lg:grid-cols-2 lg:gap-20">
+              <div className="container-shell grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '能力指标' : 'CAPABILITY'}
@@ -1249,7 +1252,7 @@ export async function PageRenderer({
           const bg = style === 'dark' ? 'bg-navy' : style === 'gradient' ? 'bg-gradient-to-r from-navy to-teal' : 'bg-slate-50'
           return (
             <section key={key} className={`section-pad ${bg}`}>
-              <div className="container-shell grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+              <div className="container-shell grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
                 <div>
                   <h2 className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${style === 'light' ? 'text-navy' : 'text-white'}`}>
                     {field(block, 'heading', locale)}
@@ -1274,7 +1277,7 @@ export async function PageRenderer({
             .filter(Boolean)
           return (
             <section key={key} className="section-pad bg-white">
-              <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+              <div className="container-shell grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '360° 查看' : '360° VIEW'}
@@ -1301,7 +1304,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((item, i) => {
                     const image = isMedia(item.image as MediaItem) ? mediaUrl(item.image as MediaItem) : ''
                     return (
@@ -1374,7 +1377,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                   {items.map((item, i) => {
                     const Icon = icons[String(item.icon || 'check')] || Check
                     return (
@@ -1418,7 +1421,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((item, i) => {
                     const Icon = icons[String(item.type || 'email')] || Mail
                     return (
@@ -1475,7 +1478,7 @@ export async function PageRenderer({
           }))
           return (
             <section key={key} className="section-pad bg-slate-50">
-              <div className="container-shell grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+              <div className="container-shell grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
                 <div>
                   <SectionHeading
                     label={locale === 'zh' ? '快速报价' : 'QUICK QUOTE'}
@@ -1595,7 +1598,7 @@ export async function PageRenderer({
                   title={field(block, 'heading', locale)}
                   description={field(block, 'subheading', locale)}
                 />
-                <div className="mt-12 grid gap-5 md:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
                   {pages.map((page, i) => (
                     <Link
                       key={page.id}
@@ -1636,7 +1639,7 @@ export async function PageRenderer({
                   title={field(block, 'heading', locale)}
                   description={field(block, 'subheading', locale)}
                 />
-                <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((item) => (
                     <ProductCard key={item.id} product={item} locale={locale} />
                   ))}
@@ -1657,7 +1660,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, i) => (
                     <figure key={item.id || i} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                       <Quote className="h-7 w-7 text-teal/30" />
@@ -2170,7 +2173,7 @@ export async function PageRenderer({
           return (
             <section key={key} className="section-pad bg-white">
               <div className="container-shell">
-                <div className="grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
                   <div className="lg:sticky lg:top-28 lg:self-start">
                     <SectionHeading
                       label={locale === 'zh' ? '技术规格' : 'SPECIFICATIONS'}
@@ -2612,7 +2615,7 @@ export async function PageRenderer({
           const image = isMedia(block.image as never) ? mediaUrl(block.image as never) : ''
           return (
             <section key={key} className="section-pad bg-white">
-              <div className="container-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+              <div className="container-shell grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
                 <div className={block.imagePosition === 'left' ? 'lg:order-2' : ''}>
                   {field(block, 'heading', locale) && (
                     <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
@@ -2647,7 +2650,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((item, i) => {
                     const Icon = featureIcons[String(item.icon || 'check')] || Check
                     return (
@@ -2683,7 +2686,7 @@ export async function PageRenderer({
                   title={field(block, 'heading', locale)}
                   description={field(block, 'subheading', locale)}
                 />
-                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {selected.map((product) => (
                     <ProductCard key={product.id} product={product} locale={locale} />
                   ))}
@@ -2759,7 +2762,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="relative mt-14 grid gap-10 md:grid-cols-4">
+                <div className="relative mt-14 grid grid-cols-1 gap-10 md:grid-cols-4">
                   <div className="absolute left-0 right-0 top-5 hidden h-px bg-teal/30 md:block" />
                   {items.map((item, i) => (
                     <div key={i} className="relative pl-6 md:pl-0">
@@ -2800,7 +2803,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className={`mt-12 grid gap-4 ${columnClass}`}>
+                <div className={`mt-12 grid grid-cols-1 gap-4 ${columnClass}`}>
                   {images.map((src, i) => (
                     <div key={i} className="product-frame group relative aspect-[4/3]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -2825,7 +2828,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, i) => (
                     <figure
                       key={i}
@@ -2929,7 +2932,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-14 grid gap-4 md:grid-cols-3">
+                <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
                   {items.map((item, i) => {
                     const large = item.size === 'large'
                     const Icon = bentoIcons[String(item.icon || 'sparkles')] || Sparkles
@@ -2990,7 +2993,7 @@ export async function PageRenderer({
                   return (
                     <div
                       key={i}
-                      className={`grid items-center gap-12 border-t border-slate-100 py-20 lg:grid-cols-2 lg:gap-20 ${i === 0 ? 'border-t-0' : ''}`}
+                      className={`grid grid-cols-1 items-center gap-12 border-t border-slate-100 py-20 lg:grid-cols-2 lg:gap-20 ${i === 0 ? 'border-t-0' : ''}`}
                     >
                       <div className={item.reverse ? 'lg:order-2' : ''}>
                         {Boolean(item.number) && (
@@ -3049,7 +3052,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-center">
+                <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-center">
                   {items.map((item, i) => {
                     const features = (item.features as PageBlock[] | undefined) || []
                     const featured = Boolean(item.featured)
@@ -3122,7 +3125,7 @@ export async function PageRenderer({
                   description={field(block, 'subheading', locale)}
                   align="center"
                 />
-                <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((item, i) => {
                     const avatar = isMedia(item.avatar as MediaItem) ? mediaUrl(item.avatar as MediaItem) : ''
                     return (

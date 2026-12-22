@@ -219,13 +219,13 @@ export function ContainerPlanner({
       <div className="container-shell relative">
         <SectionHeading label={eyebrow} title={heading} description={subheading} />
 
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
           {/* Controls + visual */}
           <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_40px_90px_-60px_rgba(11,26,46,0.5)] sm:p-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
               {presetLabel}
             </p>
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {presets.map((item, index) => {
                 const active = index === Math.min(presetIndex, presets.length - 1)
                 return (

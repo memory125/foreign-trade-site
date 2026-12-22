@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
@@ -27,6 +27,7 @@ export function HeroCarousel({
   interval?: number
 }) {
   const [active, setActive] = useState(0)
+  const touch = useRef<{ x: number; y: number } | null>(null)
   const total = slides.length
 
   useEffect(() => {
@@ -43,6 +44,19 @@ export function HeroCarousel({
     <section
       className="relative h-[78vh] min-h-[560px] w-full overflow-hidden bg-navy"
       aria-roledescription="carousel"
+      onTouchStart={(event) => {
+        const point = event.touches[0]
+        touch.current = { x: point.clientX, y: point.clientY }
+      }}
+      onTouchEnd={(event) => {
+        const start = touch.current
+        touch.current = null
+        if (!start) return
+        const point = event.changedTouches[0]
+        const dx = point.clientX - start.x
+        const dy = point.clientY - start.y
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1)
+      }}
     >
       {slides.map((slide, index) => (
         <div
@@ -110,7 +124,7 @@ export function HeroCarousel({
                 aria-label={`Go to slide ${index + 1}`}
                 onClick={() => setActive(index)}
                 className={cn(
-                  'h-1.5 rounded-full transition-all duration-500',
+                  "relative h-1.5 rounded-full transition-all duration-500 before:absolute before:-inset-x-1 before:-inset-y-4 before:content-['']",
                   index === active ? 'w-9 bg-teal' : 'w-3 bg-white/50 hover:bg-white',
                 )}
               />
@@ -121,7 +135,7 @@ export function HeroCarousel({
             type="button"
             aria-label="Previous slide"
             onClick={() => go(-1)}
-            className="absolute left-4 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-navy/30 text-white backdrop-blur transition hover:bg-navy/60 sm:left-8"
+            className="absolute bottom-5 left-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-navy/40 text-white backdrop-blur transition hover:bg-navy/60 sm:bottom-auto sm:left-8 sm:top-1/2 sm:h-11 sm:w-11 sm:-translate-y-1/2"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -129,7 +143,7 @@ export function HeroCarousel({
             type="button"
             aria-label="Next slide"
             onClick={() => go(1)}
-            className="absolute right-4 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-navy/30 text-white backdrop-blur transition hover:bg-navy/60 sm:right-8"
+            className="absolute bottom-5 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-navy/40 text-white backdrop-blur transition hover:bg-navy/60 sm:bottom-auto sm:right-8 sm:top-1/2 sm:h-11 sm:w-11 sm:-translate-y-1/2"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

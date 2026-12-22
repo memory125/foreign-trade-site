@@ -36,7 +36,7 @@ export async function CategoryGrid({
           <ButtonLink href="/products" label={tc('viewAll')} />
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category, index) => {
             const Icon = iconMap[category.icon || 'box'] || Box
             return (

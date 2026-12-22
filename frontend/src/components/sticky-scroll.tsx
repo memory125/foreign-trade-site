@@ -40,7 +40,7 @@ export function StickyScroll({
   }, [items.length])
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-20">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-start lg:gap-20">
       <div className={cn('hidden lg:block', imageSide === 'right' ? 'lg:order-2' : 'lg:order-1')}>
         <div className="lg:sticky lg:top-24">
           <div className="product-frame relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy">

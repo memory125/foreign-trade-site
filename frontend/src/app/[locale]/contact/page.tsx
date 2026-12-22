@@ -67,7 +67,7 @@ export default async function ContactPage({
       </section>
 
       <section className="section-pad bg-white">
-        <div className="container-shell grid gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16">
+        <div className="container-shell grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16">
           <div>
             <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{t('formTitle')}</h2>
             <p className="mt-3 text-sm text-muted-foreground">{t('formDesc')}</p>

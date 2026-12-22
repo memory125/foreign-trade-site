@@ -41,7 +41,7 @@ export function FlipCards({
   return (
     <div
       className={cn(
-        'grid gap-5',
+        'grid grid-cols-1 gap-5',
         columns === '2' && 'sm:grid-cols-2',
         columns === '4' ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3',
       )}
@@ -98,7 +98,7 @@ export function FlipCards({
                   <a
                     href={item.href}
                     onClick={(event) => event.stopPropagation()}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-teal transition-colors hover:text-white"
                   >
                     {linkLabel}
                     <ArrowRight className="h-4 w-4" />

@@ -57,7 +57,7 @@ export function PricingToggle({
         </div>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3 md:items-center">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:items-center">
         {plans.map((plan, index) => (
           <div
             key={plan.id || index}

@@ -24,7 +24,7 @@ export function SpotlightCards({ items }: { items: SpotlightItem[] }) {
   const ref = useRef<HTMLDivElement>(null)
 
   return (
-    <div ref={ref} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div ref={ref} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, index) => {
         const Icon = icons[item.icon] || Sparkles
         return (

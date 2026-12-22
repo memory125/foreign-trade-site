@@ -57,7 +57,7 @@ export default async function AboutPage({
       <StatsBand stats={settings?.stats} locale={l} />
 
       <section className="section-pad bg-white">
-        <div className="container-shell grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="container-shell grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{t('storyTitle')}</h2>
             <div className="mt-3 h-1 w-16 rounded-full bg-teal" />
@@ -65,7 +65,7 @@ export default async function AboutPage({
               {pick(settings?.aboutText, l)}
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-teal-50 to-white p-7">
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-teal">01</span>
               <h3 className="mt-4 text-lg font-bold text-navy">{t('missionTitle')}</h3>
@@ -93,7 +93,7 @@ export default async function AboutPage({
             </div>
           </div>
 
-          <div className="relative mt-12 grid gap-8 md:grid-cols-4">
+          <div className="relative mt-12 grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="absolute left-0 right-0 top-5 hidden h-px bg-teal/30 md:block" />
             {(settings?.milestones || []).map((milestone, index) => (
               <div key={index} className="relative">
@@ -115,11 +115,11 @@ export default async function AboutPage({
 
       <section className="section-pad bg-white">
         <div className="container-shell">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{t('qualityTitle')}</h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">{t('qualityDesc')}</p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {quality.map((item) => (
                   <div key={item.title} className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">

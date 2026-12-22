@@ -21,7 +21,7 @@ export function FeatureTabs({ items }: { items: FeatureTabItem[] }) {
   const current = items[active]
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
       <div className="flex flex-col gap-2">
         {items.map((item, index) => (
           <button
@@ -70,7 +70,7 @@ export function FeatureTabs({ items }: { items: FeatureTabItem[] }) {
                 aria-label={`Tab ${index + 1}`}
                 onClick={() => setActive(index)}
                 className={cn(
-                  'h-1.5 rounded-full transition-all',
+                  "relative h-1.5 rounded-full transition-all before:absolute before:-inset-x-1.5 before:-inset-y-3 before:content-['']",
                   active === index ? 'w-8 bg-teal' : 'w-3 bg-slate-300 hover:bg-slate-400',
                 )}
               />

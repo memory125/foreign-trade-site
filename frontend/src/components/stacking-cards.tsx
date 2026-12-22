@@ -20,7 +20,7 @@ export function StackingCards({ items, linkLabel }: { items: StackingCardItem[];
           className="sticky"
           style={{ top: `${84 + index * 16}px`, zIndex: index + 1 }}
         >
-          <article className="mb-6 grid min-h-[360px] overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-[0_40px_90px_-60px_rgba(11,26,46,0.6)] lg:min-h-[420px] lg:grid-cols-[1.05fr_1fr]">
+          <article className="mb-6 grid grid-cols-1 min-h-[360px] overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-[0_40px_90px_-60px_rgba(11,26,46,0.6)] lg:min-h-[420px] lg:grid-cols-[1.05fr_1fr]">
             <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-black text-white">
@@ -43,7 +43,7 @@ export function StackingCards({ items, linkLabel }: { items: StackingCardItem[];
               {item.href && (
                 <Link
                   href={item.href}
-                  className="group mt-8 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy transition-colors hover:text-teal"
+                  className="group mt-8 inline-flex w-fit items-center gap-2 py-2 text-sm font-bold text-navy transition-colors hover:text-teal"
                 >
                   {linkLabel}
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

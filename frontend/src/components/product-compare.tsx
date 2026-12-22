@@ -310,9 +310,9 @@ export function ProductCompare({
                         onClick={() => removeProduct(product.slug)}
                         aria-label={`${t.remove} ${pick(product.name, locale)}`}
                         data-testid={`compare-remove-${product.slug}`}
-                        className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-400 shadow-sm transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500"
+                        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-400 shadow-sm transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500"
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <X className="h-4 w-4" />
                       </button>
                     )}
                     <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-teal">
@@ -480,6 +480,11 @@ export function ProductCompare({
             </div>
           </div>
         </div>
+        {chosen.length > 1 && (
+          <p className="mt-3 text-xs font-medium text-slate-500 sm:hidden">
+            {zh ? '左右滑动对比全部产品 →' : 'Swipe sideways to compare all products →'}
+          </p>
+        )}
       </div>
     </section>
   )

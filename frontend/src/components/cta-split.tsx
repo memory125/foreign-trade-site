@@ -36,7 +36,7 @@ export function CtaSplit({
         </>
       )}
       <div className="container-shell relative py-16 lg:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className={cn(imageSide === 'right' ? 'lg:order-1' : 'lg:order-2')}>
             {eyebrow && (
               <div className={cn('flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]', dark ? 'text-teal' : 'text-teal')}>

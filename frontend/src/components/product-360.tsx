@@ -59,18 +59,22 @@ export function Product360({ images, hint }: { images: string[]; hint: string })
           aria-label="Rotate product"
           className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-teal"
         />
-        <div className="flex gap-1">
+        <div className="flex">
           {images.map((_, index) => (
             <button
               key={index}
               type="button"
               aria-label={`View ${index + 1}`}
               onClick={() => setFrame(index)}
-              className={cn(
-                'h-2 rounded-full transition-all',
-                frame === index ? 'w-6 bg-teal' : 'w-2 bg-slate-300 hover:bg-slate-400',
-              )}
-            />
+              className="flex h-6 w-5 items-center justify-center"
+            >
+              <span
+                className={cn(
+                  'block h-2 rounded-full transition-all',
+                  frame === index ? 'w-5 bg-teal' : 'w-2 bg-slate-300 hover:bg-slate-400',
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>

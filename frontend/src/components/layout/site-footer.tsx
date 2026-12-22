@@ -123,7 +123,7 @@ export async function SiteFooter({ settings, categories, pages = [], footer = nu
       <div className="pointer-events-none absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
 
       <div className="container-shell relative py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="[&_span]:!text-white [&_a]:!text-white">
               <Logo locale={locale} />
@@ -231,7 +231,7 @@ export async function SiteFooter({ settings, categories, pages = [], footer = nu
         </div>
 
         {showNewsletter && (
-          <div className="mt-14 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-2 lg:items-center">
+          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-white/10 pt-10 lg:grid-cols-2 lg:items-center">
             <div>
               <h3 className="text-base font-bold text-white">{newsletterTitle}</h3>
               <p className="mt-1 text-sm text-slate-400">{newsletterDesc}</p>

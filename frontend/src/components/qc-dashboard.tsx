@@ -133,7 +133,7 @@ export function QcDashboard({
           )}
         </div>
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
+        <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           {/* Stage checklist */}
           <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-[0_40px_90px_-65px_rgba(11,26,46,0.55)] sm:p-5">
             <div className="flex items-center justify-between gap-3 px-2 pb-3 pt-1">
@@ -240,7 +240,7 @@ export function QcDashboard({
             </div>
 
             <div className="p-6 sm:p-8">
-              <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
                 {/* Pass-rate ring */}
                 <div
                   className="relative mx-auto h-36 w-36 sm:mx-0 sm:h-40 sm:w-40"

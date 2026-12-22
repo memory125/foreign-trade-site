@@ -84,7 +84,7 @@ export function QuoteWizard({
 
       <div className="mt-8 min-h-[180px]">
         {step === 0 && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {products.map((item, index) => (
               <button
                 key={item.id || index}
@@ -121,7 +121,7 @@ export function QuoteWizard({
         )}
 
         {step === 2 && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Full name" required />
             <Input value={email} onChange={(event) => setEmail(event.target.value)} type="email" placeholder="Work email" required />
             <Input value={company} onChange={(event) => setCompany(event.target.value)} placeholder="Company" className="sm:col-span-2" />

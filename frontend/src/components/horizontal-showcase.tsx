@@ -28,8 +28,22 @@ export function HorizontalShowcase({
   const [shift, setShift] = useState(0)
   const [maxShift, setMaxShift] = useState(0)
   const [progress, setProgress] = useState(0)
+  const [pinned, setPinned] = useState(false)
 
   useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)')
+    const update = () => setPinned(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!pinned) {
+      setShift(0)
+      setProgress(0)
+      return
+    }
     const measure = () => {
       const track = trackRef.current
       if (!track) return
@@ -42,9 +56,10 @@ export function HorizontalShowcase({
       window.removeEventListener('resize', measure)
       window.clearTimeout(timer)
     }
-  }, [items.length])
+  }, [items.length, pinned])
 
   useEffect(() => {
+    if (!pinned) return
     const el = wrapRef.current
     if (!el) return
     let frame = 0
@@ -66,24 +81,42 @@ export function HorizontalShowcase({
       window.removeEventListener('resize', onScroll)
       window.cancelAnimationFrame(frame)
     }
-  }, [maxShift])
+  }, [maxShift, pinned])
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current
+    if (!track || pinned) return
+    const max = track.scrollWidth - track.clientWidth
+    setProgress(max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0)
+  }
 
   return (
     <div
       ref={wrapRef}
       className="relative"
-      style={{ height: `${Math.max(160, items.length * 62 + 100)}vh` }}
+      style={pinned ? { height: `${Math.max(160, items.length * 62 + 100)}vh` } : undefined}
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-10">
+      <div
+        className={
+          pinned
+            ? 'sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-10'
+            : 'flex flex-col justify-center pb-16 pt-8 lg:pb-20 lg:pt-10'
+        }
+      >
         <div
           ref={trackRef}
-          className="flex w-max items-stretch gap-5 px-6 will-change-transform sm:gap-6 lg:px-10"
-          style={{ transform: `translate3d(${-shift}px, 0, 0)` }}
+          onScroll={handleTrackScroll}
+          className={
+            pinned
+              ? 'flex w-max items-stretch gap-5 px-6 will-change-transform sm:gap-6 lg:px-10'
+              : 'flex w-full snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:gap-6 sm:px-8 [&::-webkit-scrollbar]:hidden'
+          }
+          style={pinned ? { transform: `translate3d(${-shift}px, 0, 0)` } : undefined}
         >
           {items.map((item, index) => (
             <article
               key={item.id || index}
-              className="group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_30px_70px_-55px_rgba(11,26,46,0.6)] sm:w-[360px] lg:w-[420px]"
+              className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_30px_70px_-55px_rgba(11,26,46,0.6)] max-[359px]:w-[calc(100vw-56px)] sm:w-[360px] lg:w-[420px]"
             >
               <div className="product-frame relative aspect-[4/3] overflow-hidden bg-slate-100">
                 {item.image ? (
@@ -120,7 +153,7 @@ export function HorizontalShowcase({
           ))}
         </div>
 
-        <div className="mt-8 flex items-center gap-4 px-6 lg:px-10">
+        <div className="mt-6 flex items-center gap-4 px-5 sm:px-8 lg:mt-8 lg:px-10">
           <div className="h-1 w-full max-w-xs overflow-hidden rounded-full bg-slate-200">
             <div
               className="h-full rounded-full bg-teal transition-[width] duration-150 ease-out"

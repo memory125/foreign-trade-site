@@ -24,7 +24,7 @@ export async function Testimonials({
           align="center"
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {testimonials.map((item, index) => (
             <figure
               key={`${item.author}-${index}`}

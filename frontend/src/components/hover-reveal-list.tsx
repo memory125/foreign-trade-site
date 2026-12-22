@@ -54,7 +54,7 @@ export function HoverRevealList({ items }: { items: RevealListItem[] }) {
                 setActive(index)
                 position(event.clientX, event.clientY)
               }}
-              className="group grid items-center gap-4 border-b border-slate-200 py-6 transition-colors sm:grid-cols-[1fr_auto] sm:py-7"
+              className="group grid grid-cols-1 items-center gap-4 border-b border-slate-200 py-6 transition-colors sm:grid-cols-[1fr_auto] sm:py-7"
             >
               <div className="flex items-baseline gap-4 sm:gap-6">
                 <span className="text-xs font-black tracking-wider text-slate-300">

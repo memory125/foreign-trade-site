@@ -25,7 +25,7 @@ export function VideoGallery({ items }: { items: VideoItem[] }) {
   if (items.length === 0) return null
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.6fr_0.8fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_0.8fr]">
       <div className="overflow-hidden rounded-3xl bg-navy shadow-xl shadow-navy/10">
         <div className="aspect-video w-full">
           <iframe

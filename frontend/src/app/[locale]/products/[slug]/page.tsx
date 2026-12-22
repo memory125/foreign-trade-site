@@ -84,7 +84,7 @@ export default async function ProductDetailPage({
 
       <section className="section-pad bg-white">
         <div className="container-shell">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <ProductGallery product={product} locale={locale as Locale} />
 
             <div>
@@ -107,7 +107,7 @@ export default async function ProductDetailPage({
                 {pick(product.summary, locale as Locale)}
               </p>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <InfoTile icon={PackageCheck} label={t('moq')} value={product.moq || '—'} />
                 <InfoTile icon={Clock3} label={t('leadTime')} value={pick(product.leadTime, locale as Locale) || '—'} />
                 <InfoTile icon={ShieldCheck} label={t('certifications')} value={product.certifications || '—'} />
@@ -116,7 +116,7 @@ export default async function ProductDetailPage({
               {product.features && product.features.length > 0 && (
                 <div className="mt-10">
                   <h2 className="text-lg font-bold text-navy">{t('features')}</h2>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {product.features.map((feature, index) => (
                       <li key={index} className="flex items-start gap-2.5 text-sm text-slate-700">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
@@ -160,7 +160,7 @@ export default async function ProductDetailPage({
         <section className="section-pad bg-slate-50">
           <div className="container-shell">
             <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{t('related')}</h2>
-            <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} locale={locale as Locale} />
               ))}

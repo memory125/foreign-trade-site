@@ -60,7 +60,7 @@ export function ProductSpotlight({
         aria-hidden
       />
       <div className="container-shell relative">
-        <div className="grid items-start gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-14">
           <div>
             <div
               onMouseOver={() => setZoom(true)}

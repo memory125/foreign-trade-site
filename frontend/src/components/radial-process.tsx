@@ -64,7 +64,7 @@ export function RadialProcess({
   const go = (step: number) => setActive((step + count) % count)
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       {/* Wheel */}
       <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[420px]">
         <div
@@ -105,14 +105,14 @@ export function RadialProcess({
         {/* Centre hub */}
         <div className="absolute left-1/2 top-1/2 flex h-[36%] w-[36%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-navy text-center text-white shadow-[0_30px_70px_-30px_rgba(11,26,46,0.85)]">
           {centerLabel && (
-            <span className="px-2 text-[9px] font-bold uppercase tracking-[0.2em] text-teal sm:text-[11px]">
+            <span className="px-2 text-[10px] font-bold uppercase tracking-[0.2em] text-teal sm:text-[11px]">
               {centerLabel}
             </span>
           )}
           <span key={active} className="reveal-up mt-1 text-3xl font-black leading-none sm:text-[2.6rem]">
             {String(active + 1).padStart(2, '0')}
           </span>
-          <span className="mt-1 text-[9px] font-bold tracking-[0.2em] text-slate-400 sm:text-[10px]">
+          <span className="mt-1 text-[10px] font-bold tracking-[0.2em] text-slate-400">
             / {String(count).padStart(2, '0')}
           </span>
         </div>
@@ -174,7 +174,7 @@ export function RadialProcess({
                 aria-label={`${locale === 'zh' ? '跳至步骤' : 'Go to step'} ${index + 1}`}
                 onClick={() => setActive(index)}
                 className={cn(
-                  'h-1.5 rounded-full transition-all duration-300',
+                  "relative h-1.5 rounded-full transition-all duration-300 before:absolute before:-inset-x-0.5 before:-inset-y-3 before:content-['']",
                   index === active ? 'w-7 bg-teal' : 'w-2.5 bg-slate-300 hover:bg-slate-400',
                 )}
               />

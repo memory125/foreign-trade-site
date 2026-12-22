@@ -67,7 +67,7 @@ export function ProductBrowser({
       </p>
 
       {filtered.length > 0 ? (
-        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} locale={locale} />
           ))}
@@ -95,7 +95,7 @@ function FilterPill({
       type="button"
       onClick={onClick}
       className={cn(
-        'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+        'rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
         active
           ? 'border-teal bg-teal text-white shadow-sm shadow-teal/20'
           : 'border-slate-200 bg-white text-slate-600 hover:border-teal/50 hover:text-teal',

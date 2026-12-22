@@ -21,7 +21,7 @@ export function VideoTestimonials({ items }: { items: VideoTestimonialItem[] }) 
   if (!current) return null
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
       <div>
         <div className="product-frame relative aspect-video overflow-hidden bg-navy">
           {current.embed ? (

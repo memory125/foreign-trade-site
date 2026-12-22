@@ -113,7 +113,7 @@ export function TradeMarkets({
           light
         />
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
+        <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           {/* Region list */}
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-6">
             <div className="flex items-center justify-between gap-3 px-1">
@@ -254,7 +254,7 @@ export function TradeMarkets({
                         x={dest.x}
                         y={dest.y - 10}
                         textAnchor="middle"
-                        fontSize="9"
+                        fontSize="10"
                         fontWeight={700}
                         fill="#94a3b8"
                         stroke="#0b1a2e"
@@ -280,7 +280,7 @@ export function TradeMarkets({
                   x={ORIGIN.x}
                   y={ORIGIN.y + 20}
                   textAnchor="middle"
-                  fontSize="7"
+                  fontSize="8.5"
                   fontWeight={800}
                   letterSpacing="1.2"
                   fill="#94a3b8"
@@ -353,7 +353,7 @@ export function TradeMarkets({
                 </div>
               </div>
 
-              <div className="mt-6 grid gap-5 border-t border-white/10 pt-6 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 sm:grid-cols-3">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
                     {portsLabel}

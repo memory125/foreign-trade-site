@@ -33,7 +33,7 @@ export function FaqSplit({
 
   return (
     <section className="section-pad bg-slate-50">
-      <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="container-shell grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-center gap-2">
             <span className="h-px w-7 bg-teal" />
@@ -53,7 +53,7 @@ export function FaqSplit({
               {contactLabel && contactHref && (
                 <Link
                   href={contactHref}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy transition-colors hover:text-teal"
+                  className="mt-4 inline-flex items-center gap-2 py-2 text-sm font-bold text-navy transition-colors hover:text-teal"
                 >
                   {contactLabel}
                   <ArrowRight className="h-4 w-4" />

@@ -135,7 +135,7 @@ export function IncotermsGuide({
         {/* Detail card */}
         <div
           key={activeIndex}
-          className="reveal-up mt-6 grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_50px_110px_-70px_rgba(11,26,46,0.65)] lg:grid-cols-[0.88fr_1.12fr]"
+          className="reveal-up mt-6 grid grid-cols-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_50px_110px_-70px_rgba(11,26,46,0.65)] lg:grid-cols-[0.88fr_1.12fr]"
         >
           {/* Terms + responsibilities */}
           <div className="p-6 sm:p-8">
