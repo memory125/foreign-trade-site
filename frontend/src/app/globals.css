@@ -252,6 +252,43 @@
   }
 }
 
+@keyframes radar-in {
+  from { opacity: 0; transform: scale(0.72); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.radar-shape {
+  transform-box: view-box;
+  transform-origin: 260px 210px;
+  animation: radar-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes finish-plate-in {
+  from { opacity: 0.55; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.finish-plate-in {
+  animation: finish-plate-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes freight-dash {
+  to { stroke-dashoffset: -28; }
+}
+
+.freight-route-line {
+  stroke-dasharray: 6 8;
+  animation: freight-dash 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-shape,
+  .finish-plate-in,
+  .freight-route-line {
+    animation: none;
+  }
+}
+
 ::selection {
   background: #99f6e4;
   color: #0b1a2e;

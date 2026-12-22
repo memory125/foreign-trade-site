@@ -1,5 +1,6 @@
 // @ts-nocheck
 import type { Payload } from 'payload'
+import { newShowcaseBlocks } from './showcase-new-blocks'
 
 /** Creates the "Component showcase" demo page. Safe to re-run: replaces only that page. */
 export async function createShowcasePage(payload: Payload, productIds: any[], mediaIds: any[]) {
@@ -2421,6 +2422,7 @@ export async function createShowcasePage(payload: Payload, productIds: any[], me
           images: [mediaIds[18], mediaIds[19], mediaIds[20], mediaIds[21], mediaIds[22], mediaIds[23]],
           columns: '3',
         },
+        ...newShowcaseBlocks,
         {
           blockType: 'cta',
           titleEn: 'Ready to build your page?',

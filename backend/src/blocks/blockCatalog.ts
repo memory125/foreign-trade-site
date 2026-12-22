@@ -83,6 +83,9 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['calculator', 'Price calculator', '价格计算器', '带控件和结果卡片的价格估算器。'],
   ['downloads', 'Resource downloads', '资料下载', '带文件类型的可下载资料列表。'],
   ['industry-cards', 'Industry cards', '行业卡片', '图片背景的行业应用卡片。'],
+  ['landed-cost', 'Landed cost estimator', '到岸成本估算器', '输入货值、数量、运输方式与税率，实时拆解运费、保险、关税与增值税，算清单件到岸成本。'],
+  ['freight-compare', 'Freight mode comparator', '运输方式对比', '海运 / 空运 / 铁路 / 快递对比时效、相对成本、碳排与准班率，附动态航线与推荐场景。'],
+  ['finish-lab', 'Material & finish lab', '材质工艺实验室', '拉丝、抛光、阳极氧化等材质样板切换，配性能评分、规格参数与应用场景。'],
 
   // Media & galleries
   ['gallery', 'Image gallery', '图片画廊', '三列两行的图片网格。'],
@@ -115,6 +118,8 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['faq-tabs', 'FAQ with tabs', '分类 FAQ', '分类标签配常见问题手风琴。'],
   ['faq-search', 'FAQ with search', '可搜索 FAQ', '带搜索框和结果的常见问题。'],
   ['faq-split', 'FAQ with contact card', 'FAQ + 联系卡片', '常见问题旁配联系卡片。'],
+  ['global-offices', 'Global offices & clocks', '全球办公室时钟', '各时区办公室实时时钟、昼夜与营业状态，附地址与联系方式。'],
+  ['capability-radar', 'Capability radar', '能力雷达图', '多维能力雷达图叠加行业基准，可切换维度查看得分与说明。'],
 
   // Conversion & utilities
   ['cta', 'CTA banner', '行动号召横幅', '居中的 CTA 横幅，含两个按钮。'],
@@ -127,6 +132,7 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['page-list', 'CMS page list', '页面列表', '两列 CMS 页面卡片列表。'],
   ['language-cards', 'Language cards', '语言切换卡片', 'English / 中文 两个语言入口卡片。'],
   ['cookie-consent', 'Cookie consent', 'Cookie 同意条', '悬浮在页面底部的 Cookie 同意条。'],
+  ['sample-kit', 'Sample kit builder', '样品套件构建器', '挑选样品、调整数量，实时汇总件数、重量与备样交期，一键生成样品申请。'],
 ]
 
 export const BLOCK_CATALOG: BlockCatalogEntry[] = BLOCK_COPY.map(

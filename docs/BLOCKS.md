@@ -1,6 +1,6 @@
 # 页面区块目录 · Block Catalog
 
-NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages → Page layout → Add Layout** 抽屉中按下列 6 个分组展示；每个区块卡片都带一张 3:2 的布局预览图（`backend/public/block-previews/<slug>.svg`），可直观判断版式是否适合当前页面。
+NovaTrade 页面构建器内置 **95 个可复用区块**，在后台 **Pages → Page layout → Add Layout** 抽屉中按下列 6 个分组展示；每个区块卡片都带一张 3:2 的布局预览图（`backend/public/block-previews/<slug>.svg`），可直观判断版式是否适合当前页面。
 
 > 预览图为统一的品牌色（navy / teal / sky / amber）示意线框 + 迷你插画，用于传达版式结构，并非真实页面截图。修改区块后如需更新预览，请运行 `cd backend && npm run generate:previews`（详见 [README](../README.md#layout-布局预览图)）。
 
@@ -10,11 +10,11 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 |---|---|---:|---|
 | 首屏与横幅 | Heroes & banners | 9 | `heroes` |
 | 内容与叙事 | Content & storytelling | 24 | `content` |
-| 产品与外贸工具 | Products & trade tools | 18 | `commerce` |
+| 产品与外贸工具 | Products & trade tools | 21 | `commerce` |
 | 图片与视频 | Media & galleries | 12 | `media` |
-| 口碑与公司 | Social proof & company | 16 | `proof` |
-| 转化与工具 | Conversion & utilities | 10 | `convert` |
-| **合计** | | **89** | |
+| 口碑与公司 | Social proof & company | 18 | `proof` |
+| 转化与工具 | Conversion & utilities | 11 | `convert` |
+| **合计** | | **95** | |
 
 ---
 
@@ -61,7 +61,7 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 | <img src="../backend/public/block-previews/flip-cards.svg" width="200" alt="Flip cards layout preview"> | **Flip cards**<br>`flip-cards` | 悬停/点击 3D 翻转卡片（正面图标标题，背面详情与链接）<br><sub>Three flip cards with one card showing its back</sub> |
 | <img src="../backend/public/block-previews/spotlight-cards.svg" width="200" alt="Spotlight cards layout preview"> | **Spotlight cards**<br>`spotlight-cards` | 鼠标聚光效果的特性卡<br><sub>Dark cards with a pointer spotlight effect</sub> |
 
-## 产品与外贸工具 · Products & trade tools（18）
+## 产品与外贸工具 · Products & trade tools（21）
 
 | 预览 | 区块 / slug | 说明 |
 |:---:|---|---|
@@ -83,6 +83,9 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 | <img src="../backend/public/block-previews/calculator.svg" width="200" alt="Price calculator layout preview"> | **Price calculator**<br>`calculator` | 价格计算器（选产品 + 数量 + 阶梯折扣，实时算总价）<br><sub>Price calculator with controls and result card</sub> |
 | <img src="../backend/public/block-previews/downloads.svg" width="200" alt="Resource downloads layout preview"> | **Resource downloads**<br>`downloads` | 资料下载卡片<br><sub>Downloadable resource list with file types</sub> |
 | <img src="../backend/public/block-previews/industry-cards.svg" width="200" alt="Industry cards layout preview"> | **Industry cards**<br>`industry-cards` | 行业方案卡片（深色底 + 悬停放大配图 + 序号与标签）<br><sub>Image-backed industry cards</sub> |
+| <img src="../backend/public/block-previews/landed-cost.svg" width="200" alt="Landed cost estimator layout preview"> | **Landed cost estimator**<br>`landed-cost` | 到岸成本估算器（货值/数量/关税/VAT 滑块 + 海运/空运/铁路切换，实时计算总成本、单件成本与构成条）<br><sub>Landed cost estimator with controls and stacked cost breakdown</sub> |
+| <img src="../backend/public/block-previews/freight-compare.svg" width="200" alt="Freight mode comparator layout preview"> | **Freight mode comparator**<br>`freight-compare` | 运输方式对比（海运/空运/铁路/快递切换，航线动画 + 时效/成本/碳排/准班率对比与推荐场景）<br><sub>Freight mode comparator with route strip and transit, cost and CO2 bars</sub> |
+| <img src="../backend/public/block-previews/finish-lab.svg" width="200" alt="Material and finish lab layout preview"> | **Material & finish lab**<br>`finish-lab` | 材质与表面工艺实验室（拉丝/抛光/阳极氧化/哑光/铜/粉末/木纹/碳纤维样板切换，性能评分、规格与用途）<br><sub>Material and finish lab with swatches, sample plate and performance bars</sub> |
 
 ## 图片与视频 · Media & galleries（12）
 
@@ -101,7 +104,7 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 | <img src="../backend/public/block-previews/hover-reveal-list.svg" width="200" alt="Hover reveal list layout preview"> | **Hover reveal list**<br>`hover-reveal-list` | 悬停跟随光标的图片预览列表（大标题 + 分类年份 + 箭头）<br><sub>Hover reveal list with floating image preview</sub> |
 | <img src="../backend/public/block-previews/parallax-duo.svg" width="200" alt="Parallax image duo layout preview"> | **Parallax image duo**<br>`parallax-duo` | 双列视差图片墙（两列随滚动反向平移，底部渐变说明）<br><sub>Two overlapping images with floating badge</sub> |
 
-## 口碑与公司 · Social proof & company（16）
+## 口碑与公司 · Social proof & company（18）
 
 | 预览 | 区块 / slug | 说明 |
 |:---:|---|---|
@@ -121,8 +124,10 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 | <img src="../backend/public/block-previews/faq-tabs.svg" width="200" alt="FAQ with tabs layout preview"> | **FAQ with tabs**<br>`faq-tabs` | 按主题分组的 FAQ 折叠面板<br><sub>FAQ category tabs beside accordion</sub> |
 | <img src="../backend/public/block-previews/faq-search.svg" width="200" alt="FAQ with search layout preview"> | **FAQ with search**<br>`faq-search` | 带实时搜索的 FAQ 列表<br><sub>Searchable FAQ with query bar and results</sub> |
 | <img src="../backend/public/block-previews/faq-split.svg" width="200" alt="FAQ with contact card layout preview"> | **FAQ with contact card**<br>`faq-split` | 左侧吸顶标题 + 联系卡片，右侧手风琴问答<br><sub>FAQ accordion beside a contact card</sub> |
+| <img src="../backend/public/block-previews/global-offices.svg" width="200" alt="Global offices and clocks layout preview"> | **Global offices & clocks**<br>`global-offices` | 全球办公室实时时钟（IANA 时区本地时间、UTC 偏移、昼夜与营业状态、地址与联系方式）<br><sub>Global office cards with live local clocks and open status</sub> |
+| <img src="../backend/public/block-previews/capability-radar.svg" width="200" alt="Capability radar layout preview"> | **Capability radar**<br>`capability-radar` | 能力雷达图（3–6 维 SVG 雷达图叠加行业基准，维度切换高亮 + 得分对比与说明）<br><sub>Capability radar chart compared against an industry benchmark</sub> |
 
-## 转化与工具 · Conversion & utilities（10）
+## 转化与工具 · Conversion & utilities（11）
 
 | 预览 | 区块 / slug | 说明 |
 |:---:|---|---|
@@ -136,6 +141,7 @@ NovaTrade 页面构建器内置 **89 个可复用区块**，在后台 **Pages �
 | <img src="../backend/public/block-previews/page-list.svg" width="200" alt="CMS page list layout preview"> | **CMS page list**<br>`page-list` | 自动读取 Pages 集合生成页面卡片（可选显示更新日期）<br><sub>Two-column grid of CMS page cards</sub> |
 | <img src="../backend/public/block-previews/language-cards.svg" width="200" alt="Language cards layout preview"> | **Language cards**<br>`language-cards` | 中英切换卡片（保持当前页面路径）<br><sub>English and Chinese language cards</sub> |
 | <img src="../backend/public/block-previews/cookie-consent.svg" width="200" alt="Cookie consent layout preview"> | **Cookie consent**<br>`cookie-consent` | Cookie 同意条（localStorage 记忆，接受/拒绝）<br><sub>Cookie consent bar floating over a page</sub> |
+| <img src="../backend/public/block-previews/sample-kit.svg" width="200" alt="Sample kit builder layout preview"> | **Sample kit builder**<br>`sample-kit` | 样品套件构建器（最多选 N 款、数量步进、件数/重量/交期汇总、套件托盘可视化，CTA 自动附带所选样品参数）<br><sub>Sample kit builder with selectable samples and a kit summary tray</sub> |
 
 ---
 

@@ -43,8 +43,14 @@ import { FeatureTabs } from '@/components/feature-tabs'
 import { HeroCarousel, type CarouselSlide } from '@/components/hero-carousel'
 import { ImageHotspots } from '@/components/image-hotspots'
 import { CtaSplit } from '@/components/cta-split'
+import { CapabilityRadar } from '@/components/capability-radar'
 import { FaqSplit } from '@/components/faq-split'
 import { FilterableGallery } from '@/components/filterable-gallery'
+import { FinishLab } from '@/components/finish-lab'
+import { FreightCompare } from '@/components/freight-compare'
+import { GlobalOffices } from '@/components/global-offices'
+import { LandedCost } from '@/components/landed-cost'
+import { SampleKit } from '@/components/sample-kit'
 import { FlipCards } from '@/components/flip-cards'
 import { FlipWords } from '@/components/flip-words'
 import { HorizontalShowcase } from '@/components/horizontal-showcase'
@@ -1247,6 +1253,50 @@ export async function PageRenderer({
           )
         }
 
+        if (block.blockType === 'sample-kit') {
+          const samples = ((block.samples as PageBlock[] | undefined) || []).map((sample) => ({
+            id: sample.id,
+            name: field(sample, 'name', locale),
+            sku: String(sample.sku || ''),
+            category: field(sample, 'category', locale),
+            finish: field(sample, 'finish', locale),
+            description: field(sample, 'description', locale),
+            weight: Number(sample.weight) || 0,
+            leadDays: Number(sample.leadDays) || 0,
+            icon: String(sample.icon || 'package'),
+            tone: String(sample.tone || 'teal'),
+            featured: Boolean(sample.featured),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <SampleKit
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              kitLabel={field(block, 'kitLabel', locale)}
+              kitHint={field(block, 'kitHint', locale)}
+              samplesLabel={field(block, 'samplesLabel', locale)}
+              samplesUnit={field(block, 'samplesUnit', locale)}
+              piecesLabel={field(block, 'piecesLabel', locale)}
+              weightLabel={field(block, 'weightLabel', locale)}
+              weightUnit={String(block.weightUnit || 'kg')}
+              leadLabel={field(block, 'leadLabel', locale)}
+              leadDaysUnit={field(block, 'leadDaysUnit', locale)}
+              emptyTitle={field(block, 'emptyTitle', locale)}
+              emptyText={field(block, 'emptyText', locale)}
+              featuredLabel={field(block, 'featuredLabel', locale)}
+              maxSamples={Number(block.maxSamples) || 3}
+              maxQty={Number(block.maxQty) || 5}
+              samples={samples}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
+            />
+          )
+        }
+
         if (block.blockType === 'newsletter') {
           const style = String(block.style || 'light')
           const bg = style === 'dark' ? 'bg-navy' : style === 'gradient' ? 'bg-gradient-to-r from-navy to-teal' : 'bg-slate-50'
@@ -2043,6 +2093,134 @@ export async function PageRenderer({
           )
         }
 
+        if (block.blockType === 'landed-cost') {
+          const modes = ((block.modes as PageBlock[] | undefined) || []).map((mode) => ({
+            id: mode.id,
+            name: field(mode, 'name', locale),
+            freight: Number(mode.freight) || 0,
+            transitDays: field(mode, 'transitDays', locale),
+            note: field(mode, 'note', locale),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <LandedCost
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              currency={String(block.currency || '$')}
+              defaultProductCost={Number(block.defaultProductCost) || 18.5}
+              defaultQuantity={Number(block.defaultQuantity) || 500}
+              maxQuantity={Number(block.maxQuantity) || 5000}
+              defaultInsuranceRate={Number(block.defaultInsuranceRate ?? 0.35)}
+              defaultDutyRate={Number(block.defaultDutyRate ?? 6.5)}
+              defaultVatRate={Number(block.defaultVatRate ?? 20)}
+              defaultHandling={Number(block.defaultHandling ?? 180)}
+              costLabel={field(block, 'costLabel', locale)}
+              quantityLabel={field(block, 'quantityLabel', locale)}
+              modeLabel={field(block, 'modeLabel', locale)}
+              freightLabel={field(block, 'freightLabel', locale)}
+              insuranceLabel={field(block, 'insuranceLabel', locale)}
+              dutyLabel={field(block, 'dutyLabel', locale)}
+              vatLabel={field(block, 'vatLabel', locale)}
+              handlingLabel={field(block, 'handlingLabel', locale)}
+              totalLabel={field(block, 'totalLabel', locale)}
+              perUnitLabel={field(block, 'perUnitLabel', locale)}
+              breakdownLabel={field(block, 'breakdownLabel', locale)}
+              transitLabel={field(block, 'transitLabel', locale)}
+              modes={modes}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
+            />
+          )
+        }
+
+        if (block.blockType === 'freight-compare') {
+          const modes = ((block.modes as PageBlock[] | undefined) || []).map((mode) => ({
+            id: mode.id,
+            name: field(mode, 'name', locale),
+            code: String(mode.code || ''),
+            mode: String(mode.mode || 'sea'),
+            transitDays: field(mode, 'transitDays', locale),
+            transitValue: Number(mode.transitValue) || 0,
+            costLevel: Number(mode.costLevel) || 3,
+            co2Level: Number(mode.co2Level) || 3,
+            reliability: Number(mode.reliability) || 0,
+            costFrom: field(mode, 'costFrom', locale),
+            description: field(mode, 'description', locale),
+            bestFor: field(mode, 'bestFor', locale),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <FreightCompare
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              origin={field(block, 'origin', locale)}
+              destination={field(block, 'destination', locale)}
+              originLabel={field(block, 'originLabel', locale)}
+              destinationLabel={field(block, 'destinationLabel', locale)}
+              transitLabel={field(block, 'transitLabel', locale)}
+              costLabel={field(block, 'costLabel', locale)}
+              co2Label={field(block, 'co2Label', locale)}
+              reliabilityLabel={field(block, 'reliabilityLabel', locale)}
+              bestForLabel={field(block, 'bestForLabel', locale)}
+              fromLabel={field(block, 'fromLabel', locale)}
+              modes={modes}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
+            />
+          )
+        }
+
+        if (block.blockType === 'finish-lab') {
+          const materials = ((block.materials as PageBlock[] | undefined) || []).map((material) => ({
+            id: material.id,
+            name: field(material, 'name', locale),
+            code: String(material.code || ''),
+            finish: String(material.finish || 'brushed'),
+            tint: String(material.tint || '#cbd5e1'),
+            description: field(material, 'description', locale),
+            spec: field(material, 'spec', locale),
+            durability: Number(material.durability) || 0,
+            corrosion: Number(material.corrosion) || 0,
+            value: Number(material.value) || 0,
+            speed: Number(material.speed) || 0,
+            useCases: field(material, 'useCases', locale),
+            tags: ((material.tags as PageBlock[] | undefined) || []).map((tag) => ({
+              id: tag.id,
+              label: field(tag, 'label', locale),
+            })),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <FinishLab
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              labLabel={field(block, 'labLabel', locale)}
+              specLabel={field(block, 'specLabel', locale)}
+              propertiesLabel={field(block, 'propertiesLabel', locale)}
+              useCasesLabel={field(block, 'useCasesLabel', locale)}
+              durabilityLabel={field(block, 'durabilityLabel', locale)}
+              corrosionLabel={field(block, 'corrosionLabel', locale)}
+              valueLabel={field(block, 'valueLabel', locale)}
+              speedLabel={field(block, 'speedLabel', locale)}
+              materials={materials}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
+            />
+          )
+        }
+
         if (block.blockType === 'vertical-tabs') {
           const items = ((block.items as PageBlock[] | undefined) || []).map((item) => ({
             id: item.id,
@@ -2341,6 +2519,78 @@ export async function PageRenderer({
               contactLabel={contactLabel}
               contactHref={contactHref}
               items={items}
+            />
+          )
+        }
+
+        if (block.blockType === 'global-offices') {
+          const offices = ((block.offices as PageBlock[] | undefined) || []).map((office) => ({
+            id: office.id,
+            city: field(office, 'city', locale),
+            country: field(office, 'country', locale),
+            code: String(office.code || ''),
+            timezone: String(office.timezone || 'UTC'),
+            role: field(office, 'role', locale),
+            address: field(office, 'address', locale),
+            phone: String(office.phone || ''),
+            email: String(office.email || ''),
+            openHour: Number(office.openHour ?? 9),
+            closeHour: Number(office.closeHour ?? 18),
+            isHq: Boolean(office.isHq),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <GlobalOffices
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              hqLabel={field(block, 'hqLabel', locale)}
+              localTimeLabel={field(block, 'localTimeLabel', locale)}
+              openLabel={field(block, 'openLabel', locale)}
+              closedLabel={field(block, 'closedLabel', locale)}
+              yourTimeLabel={field(block, 'yourTimeLabel', locale)}
+              offices={offices}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
+            />
+          )
+        }
+
+        if (block.blockType === 'capability-radar') {
+          const axes = ((block.axes as PageBlock[] | undefined) || []).map((axis) => ({
+            id: axis.id,
+            label: field(axis, 'label', locale),
+            score: Number(axis.score) || 0,
+            benchmark: Number(axis.benchmark) || 0,
+            note: field(axis, 'note', locale),
+          }))
+          const metrics = ((block.metrics as PageBlock[] | undefined) || []).map((metric) => ({
+            id: metric.id,
+            value: String(metric.value || ''),
+            label: field(metric, 'label', locale),
+          }))
+          const buttonLabel = field(block, 'buttonLabel', locale)
+          const buttonHref = String(block.buttonHref || '')
+          return (
+            <CapabilityRadar
+              key={key}
+              locale={locale}
+              eyebrow={field(block, 'eyebrow', locale)}
+              heading={field(block, 'heading', locale)}
+              subheading={field(block, 'subheading', locale)}
+              companyLabel={field(block, 'companyLabel', locale)}
+              benchmarkLabel={field(block, 'benchmarkLabel', locale)}
+              scoreSuffix={String(block.scoreSuffix || '/ 100')}
+              capabilitiesLabel={field(block, 'capabilitiesLabel', locale)}
+              focusLabel={field(block, 'focusLabel', locale)}
+              compareLabel={field(block, 'compareLabel', locale)}
+              axes={axes}
+              metrics={metrics}
+              button={buttonLabel && buttonHref ? { label: buttonLabel, href: buttonHref } : undefined}
+              note={field(block, 'note', locale)}
             />
           )
         }

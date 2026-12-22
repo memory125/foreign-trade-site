@@ -387,6 +387,49 @@ const cookieConsent: ArtFn = (ctx) => {
   return { bg: '#f4f7fa', body: s }
 }
 
+const sampleKit: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 26) + R(34, 50, 198, 16, C.navy, 5) + R(34, 74, 236, 5, C.slate300, 2.5, 0.9)
+  s += pill(448, 38, 118, 28, '#ffffff', 1, C.slate200) + Cc(464, 52, 4, C.teal) + R(474, 49, 74, 5, C.slate500, 2.5, 0.85)
+  const cards = [
+    { x: 34, y: 96, sel: true, tone: 'url(#gTeal)', label: 64, sub: 42 },
+    { x: 188, y: 96, sel: false, tone: 'url(#gWarm)', label: 56, sub: 46 },
+    { x: 34, y: 226, sel: false, tone: 'url(#gSky)', label: 70, sub: 38 },
+    { x: 188, y: 226, sel: false, tone: 'url(#gViolet)', label: 50, sub: 44 },
+  ]
+  cards.forEach((c) => {
+    s += `<g filter="url(#liftSm)">${R(c.x, c.y, 146, 120, '#ffffff', 16, 1, c.sel ? `stroke="${C.teal}" stroke-width="1.8"` : `stroke="${C.slate200}"`)}</g>`
+    if (c.sel) s += R(c.x + 2, c.y + 2, 142, 116, '#0d9488', 14, 0.05)
+    s += R(c.x + 14, c.y + 14, 34, 34, c.tone, 10) + icon('cube', c.x + 31, c.y + 31, 16, '#ffffff', 2.2)
+    s += Cc(c.x + 126, c.y + 26, 8, c.sel ? 'url(#gTeal)' : '#ffffff', 1, c.sel ? '' : `stroke="${C.slate300}" stroke-width="1.5"`)
+    if (c.sel) s += icon('check', c.x + 126, c.y + 26, 9, '#ffffff', 3)
+    s += R(c.x + 58, c.y + 18, c.label, 7, C.navy, 3.5, 0.9) + R(c.x + 58, c.y + 31, c.sub, 5, C.slate400, 2.5, 0.85)
+    s += R(c.x + 14, c.y + 62, 112, 4, C.slate300, 2, 0.9) + R(c.x + 14, c.y + 72, 84, 4, C.slate300, 2, 0.8)
+    s += pill(c.x + 14, c.y + 86, 44, 16, '#f1f5f9') + pill(c.x + 64, c.y + 86, 38, 16, '#f1f5f9')
+    if (c.sel) {
+      s += R(c.x + 14, c.y + 110, 44, 4, C.teal, 2, 0.85) + R(c.x + 104, c.y + 103, 30, 14, '#eef9f7', 7) + icon('minus', c.x + 111, c.y + 110, 7, C.teal, 2.4) + icon('plus', c.x + 127, c.y + 110, 7, C.teal, 2.4)
+    }
+  })
+  // right dark kit panel
+  s += `<g filter="url(#liftSm)">${R(364, 96, 202, 250, '#0f2238', 20)}</g>`
+  s += ctx.clip(364, 96, 202, 250, 20, gridLines(364, 96, 202, 250, 22, '#fff', 0.04) + Cc(548, 120, 80, 'url(#rTeal)'))
+  s += R(382, 114, 74, 6, C.slate400, 3, 0.9) + R(382, 128, 104, 5, C.slate500, 2.5, 0.8)
+  s += pill(518, 112, 32, 18, '#ffffff', 0.1, 'rgba(255,255,255,.18)') + T(534, 124, 7.5, C.mint, '2/3', 800, 'text-anchor="middle"')
+  // tray with stacked layers
+  s += R(382, 146, 166, 92, '#ffffff', 14, 0.05, 'stroke="#ffffff" stroke-opacity=".12"')
+  s += R(394, 190, 142, 16, 'url(#gTeal)', 8, 0.9) + R(402, 170, 126, 16, 'url(#gWarm)', 8, 0.9) + R(410, 150, 110, 16, '#ffffff', 8, 0.12, 'stroke="#ffffff" stroke-opacity=".2"') + Cc(422, 158, 3, C.mint) + R(430, 155, 52, 5, C.slate400, 2.5, 0.85)
+  const stats = [
+    { x: 382, v: '3', l: 34 },
+    { x: 438, v: '0.7kg', l: 30 },
+    { x: 506, v: '5d', l: 28 },
+  ]
+  stats.forEach((st) => {
+    s += R(st.x, 250, 50, 38, '#ffffff', 10, 0.06, 'stroke="#ffffff" stroke-opacity=".1"') + T(st.x + 8, 268, 11, '#ffffff', st.v, 800) + R(st.x + 8, 276, st.l, 4, C.slate400, 2, 0.8)
+  })
+  s += R(382, 300, 166, 28, 'url(#gTeal)', 14) + R(420, 311, 78, 5, '#ffffff', 2.5, 0.94) + icon('arrow', 526, 314, 12, '#ffffff', 2.2)
+  s += R(34, 372, 218, 5, C.slate300, 2.5, 0.85)
+  return s
+}
+
 export const convertArt: Record<string, ArtFn> = {
   cta,
   'cta-split': ctaSplit,
@@ -398,4 +441,5 @@ export const convertArt: Record<string, ArtFn> = {
   'page-list': pageList,
   'language-cards': languageCards,
   'cookie-consent': cookieConsent,
+  'sample-kit': sampleKit,
 }

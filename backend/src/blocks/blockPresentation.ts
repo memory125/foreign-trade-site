@@ -78,6 +78,9 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   calculator: { group: 'commerce', alt: 'Price calculator with controls and result card' },
   downloads: { group: 'commerce', alt: 'Downloadable resource list with file types' },
   'industry-cards': { group: 'commerce', alt: 'Image-backed industry cards' },
+  'landed-cost': { group: 'commerce', alt: 'Landed cost estimator with controls and stacked cost breakdown' },
+  'freight-compare': { group: 'commerce', alt: 'Freight mode comparator with route strip and transit, cost and CO2 bars' },
+  'finish-lab': { group: 'commerce', alt: 'Material and finish lab with swatches, sample plate and performance bars' },
 
   // Media & galleries
   gallery: { group: 'media', alt: 'Three by two image gallery grid' },
@@ -110,6 +113,8 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   'faq-tabs': { group: 'proof', alt: 'FAQ category tabs beside accordion' },
   'faq-search': { group: 'proof', alt: 'Searchable FAQ with query bar and results' },
   'faq-split': { group: 'proof', alt: 'FAQ accordion beside a contact card' },
+  'global-offices': { group: 'proof', alt: 'Global office cards with live local clocks and open status' },
+  'capability-radar': { group: 'proof', alt: 'Capability radar chart compared against an industry benchmark' },
 
   // Conversion & utilities
   cta: { group: 'convert', alt: 'Centred call-to-action banner with two buttons' },
@@ -122,6 +127,7 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   'page-list': { group: 'convert', alt: 'Two-column grid of CMS page cards' },
   'language-cards': { group: 'convert', alt: 'English and Chinese language cards' },
   'cookie-consent': { group: 'convert', alt: 'Cookie consent bar floating over a page' },
+  'sample-kit': { group: 'convert', alt: 'Sample kit builder with selectable samples and a kit summary tray' },
 }
 
 /** Adds admin grouping and 3:2 layout preview thumbnails to block definitions. */

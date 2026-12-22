@@ -649,6 +649,158 @@ const industryCards: ArtFn = (ctx) => {
   return s
 }
 
+const landedCost: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 26) + R(34, 50, 190, 16, C.navy, 5) + R(34, 74, 250, 5, C.slate300, 2.5, 0.9)
+  // left controls card
+  s += card(34, 96, 246, 270, { rx: 20 })
+  s += R(52, 114, 58, 6, C.slate400, 3, 0.85) + R(52, 128, 210, 22, C.slate100, 11)
+  ;[0, 1, 2].forEach((i) => {
+    const x = 56 + i * 68
+    const active = i === 0
+    s += R(x, 132, 62, 14, active ? 'url(#gTeal)' : '#ffffff', 7, 1, active ? '' : `stroke="${C.slate200}"`)
+    s += R(x + 12, 137, 38, 4, active ? '#ffffff' : C.slate400, 2, 0.9)
+  })
+  const slider = (y: number, val: string, pct: number, color = C.teal) => {
+    let out = R(52, y, 64, 6, C.slate500, 3, 0.8) + R(176, y - 6, 86, 18, '#f8fafc', 9, 1, `stroke="${C.slate200}"`)
+    out += T(219, y + 6.5, 7.5, C.navy, val, 800, 'text-anchor="middle"')
+    out += R(52, y + 22, 210, 6, C.slate200, 3) + R(52, y + 22, 210 * pct, 6, color, 3)
+    out += Cc(52 + 210 * pct, y + 25, 6, '#ffffff', 1, `stroke="${color}" stroke-width="2.5"`)
+    return out
+  }
+  s += slider(164, '$18.50', 0.34)
+  s += slider(212, '500', 0.42)
+  s += slider(260, '6.5%', 0.22, C.amber)
+  s += slider(308, '20%', 0.5, C.sky)
+  // right dark result card
+  s += `<g filter="url(#liftSm)">${R(298, 96, 268, 270, '#0f2238', 22)}</g>`
+  s += ctx.clip(298, 96, 268, 270, 22, gridLines(298, 96, 268, 270, 24, '#fff', 0.04) + Cc(540, 130, 90, 'url(#rTeal)'))
+  s += R(320, 116, 92, 6, C.slate400, 3, 0.9)
+  s += T(320, 156, 29, '#ffffff', '$14,280', 800)
+  s += R(320, 170, 136, 24, '#ffffff', 12, 0.08, 'stroke="#ffffff" stroke-opacity=".18"') + Cc(334, 182, 4, C.mint) + T(344, 185.5, 8, C.mint, '$28.56 / unit', 800)
+  s += R(440, 170, 104, 24, '#ffffff', 12, 0.08, 'stroke="#ffffff" stroke-opacity=".18"') + icon('clock', 456, 182, 11, C.mint, 2.2) + R(466, 179, 64, 5, '#ffffff', 2.5, 0.75)
+  const segs = [
+    { w: 122, fill: 'url(#gTeal)' },
+    { w: 28, fill: C.sky },
+    { w: 14, fill: C.violet },
+    { w: 34, fill: C.amber },
+    { w: 32, fill: C.rose },
+    { w: 14, fill: C.slate400 },
+  ]
+  let bx = 320
+  segs.forEach((seg, i) => {
+    s += R(bx, 212, seg.w - 2, 12, seg.fill, i === 0 || i === segs.length - 1 ? 6 : 2)
+    bx += seg.w
+  })
+  s += R(320, 232, 70, 5, C.slate400, 2.5, 0.8) + R(540, 232, 48, 5, C.mint, 2.5, 0.85)
+  const rows = [
+    { c: C.mint, l: 78, v: '$9,250' },
+    { c: C.skySoft, l: 58, v: '$1,450' },
+    { c: C.amberSoft, l: 66, v: '$2,760' },
+    { c: C.slate400, l: 70, v: '$180' },
+  ]
+  rows.forEach((r, i) => {
+    const y = 256 + i * 25
+    s += Cc(326, y, 4.5, r.c) + R(340, y - 3.5, r.l, 6, C.slate400, 3, 0.85) + T(546, y + 3.5, 10, '#ffffff', r.v, 800, 'text-anchor="end"')
+    if (i < rows.length - 1) s += Ln(320, y + 12, 546, y + 12, '#ffffff', 1, 0.08)
+  })
+  return s
+}
+
+const freightCompare: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.mint, 26) + R(34, 50, 200, 16, '#ffffff', 5, 0.95) + R(34, 74, 250, 5, C.slate400, 2.5, 0.85)
+  // route strip
+  s += R(34, 94, 532, 48, '#ffffff', 16, 0.05, 'stroke="#ffffff" stroke-opacity=".12"')
+  s += Cc(62, 118, 8, C.mint, 0.22) + Cc(62, 118, 4, C.mint)
+  s += R(76, 111, 58, 6, '#ffffff', 3, 0.9) + R(76, 122, 40, 4, C.slate400, 2, 0.8)
+  s += Ln(146, 118, 454, 118, '#ffffff', 1.6, 0.24, 'stroke-dasharray="5 6"')
+  s += iconBadge(300, 118, 15, 'ship', { bg: 'url(#gTeal)', fg: '#ffffff', size: 14 })
+  s += Cc(538, 118, 8, C.amberSoft, 0.22) + Cc(538, 118, 4, C.amberSoft)
+  s += R(466, 111, 56, 6, '#ffffff', 3, 0.9) + R(482, 122, 40, 4, C.slate400, 2, 0.8)
+  // left mode list
+  const modes = [
+    { icon: 'ship', label: 54, sub: 48, active: false, price: '$1,450' },
+    { icon: 'send', label: 40, sub: 52, active: true, price: '$5,200' },
+    { icon: 'train', label: 46, sub: 44, active: false, price: '$2,900' },
+    { icon: 'bolt', label: 50, sub: 40, active: false, price: '$8,400' },
+  ]
+  modes.forEach((m, i) => {
+    const y = 156 + i * 54
+    s += R(34, y, 238, 46, '#ffffff', 14, m.active ? 0.12 : 0.05, m.active ? 'stroke="#2dd4bf" stroke-width="1.5"' : 'stroke="#ffffff" stroke-opacity=".1"')
+    s += Cc(60, y + 23, 14, m.active ? 'url(#gTeal)' : '#ffffff', m.active ? 1 : 0.08) + icon(m.icon, 60, y + 23, 14, m.active ? '#ffffff' : C.mint, 2.2)
+    s += R(84, y + 14, m.label, 7, '#ffffff', 3.5, 0.9) + R(84, y + 27, m.sub, 5, C.slate400, 2.5, 0.85)
+    s += T(254, y + 27, 9, m.active ? C.mint : '#ffffff', m.price, 800, 'text-anchor="end"')
+  })
+  // detail panel
+  s += `<g filter="url(#lift)">${R(288, 156, 278, 208, '#ffffff', 20, 1, `stroke="${C.slate200}"`)}</g>`
+  s += Cc(318, 184, 15, '#e6f7f5') + icon('send', 318, 184, 15, C.teal, 2.2)
+  s += R(342, 172, 96, 9, C.navy, 4.5, 0.92) + R(342, 188, 68, 5, C.slate400, 2.5, 0.8)
+  s += pill(492, 168, 54, 20, '#e6f7f5') + T(519, 181.5, 7.5, C.teal, 'AIR', 800, 'text-anchor="middle" letter-spacing=".4"')
+  s += R(308, 210, 56, 5, C.slate400, 2.5, 0.85)
+  s += T(308, 238, 22, C.navy, '6–9', 800) + T(362, 238, 9, C.slate500, 'days', 700)
+  s += R(448, 220, 98, 24, '#f8fafc', 12, 1, `stroke="${C.slate200}"`) + icon('target', 462, 232, 11, C.teal, 2.2) + R(474, 229, 58, 5, C.slate500, 2.5, 0.85)
+  const bars = [
+    { y: 262, w: 90, fill: 'url(#gTeal)', val: '6–9 d' },
+    { y: 288, w: 136, fill: C.amber, val: '4 / 5' },
+    { y: 314, w: 54, fill: C.green, val: '3 / 5' },
+    { y: 340, w: 182, fill: 'url(#gSky)', val: '96%' },
+  ]
+  bars.forEach((b) => {
+    s += R(308, b.y, 58, 5, C.slate400, 2.5, 0.8) + R(308, b.y + 12, 190, 6, C.slate100, 3) + R(308, b.y + 12, b.w, 6, b.fill, 3)
+    s += T(546, b.y + 16, 8.5, C.navy, b.val, 800, 'text-anchor="end"')
+  })
+  // footer
+  s += R(34, 376, 210, 5, C.slate400, 2.5, 0.7) + R(448, 368, 118, 24, 'url(#gTeal)', 12) + R(470, 377, 56, 5, '#ffffff', 2.5, 0.94) + icon('arrow', 546, 380, 11, '#ffffff', 2.2)
+  return { bg: '#0b1a2e', body: s }
+}
+
+const finishLab: ArtFn = (ctx) => {
+  let s = eyebrowCentered(300, 30, C.teal, 54) + R(196, 44, 208, 15, C.navy, 5) + R(224, 68, 152, 5, C.slate300, 2.5)
+  const swatches = [
+    { fill: 'url(#gSlate)', active: false },
+    { fill: '#e2e8f0', active: false },
+    { fill: 'url(#gTeal)', active: true },
+    { fill: '#1e293b', active: false },
+    { fill: 'url(#gWarm)', active: false },
+  ]
+  swatches.forEach((sw, i) => {
+    const x = 48 + i * 102
+    s += R(x, 88, 96, 44, '#ffffff', 13, sw.active ? 1 : 0.82, sw.active ? `stroke="${C.teal}" stroke-width="2"` : `stroke="${C.slate200}"`)
+    s += R(x + 10, 100, 28, 20, sw.fill, 7)
+    s += R(x + 46, 103, 36, 5, C.navy, 2.5, 0.85) + R(x + 46, 113, 24, 4, C.slate400, 2, 0.8)
+    if (sw.active) s += Cc(x + 84, 100, 6, 'url(#gTeal)') + icon('check', x + 84, 100, 8, '#ffffff', 3)
+  })
+  // dark stage
+  s += `<g filter="url(#liftSm)">${R(34, 148, 286, 218, '#0f2238', 22)}</g>`
+  s += ctx.clip(34, 148, 286, 218, 22, gridLines(34, 148, 286, 218, 24, '#fff', 0.04) + Cc(290, 170, 90, 'url(#rTeal)'))
+  s += `<g filter="url(#liftSm)">${R(52, 166, 250, 136, 'url(#gTeal)', 16)}</g>`
+  for (let i = 0; i < 16; i++) s += Ln(56, 174 + i * 8, 298, 174 + i * 8, '#ffffff', 1, 0.12)
+  s += P('M52 166 L142 166 L102 302 L52 302 Z', '#ffffff', null, 0, 0.16)
+  s += R(52, 166, 250, 136, 'none', 16, 1, 'stroke="#ffffff" stroke-opacity=".35"')
+  ;[[64, 178], [290, 178], [64, 290], [290, 290]].forEach(([cx, cy]) => {
+    s += Cc(cx, cy, 3.2, '#ffffff', 0.35) + Cc(cx, cy, 1.4, '#0f2238', 0.5)
+  })
+  s += pill(64, 268, 94, 22, '#0b1a2e', 0.72, 'rgba(255,255,255,.22)') + T(111, 282.5, 8, '#ffffff', 'AN-204', 800, 'text-anchor="middle" letter-spacing=".5"')
+  s += iconBadge(278, 190, 14, 'sparkle', { bg: '#ffffff', fg: C.teal, size: 13 })
+  s += R(54, 322, 70, 6, C.slate400, 3, 0.85) + R(54, 338, 140, 5, '#ffffff', 2.5, 0.55) + R(224, 336, 76, 6, C.mint, 3, 0.85)
+  // info card
+  s += `<g filter="url(#liftSm)">${R(334, 148, 232, 218, '#ffffff', 20, 1, `stroke="${C.slate200}"`)}</g>`
+  s += R(354, 166, 108, 9, C.navy, 4.5, 0.92) + pill(502, 162, 46, 18, '#e6f7f5') + T(525, 174, 7, C.teal, 'AN-204', 800, 'text-anchor="middle"')
+  s += lines(354, 188, [188, 160], { gap: 8, h: 5, fill: C.slate300 })
+  const props = [
+    { l: 86, w: 140, c: 'url(#gTeal)' },
+    { l: 70, w: 170, c: 'url(#gTeal)' },
+    { l: 58, w: 96, c: C.amber },
+    { l: 76, w: 122, c: 'url(#gSky)' },
+  ]
+  props.forEach((p, i) => {
+    const y = 222 + i * 26
+    s += R(354, y, p.l, 5, C.slate500, 2.5, 0.82) + T(546, y + 5, 8.5, C.navy, `${[92, 96, 68, 82][i]}`, 800, 'text-anchor="end"')
+    s += R(354, y + 11, 192, 5, C.slate100, 2.5) + R(354, y + 11, p.w, 5, p.c, 2.5)
+  })
+  s += pill(354, 330, 46, 16, '#f1f5f9') + pill(406, 330, 54, 16, '#f1f5f9') + pill(466, 330, 40, 16, '#e6f7f5')
+  return s
+}
+
 export const commerceArt: Record<string, ArtFn> = {
   products,
   'product-list': productList,
@@ -668,4 +820,7 @@ export const commerceArt: Record<string, ArtFn> = {
   calculator,
   downloads,
   'industry-cards': industryCards,
+  'landed-cost': landedCost,
+  'freight-compare': freightCompare,
+  'finish-lab': finishLab,
 }

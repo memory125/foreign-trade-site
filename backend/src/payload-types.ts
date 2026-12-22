@@ -1394,6 +1394,179 @@ export interface Page {
             blockType: 'industry-cards';
           }
         | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            currency?: string | null;
+            defaultProductCost?: number | null;
+            defaultQuantity?: number | null;
+            maxQuantity?: number | null;
+            defaultInsuranceRate?: number | null;
+            defaultDutyRate?: number | null;
+            defaultVatRate?: number | null;
+            defaultHandling?: number | null;
+            costLabelEn?: string | null;
+            costLabelZh?: string | null;
+            quantityLabelEn?: string | null;
+            quantityLabelZh?: string | null;
+            modeLabelEn?: string | null;
+            modeLabelZh?: string | null;
+            freightLabelEn?: string | null;
+            freightLabelZh?: string | null;
+            insuranceLabelEn?: string | null;
+            insuranceLabelZh?: string | null;
+            dutyLabelEn?: string | null;
+            dutyLabelZh?: string | null;
+            vatLabelEn?: string | null;
+            vatLabelZh?: string | null;
+            handlingLabelEn?: string | null;
+            handlingLabelZh?: string | null;
+            totalLabelEn?: string | null;
+            totalLabelZh?: string | null;
+            perUnitLabelEn?: string | null;
+            perUnitLabelZh?: string | null;
+            breakdownLabelEn?: string | null;
+            breakdownLabelZh?: string | null;
+            transitLabelEn?: string | null;
+            transitLabelZh?: string | null;
+            modes: {
+              nameEn: string;
+              nameZh?: string | null;
+              freight: number;
+              transitDaysEn?: string | null;
+              transitDaysZh?: string | null;
+              noteEn?: string | null;
+              noteZh?: string | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'landed-cost';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            originEn: string;
+            originZh?: string | null;
+            destinationEn: string;
+            destinationZh?: string | null;
+            originLabelEn?: string | null;
+            originLabelZh?: string | null;
+            destinationLabelEn?: string | null;
+            destinationLabelZh?: string | null;
+            transitLabelEn?: string | null;
+            transitLabelZh?: string | null;
+            costLabelEn?: string | null;
+            costLabelZh?: string | null;
+            co2LabelEn?: string | null;
+            co2LabelZh?: string | null;
+            reliabilityLabelEn?: string | null;
+            reliabilityLabelZh?: string | null;
+            bestForLabelEn?: string | null;
+            bestForLabelZh?: string | null;
+            fromLabelEn?: string | null;
+            fromLabelZh?: string | null;
+            modes: {
+              nameEn: string;
+              nameZh?: string | null;
+              code: string;
+              mode?: ('sea' | 'air' | 'rail' | 'road' | 'express') | null;
+              transitDaysEn: string;
+              transitDaysZh?: string | null;
+              transitValue: number;
+              costLevel: number;
+              co2Level: number;
+              reliability: number;
+              costFromEn?: string | null;
+              costFromZh?: string | null;
+              descriptionEn?: string | null;
+              descriptionZh?: string | null;
+              bestForEn?: string | null;
+              bestForZh?: string | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'freight-compare';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            labLabelEn?: string | null;
+            labLabelZh?: string | null;
+            specLabelEn?: string | null;
+            specLabelZh?: string | null;
+            propertiesLabelEn?: string | null;
+            propertiesLabelZh?: string | null;
+            useCasesLabelEn?: string | null;
+            useCasesLabelZh?: string | null;
+            durabilityLabelEn?: string | null;
+            durabilityLabelZh?: string | null;
+            corrosionLabelEn?: string | null;
+            corrosionLabelZh?: string | null;
+            valueLabelEn?: string | null;
+            valueLabelZh?: string | null;
+            speedLabelEn?: string | null;
+            speedLabelZh?: string | null;
+            materials: {
+              nameEn: string;
+              nameZh?: string | null;
+              code: string;
+              finish?: ('brushed' | 'polished' | 'anodized' | 'matte' | 'copper' | 'powder' | 'wood' | 'carbon') | null;
+              /**
+               * Base hex colour for brushed, anodized, matte and powder finishes.
+               */
+              tint?: string | null;
+              descriptionEn?: string | null;
+              descriptionZh?: string | null;
+              specEn?: string | null;
+              specZh?: string | null;
+              durability: number;
+              corrosion: number;
+              value: number;
+              speed: number;
+              useCasesEn?: string | null;
+              useCasesZh?: string | null;
+              tags?:
+                | {
+                    labelEn: string;
+                    labelZh?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'finish-lab';
+          }
+        | {
             headingEn?: string | null;
             headingZh?: string | null;
             subheadingEn?: string | null;
@@ -1904,6 +2077,100 @@ export interface Page {
             blockType: 'faq-split';
           }
         | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            hqLabelEn?: string | null;
+            hqLabelZh?: string | null;
+            localTimeLabelEn?: string | null;
+            localTimeLabelZh?: string | null;
+            openLabelEn?: string | null;
+            openLabelZh?: string | null;
+            closedLabelEn?: string | null;
+            closedLabelZh?: string | null;
+            yourTimeLabelEn?: string | null;
+            yourTimeLabelZh?: string | null;
+            offices: {
+              cityEn: string;
+              cityZh?: string | null;
+              countryEn?: string | null;
+              countryZh?: string | null;
+              /**
+               * Short badge, e.g. CN, NL, US, AE
+               */
+              code: string;
+              /**
+               * IANA timezone, e.g. Asia/Shanghai, Europe/Amsterdam, America/Chicago
+               */
+              timezone: string;
+              roleEn?: string | null;
+              roleZh?: string | null;
+              addressEn?: string | null;
+              addressZh?: string | null;
+              phone?: string | null;
+              email?: string | null;
+              openHour?: number | null;
+              closeHour?: number | null;
+              isHq?: boolean | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'global-offices';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            companyLabelEn?: string | null;
+            companyLabelZh?: string | null;
+            benchmarkLabelEn?: string | null;
+            benchmarkLabelZh?: string | null;
+            scoreSuffix?: string | null;
+            capabilitiesLabelEn?: string | null;
+            capabilitiesLabelZh?: string | null;
+            focusLabelEn?: string | null;
+            focusLabelZh?: string | null;
+            compareLabelEn?: string | null;
+            compareLabelZh?: string | null;
+            axes: {
+              labelEn: string;
+              labelZh?: string | null;
+              score: number;
+              benchmark: number;
+              noteEn?: string | null;
+              noteZh?: string | null;
+              id?: string | null;
+            }[];
+            metrics?:
+              | {
+                  value: string;
+                  labelEn: string;
+                  labelZh?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'capability-radar';
+          }
+        | {
             titleEn: string;
             titleZh: string;
             descriptionEn?: string | null;
@@ -2072,6 +2339,67 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'cookie-consent';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            kitLabelEn?: string | null;
+            kitLabelZh?: string | null;
+            kitHintEn?: string | null;
+            kitHintZh?: string | null;
+            samplesLabelEn?: string | null;
+            samplesLabelZh?: string | null;
+            samplesUnitEn?: string | null;
+            samplesUnitZh?: string | null;
+            piecesLabelEn?: string | null;
+            piecesLabelZh?: string | null;
+            weightLabelEn?: string | null;
+            weightLabelZh?: string | null;
+            weightUnit?: string | null;
+            leadLabelEn?: string | null;
+            leadLabelZh?: string | null;
+            leadDaysUnitEn?: string | null;
+            leadDaysUnitZh?: string | null;
+            emptyTitleEn?: string | null;
+            emptyTitleZh?: string | null;
+            emptyTextEn?: string | null;
+            emptyTextZh?: string | null;
+            featuredLabelEn?: string | null;
+            featuredLabelZh?: string | null;
+            maxSamples?: number | null;
+            maxQty?: number | null;
+            samples: {
+              nameEn: string;
+              nameZh?: string | null;
+              sku: string;
+              categoryEn?: string | null;
+              categoryZh?: string | null;
+              finishEn?: string | null;
+              finishZh?: string | null;
+              descriptionEn?: string | null;
+              descriptionZh?: string | null;
+              /**
+               * Weight per piece in grams
+               */
+              weight: number;
+              leadDays: number;
+              icon?: ('package' | 'layers' | 'sparkles' | 'cpu' | 'roll' | 'box') | null;
+              tone?: ('teal' | 'sky' | 'amber' | 'violet' | 'rose') | null;
+              featured?: boolean | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'sample-kit';
           }
       )[]
     | null;
@@ -3578,6 +3906,185 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'landed-cost'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              currency?: T;
+              defaultProductCost?: T;
+              defaultQuantity?: T;
+              maxQuantity?: T;
+              defaultInsuranceRate?: T;
+              defaultDutyRate?: T;
+              defaultVatRate?: T;
+              defaultHandling?: T;
+              costLabelEn?: T;
+              costLabelZh?: T;
+              quantityLabelEn?: T;
+              quantityLabelZh?: T;
+              modeLabelEn?: T;
+              modeLabelZh?: T;
+              freightLabelEn?: T;
+              freightLabelZh?: T;
+              insuranceLabelEn?: T;
+              insuranceLabelZh?: T;
+              dutyLabelEn?: T;
+              dutyLabelZh?: T;
+              vatLabelEn?: T;
+              vatLabelZh?: T;
+              handlingLabelEn?: T;
+              handlingLabelZh?: T;
+              totalLabelEn?: T;
+              totalLabelZh?: T;
+              perUnitLabelEn?: T;
+              perUnitLabelZh?: T;
+              breakdownLabelEn?: T;
+              breakdownLabelZh?: T;
+              transitLabelEn?: T;
+              transitLabelZh?: T;
+              modes?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    freight?: T;
+                    transitDaysEn?: T;
+                    transitDaysZh?: T;
+                    noteEn?: T;
+                    noteZh?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'freight-compare'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              originEn?: T;
+              originZh?: T;
+              destinationEn?: T;
+              destinationZh?: T;
+              originLabelEn?: T;
+              originLabelZh?: T;
+              destinationLabelEn?: T;
+              destinationLabelZh?: T;
+              transitLabelEn?: T;
+              transitLabelZh?: T;
+              costLabelEn?: T;
+              costLabelZh?: T;
+              co2LabelEn?: T;
+              co2LabelZh?: T;
+              reliabilityLabelEn?: T;
+              reliabilityLabelZh?: T;
+              bestForLabelEn?: T;
+              bestForLabelZh?: T;
+              fromLabelEn?: T;
+              fromLabelZh?: T;
+              modes?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    code?: T;
+                    mode?: T;
+                    transitDaysEn?: T;
+                    transitDaysZh?: T;
+                    transitValue?: T;
+                    costLevel?: T;
+                    co2Level?: T;
+                    reliability?: T;
+                    costFromEn?: T;
+                    costFromZh?: T;
+                    descriptionEn?: T;
+                    descriptionZh?: T;
+                    bestForEn?: T;
+                    bestForZh?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'finish-lab'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              labLabelEn?: T;
+              labLabelZh?: T;
+              specLabelEn?: T;
+              specLabelZh?: T;
+              propertiesLabelEn?: T;
+              propertiesLabelZh?: T;
+              useCasesLabelEn?: T;
+              useCasesLabelZh?: T;
+              durabilityLabelEn?: T;
+              durabilityLabelZh?: T;
+              corrosionLabelEn?: T;
+              corrosionLabelZh?: T;
+              valueLabelEn?: T;
+              valueLabelZh?: T;
+              speedLabelEn?: T;
+              speedLabelZh?: T;
+              materials?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    code?: T;
+                    finish?: T;
+                    tint?: T;
+                    descriptionEn?: T;
+                    descriptionZh?: T;
+                    specEn?: T;
+                    specZh?: T;
+                    durability?: T;
+                    corrosion?: T;
+                    value?: T;
+                    speed?: T;
+                    useCasesEn?: T;
+                    useCasesZh?: T;
+                    tags?:
+                      | T
+                      | {
+                          labelEn?: T;
+                          labelZh?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
         gallery?:
           | T
           | {
@@ -4159,6 +4666,100 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'global-offices'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              hqLabelEn?: T;
+              hqLabelZh?: T;
+              localTimeLabelEn?: T;
+              localTimeLabelZh?: T;
+              openLabelEn?: T;
+              openLabelZh?: T;
+              closedLabelEn?: T;
+              closedLabelZh?: T;
+              yourTimeLabelEn?: T;
+              yourTimeLabelZh?: T;
+              offices?:
+                | T
+                | {
+                    cityEn?: T;
+                    cityZh?: T;
+                    countryEn?: T;
+                    countryZh?: T;
+                    code?: T;
+                    timezone?: T;
+                    roleEn?: T;
+                    roleZh?: T;
+                    addressEn?: T;
+                    addressZh?: T;
+                    phone?: T;
+                    email?: T;
+                    openHour?: T;
+                    closeHour?: T;
+                    isHq?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'capability-radar'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              companyLabelEn?: T;
+              companyLabelZh?: T;
+              benchmarkLabelEn?: T;
+              benchmarkLabelZh?: T;
+              scoreSuffix?: T;
+              capabilitiesLabelEn?: T;
+              capabilitiesLabelZh?: T;
+              focusLabelEn?: T;
+              focusLabelZh?: T;
+              compareLabelEn?: T;
+              compareLabelZh?: T;
+              axes?:
+                | T
+                | {
+                    labelEn?: T;
+                    labelZh?: T;
+                    score?: T;
+                    benchmark?: T;
+                    noteEn?: T;
+                    noteZh?: T;
+                    id?: T;
+                  };
+              metrics?:
+                | T
+                | {
+                    value?: T;
+                    labelEn?: T;
+                    labelZh?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
         cta?:
           | T
           | {
@@ -4337,6 +4938,67 @@ export interface PagesSelect<T extends boolean = true> {
               linkLabelEn?: T;
               linkLabelZh?: T;
               href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'sample-kit'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              kitLabelEn?: T;
+              kitLabelZh?: T;
+              kitHintEn?: T;
+              kitHintZh?: T;
+              samplesLabelEn?: T;
+              samplesLabelZh?: T;
+              samplesUnitEn?: T;
+              samplesUnitZh?: T;
+              piecesLabelEn?: T;
+              piecesLabelZh?: T;
+              weightLabelEn?: T;
+              weightLabelZh?: T;
+              weightUnit?: T;
+              leadLabelEn?: T;
+              leadLabelZh?: T;
+              leadDaysUnitEn?: T;
+              leadDaysUnitZh?: T;
+              emptyTitleEn?: T;
+              emptyTitleZh?: T;
+              emptyTextEn?: T;
+              emptyTextZh?: T;
+              featuredLabelEn?: T;
+              featuredLabelZh?: T;
+              maxSamples?: T;
+              maxQty?: T;
+              samples?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    sku?: T;
+                    categoryEn?: T;
+                    categoryZh?: T;
+                    finishEn?: T;
+                    finishZh?: T;
+                    descriptionEn?: T;
+                    descriptionZh?: T;
+                    weight?: T;
+                    leadDays?: T;
+                    icon?: T;
+                    tone?: T;
+                    featured?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
               id?: T;
               blockName?: T;
             };

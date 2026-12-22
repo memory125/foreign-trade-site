@@ -6,7 +6,7 @@ export function PagesListBanner() {
       <div>
         <strong>从模板快速创建页面</strong>
         <p>
-          选择预置模板几秒生成完整页面；也可以打开布局库浏览全部 89 个区块，或查看建站操作指南。
+          选择预置模板几秒生成完整页面；也可以打开布局库浏览全部 95 个区块，或查看建站操作指南。
         </p>
       </div>
       <div className="pb-actions">

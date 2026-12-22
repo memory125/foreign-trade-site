@@ -6,6 +6,7 @@ import { AnnouncementBlock } from '../blocks/AnnouncementBlock'
 import { BeforeAfterBlock } from '../blocks/BeforeAfterBlock'
 import { BentoBlock } from '../blocks/BentoBlock'
 import { CalculatorBlock } from '../blocks/CalculatorBlock'
+import { CapabilityRadarBlock } from '../blocks/CapabilityRadarBlock'
 import { CaseStudyBlock } from '../blocks/CaseStudyBlock'
 import { CertificatesBlock } from '../blocks/CertificatesBlock'
 import { CollageBlock } from '../blocks/CollageBlock'
@@ -21,12 +22,16 @@ import { CtaSplitBlock } from '../blocks/CtaSplitBlock'
 import { DownloadBlock } from '../blocks/DownloadBlock'
 import { FeatureSplitBlock } from '../blocks/FeatureSplitBlock'
 import { LanguageCardsBlock } from '../blocks/LanguageCardsBlock'
+import { LandedCostBlock } from '../blocks/LandedCostBlock'
 import { FaqSearchBlock } from '../blocks/FaqSearchBlock'
 import { FaqTabsBlock } from '../blocks/FaqTabsBlock'
 import { FeatureTabsBlock } from '../blocks/FeatureTabsBlock'
 import { FaqBlock } from '../blocks/FaqBlock'
 import { FeatureBlock } from '../blocks/FeatureBlock'
 import { FilterableGalleryBlock } from '../blocks/FilterableGalleryBlock'
+import { FinishLabBlock } from '../blocks/FinishLabBlock'
+import { FreightCompareBlock } from '../blocks/FreightCompareBlock'
+import { GlobalOfficesBlock } from '../blocks/GlobalOfficesBlock'
 import { FlipCardsBlock } from '../blocks/FlipCardsBlock'
 import { GalleryBlock } from '../blocks/GalleryBlock'
 import { HeroBlock } from '../blocks/HeroBlock'
@@ -45,6 +50,7 @@ import { LogoOrbitBlock } from '../blocks/LogoOrbitBlock'
 import { ParallaxDuoBlock } from '../blocks/ParallaxDuoBlock'
 import { QuoteParallaxBlock } from '../blocks/QuoteParallaxBlock'
 import { SpecTableBlock } from '../blocks/SpecTableBlock'
+import { SampleKitBlock } from '../blocks/SampleKitBlock'
 import { StackingCardsBlock } from '../blocks/StackingCardsBlock'
 import { FaqSplitBlock } from '../blocks/FaqSplitBlock'
 import { FlipWordsBlock } from '../blocks/FlipWordsBlock'
@@ -194,6 +200,9 @@ export const Pages: CollectionConfig = {
         CalculatorBlock,
         DownloadBlock,
         IndustryCardsBlock,
+        LandedCostBlock,
+        FreightCompareBlock,
+        FinishLabBlock,
         // Media & galleries
         GalleryBlock,
         MasonryBlock,
@@ -224,6 +233,8 @@ export const Pages: CollectionConfig = {
         FaqTabsBlock,
         FaqSearchBlock,
         FaqSplitBlock,
+        GlobalOfficesBlock,
+        CapabilityRadarBlock,
         // Conversion & utilities
         CtaBlock,
         CtaSplitBlock,
@@ -235,6 +246,7 @@ export const Pages: CollectionConfig = {
         PageListBlock,
         LanguageCardsBlock,
         CookieConsentBlock,
+        SampleKitBlock,
       ]),
       minRows: 1,
     },

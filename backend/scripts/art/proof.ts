@@ -517,6 +517,100 @@ const faqSplit: ArtFn = (ctx) => {
   return s
 }
 
+const globalOffices: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.mint, 26) + R(34, 50, 196, 16, '#ffffff', 5, 0.95) + R(34, 74, 238, 5, C.slate400, 2.5, 0.85)
+  // your time pill
+  s += R(424, 38, 142, 30, '#ffffff', 15, 0.07, 'stroke="#ffffff" stroke-opacity=".16"')
+  s += icon('clock', 444, 53, 13, C.mint, 2.2) + R(458, 46, 46, 5, C.slate400, 2.5, 0.85) + T(542, 57, 11, '#ffffff', '14:32:08', 800, 'text-anchor="end"')
+  const offices = [
+    { code: 'CN', city: 58, country: 42, time: '09:42', sec: '08', day: true, open: true, hq: true, x: 34, y: 96 },
+    { code: 'NL', city: 48, country: 38, time: '02:42', sec: '08', day: false, open: false, hq: false, x: 312, y: 96 },
+    { code: 'US', city: 54, country: 46, time: '20:42', sec: '08', day: false, open: false, hq: false, x: 34, y: 228 },
+    { code: 'AE', city: 42, country: 44, time: '05:42', sec: '08', day: false, open: false, hq: false, x: 312, y: 228 },
+  ]
+  offices.forEach((o) => {
+    s += R(o.x, o.y, 254, 120, '#ffffff', 18, o.hq ? 0.09 : 0.045, o.hq ? 'stroke="#2dd4bf" stroke-width="1.5"' : 'stroke="#ffffff" stroke-opacity=".12"')
+    s += R(o.x + 16, o.y + 14, 28, 28, 'url(#gTeal)', 9, o.hq ? 1 : 0.2) + T(o.x + 30, o.y + 32.5, 9, '#ffffff', o.code, 800, 'text-anchor="middle" letter-spacing=".4"')
+    s += R(o.x + 54, o.y + 18, o.city, 8, '#ffffff', 4, 0.92) + R(o.x + 54, o.y + 32, o.country, 5, C.slate400, 2.5, 0.8)
+    if (o.hq) {
+      s += pill(o.x + 170, o.y + 16, 36, 16, C.mint, 0.16) + T(o.x + 188, o.y + 27, 6.5, C.mint, 'HQ', 800, 'text-anchor="middle" letter-spacing=".4"')
+    }
+    s += Cc(o.x + 222, o.y + 42, 13, o.day ? '#f59e0b' : '#ffffff', o.day ? 0.18 : 0.08)
+    if (o.day) {
+      s += Cc(o.x + 222, o.y + 42, 4.2, C.amberSoft)
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4
+        s += Ln(o.x + 222 + Math.cos(a) * 6.5, o.y + 42 + Math.sin(a) * 6.5, o.x + 222 + Math.cos(a) * 8.5, o.y + 42 + Math.sin(a) * 8.5, C.amberSoft, 1.5, 0.9)
+      }
+    } else {
+      s += P(`M${o.x + 224} ${o.y + 36} a6 6 0 1 0 4 10 a7.5 7.5 0 0 1 -4 -10z`, C.slate300, null, 0, 0.9)
+    }
+    s += T(o.x + 18, o.y + 82, 24, '#ffffff', o.time, 800) + T(o.x + 86, o.y + 82, 9, C.slate400, `:${o.sec}`, 700)
+    s += R(o.x + 124, o.y + 72, 48, 5, C.slate400, 2.5, 0.85) + R(o.x + 124, o.y + 82, 36, 4, C.slate500, 2, 0.8)
+    s += Cc(o.x + 20, o.y + 100, 3.5, o.open ? C.green : C.slate500)
+    s += R(o.x + 30, o.y + 97, 42, 5, o.open ? C.green : C.slate500, 2.5, 0.9)
+    s += icon('pin', o.x + 166, o.y + 100, 10, C.slate400, 2.2) + R(o.x + 176, o.y + 97, 58, 5, C.slate400, 2.5, 0.75)
+  })
+  s += R(34, 370, 224, 5, C.slate400, 2.5, 0.7) + R(446, 360, 120, 26, 'url(#gTeal)', 13) + R(468, 370, 58, 5, '#ffffff', 2.5, 0.94) + icon('arrow', 548, 373, 11, '#ffffff', 2.2)
+  return { bg: '#0b1a2e', body: s }
+}
+
+const capabilityRadar: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 26) + R(34, 50, 196, 16, C.navy, 5) + R(34, 74, 250, 5, C.slate300, 2.5, 0.9)
+  s += R(398, 42, 74, 34, '#ffffff', 12, 1, `stroke="${C.slate200}"`) + T(412, 63, 12, C.teal, '4.8/5', 800) + R(412, 69, 34, 4, C.slate300, 2, 0.85)
+  s += R(480, 42, 86, 34, '#ffffff', 12, 1, `stroke="${C.slate200}"`) + T(494, 63, 12, C.navy, '98.4%', 800) + R(494, 69, 42, 4, C.slate300, 2, 0.85)
+  // left radar card
+  s += card(34, 96, 280, 270, { rx: 22 })
+  s += R(54, 114, 54, 5, C.slate400, 2.5, 0.85) + R(198, 114, 72, 5, C.slate300, 2.5, 0.85)
+  s += Cc(58, 130, 4, C.teal) + R(68, 127, 46, 5, C.slate500, 2.5, 0.8) + Ln(196, 130, 208, 130, C.slate400, 2, 0.7, 'stroke-dasharray="3 3"') + R(214, 127, 54, 5, C.slate400, 2.5, 0.8)
+  const cx = 174
+  const cy = 236
+  const R0 = 64
+  const angles = Array.from({ length: 6 }, (_, i) => -Math.PI / 2 + (i * Math.PI) / 3)
+  const pt = (i: number, frac: number) => `${(cx + Math.cos(angles[i]) * R0 * frac).toFixed(1)},${(cy + Math.sin(angles[i]) * R0 * frac).toFixed(1)}`
+  ;[0.25, 0.5, 0.75, 1].forEach((f) => {
+    const pts = angles.map((_, i) => pt(i, f)).join(' ')
+    s += `<polygon points="${pts}" fill="none" stroke="${C.slate200}" stroke-width="1"/>`
+  })
+  angles.forEach((a) => {
+    s += Ln(cx, cy, cx + Math.cos(a) * R0, cy + Math.sin(a) * R0, C.slate200, 1)
+  })
+  const bench = [0.72, 0.68, 0.74, 0.66, 0.78, 0.7]
+  const own = [0.94, 0.86, 0.9, 0.82, 0.97, 0.78]
+  s += `<polygon points="${angles.map((_, i) => pt(i, bench[i])).join(' ')}" fill="${C.slate200}" fill-opacity=".35" stroke="${C.slate400}" stroke-width="1.5" stroke-dasharray="4 4"/>`
+  s += `<polygon points="${angles.map((_, i) => pt(i, own[i])).join(' ')}" fill="url(#gTeal)" fill-opacity=".28" stroke="${C.teal}" stroke-width="2.4"/>`
+  const labels = ['Quality', 'Capacity', 'Lead time', 'Custom', 'Compliance', 'Cost']
+  angles.forEach((a, i) => {
+    const x = cx + Math.cos(a) * R0 * own[i]
+    const y = cy + Math.sin(a) * R0 * own[i]
+    s += Cc(x, y, 4.5, '#ffffff', 1, `stroke="${C.teal}" stroke-width="2"`)
+    const lx = cx + Math.cos(a) * (R0 + 24)
+    const ly = cy + Math.sin(a) * (R0 + 24)
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end'
+    s += T(lx, ly + 3, 8.5, i === 0 ? C.navy : C.slate500, labels[i], 800, `text-anchor="${anchor}"`)
+  })
+  s += Cc(cx, cy, 3, C.teal)
+  // right list card
+  s += card(330, 96, 236, 270, { rx: 22 })
+  s += R(350, 114, 68, 7, C.slate500, 3.5, 0.85) + R(500, 114, 46, 5, C.teal, 2.5, 0.85)
+  const rows = [
+    { l: 72, score: '94', pct: 0.94, bench: 0.72, active: true },
+    { l: 58, score: '86', pct: 0.86, bench: 0.68, active: false },
+    { l: 66, score: '90', pct: 0.9, bench: 0.74, active: false },
+    { l: 60, score: '82', pct: 0.82, bench: 0.66, active: false },
+    { l: 74, score: '97', pct: 0.97, bench: 0.78, active: false },
+  ]
+  rows.forEach((r, i) => {
+    const y = 140 + i * 38
+    if (r.active) s += R(342, y - 10, 212, 34, '#eef9f7', 10, 1, `stroke="${C.teal}" stroke-opacity=".4"`)
+    s += R(354, y - 3, r.l, 6, C.navy, 3, 0.88) + T(544, y + 3, 10, C.navy, r.score, 800, 'text-anchor="end"')
+    s += R(354, y + 9, 142, 5, C.slate100, 2.5) + R(354, y + 9, 142 * r.pct, 5, 'url(#gTeal)', 2.5)
+    s += R(354, y + 17, 142 * r.bench, 3, C.slate300, 1.5, 0.95)
+  })
+  s += R(350, 334, 196, 26, 'url(#gTeal)', 13) + R(404, 344, 66, 5, '#ffffff', 2.5, 0.94) + icon('arrow', 500, 347, 11, '#ffffff', 2.2)
+  return s
+}
+
 export const proofArt: Record<string, ArtFn> = {
   testimonials,
   'testimonial-list': testimonialList,
@@ -534,4 +628,6 @@ export const proofArt: Record<string, ArtFn> = {
   'faq-tabs': faqTabs,
   'faq-search': faqSearch,
   'faq-split': faqSplit,
+  'global-offices': globalOffices,
+  'capability-radar': capabilityRadar,
 }
