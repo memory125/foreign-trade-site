@@ -611,6 +611,57 @@ const capabilityRadar: ArtFn = (ctx) => {
   return s
 }
 
+const esgDashboard: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, '#059669', 30) + R(34, 48, 198, 16, C.navy, 5) + R(34, 70, 236, 5, C.slate300, 2.5, 0.9)
+  s += pill(454, 34, 112, 26, '#dcfce7', 1, '#a7f3d0') + icon('award', 470, 47, 12, '#059669', 2.3) + R(482, 44, 68, 6, '#047857', 3, 0.85)
+  // dark pillar panel
+  s += `<g filter="url(#lift)">${R(34, 94, 222, 272, '#0c2a22', 22)}</g>`
+  s += ctx.clip(34, 94, 222, 272, 22, gridLines(34, 94, 222, 272, 24, '#ffffff', 0.05) + Cc(240, 120, 100, '#34d399', 0.22))
+  s += pill(52, 110, 72, 22, '#ffffff', 0.08, 'rgba(255,255,255,.18)') + Cc(66, 121, 3.5, '#6ee7b7') + R(76, 118, 38, 5, '#ffffff', 2.5, 0.85)
+  // circular gauge
+  s += Cc(145, 200, 54, 'none', 1, 'stroke="#ffffff" stroke-opacity=".12" stroke-width="12"')
+  s += `<circle cx="145" cy="200" r="54" fill="none" stroke="#34d399" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="95" transform="rotate(-90 145 200)"/>`
+  s += T(145, 198, 26, '#ffffff', '72%', 800, 'text-anchor="middle"') + R(121, 208, 48, 5, '#6ee7b7', 2.5, 0.75)
+  s += R(64, 268, 162, 9, '#ffffff', 4, 0.92) + R(64, 284, 120, 6, '#ffffff', 3, 0.45)
+  s += R(52, 306, 186, 1, '#ffffff', 0, 0.12)
+  s += R(52, 318, 78, 6, '#6ee7b7', 3, 0.85) + R(52, 332, 124, 5, '#ffffff', 2.5, 0.35) + R(190, 318, 48, 6, '#ffffff', 3, 0.6)
+  // pillar tabs
+  const tabs = [
+    { x: 270, w: 92, l: 46, active: true },
+    { x: 368, w: 94, l: 54, active: false },
+    { x: 468, w: 94, l: 38, active: false },
+  ]
+  tabs.forEach((t) => {
+    s += R(t.x, 94, t.w, 28, t.active ? '#059669' : '#ffffff', 14, 1, t.active ? '' : 'stroke="#d1e7dc"')
+    s += R(t.x + 22, 105, t.l, 6, t.active ? '#ffffff' : C.slate500, 3, t.active ? 0.95 : 0.85)
+  })
+  // indicators card
+  s += card(270, 134, 296, 128, { rx: 18, stroke: '#d7ebe0' })
+  s += R(288, 150, 82, 7, C.navy, 3.5, 0.88) + R(504, 151, 44, 5, '#059669', 2.5, 0.8)
+  const metrics = [
+    { y: 182, l: 94, v: '48%', p: 0.48, t: 0.6 },
+    { y: 224, l: 78, v: '86%', p: 0.86, t: 0.75 },
+  ]
+  metrics.forEach((m) => {
+    s += R(288, m.y, m.l, 6, C.slate500, 3, 0.85) + T(548, m.y + 6, 10, C.navy, m.v, 800, 'text-anchor="end"')
+    s += R(288, m.y + 14, 260, 7, '#e8f1ec', 3.5) + R(288, m.y + 14, 260 * m.p, 7, 'url(#gGross)', 3.5)
+    s += R(288 + 260 * m.t - 1, m.y + 10, 2, 15, '#0c2a22', 1, 0.55)
+    s += R(288, m.y + 28, 76, 4, C.slate300, 2, 0.85)
+  })
+  // actions card
+  s += card(270, 274, 296, 92, { rx: 18, stroke: '#d7ebe0' })
+  const actions = [
+    { y: 290, ic: 'leaf', t: 104, d: 72 },
+    { y: 326, ic: 'bolt', t: 88, d: 64 },
+  ]
+  actions.forEach((a, i) => {
+    s += iconBadge(296, a.y + 10, 12, a.ic, { bg: i === 0 ? '#dcfce7' : '#fef3c7', fg: i === 0 ? '#059669' : '#b45309', size: 11 })
+    s += R(316, a.y + 1, a.t, 6, C.navy, 3, 0.85) + R(316, a.y + 12, a.d, 5, C.slate400, 2.5, 0.8)
+  })
+  s += R(34, 380, 170, 5, C.slate300, 2.5, 0.85)
+  return { bg: '#f1f8f4', body: s }
+}
+
 export const proofArt: Record<string, ArtFn> = {
   testimonials,
   'testimonial-list': testimonialList,
@@ -630,4 +681,5 @@ export const proofArt: Record<string, ArtFn> = {
   'faq-split': faqSplit,
   'global-offices': globalOffices,
   'capability-radar': capabilityRadar,
+  'esg-dashboard': esgDashboard,
 }

@@ -289,6 +289,53 @@
   }
 }
 
+@keyframes block-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.block-stage-in,
+.hero-stage-in {
+  animation: block-stage-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stage-in {
+  animation-duration: 0.55s;
+}
+
+@keyframes block-ping-soft {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.block-ping-soft {
+  animation: block-ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-stage-in,
+  .hero-stage-in,
+  .block-ping-soft {
+    animation: none;
+  }
+}
+
 ::selection {
   background: #99f6e4;
   color: #0b1a2e;

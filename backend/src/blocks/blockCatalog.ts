@@ -37,6 +37,7 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['countdown', 'Countdown banner', '倒计时横幅', '带四个数字格子的活动倒计时横幅。'],
   ['text-marquee', 'Text marquee', '文字跑马灯', '多行超大文字横向滚动，制造视觉节奏。'],
   ['flip-words', 'Rotating headline', '轮换标题', '居中标题中有一个关键词自动翻转轮换。'],
+  ['tabbed-hero', 'Tabbed product hero', '标签式主视觉', '顶部标签切换产品主题，主视觉图片、标题、数据与按钮同步切换。'],
 
   // Content & storytelling
   ['content', 'Content section', '图文内容区', '长文本内容区，可选配图与左右布局，适合介绍与说明。'],
@@ -86,6 +87,8 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['landed-cost', 'Landed cost estimator', '到岸成本估算器', '输入货值、数量、运输方式与税率，实时拆解运费、保险、关税与增值税，算清单件到岸成本。'],
   ['freight-compare', 'Freight mode comparator', '运输方式对比', '海运 / 空运 / 铁路 / 快递对比时效、相对成本、碳排与准班率，附动态航线与推荐场景。'],
   ['finish-lab', 'Material & finish lab', '材质工艺实验室', '拉丝、抛光、阳极氧化等材质样板切换，配性能评分、规格参数与应用场景。'],
+  ['compliance-checker', 'Market compliance checker', '市场合规检查器', '按目标市场切换，查看必备单证、认证标识、标签包装、关税与清关参考。'],
+  ['sailing-schedule', 'Sailing schedule board', '船期表', '按航线与开航周筛选船期，展示船名航次、开航/到港、截关与舱位状态。'],
 
   // Media & galleries
   ['gallery', 'Image gallery', '图片画廊', '三列两行的图片网格。'],
@@ -100,6 +103,7 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['hotspots', 'Image hotspots', '图片热点', '图片上带编号热点与详情弹层。'],
   ['hover-reveal-list', 'Hover reveal list', '悬停显现列表', '鼠标悬停时浮出图片预览的列表。'],
   ['parallax-duo', 'Parallax image duo', '双图视差', '两张交叠图片配浮动徽章。'],
+  ['factory-tour', 'Interactive factory tour', '互动工厂参观', '带编号热点的工厂场景参观，切换站点并点击热点查看亮点说明。'],
 
   // Social proof & company
   ['testimonials', 'Testimonials', '客户评价', '三张带评分的客户评价卡片。'],
@@ -120,6 +124,7 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['faq-split', 'FAQ with contact card', 'FAQ + 联系卡片', '常见问题旁配联系卡片。'],
   ['global-offices', 'Global offices & clocks', '全球办公室时钟', '各时区办公室实时时钟、昼夜与营业状态，附地址与联系方式。'],
   ['capability-radar', 'Capability radar', '能力雷达图', '多维能力雷达图叠加行业基准，可切换维度查看得分与说明。'],
+  ['esg-dashboard', 'Sustainability dashboard', '可持续发展看板', '双碳、循环材料与员工关怀等支柱切换，环形进度、指标条与行动列表联动。'],
 
   // Conversion & utilities
   ['cta', 'CTA banner', '行动号召横幅', '居中的 CTA 横幅，含两个按钮。'],
@@ -133,6 +138,7 @@ const BLOCK_COPY: Array<[slug: string, nameEn: string, nameZh: string, summaryZh
   ['language-cards', 'Language cards', '语言切换卡片', 'English / 中文 两个语言入口卡片。'],
   ['cookie-consent', 'Cookie consent', 'Cookie 同意条', '悬浮在页面底部的 Cookie 同意条。'],
   ['sample-kit', 'Sample kit builder', '样品套件构建器', '挑选样品、调整数量，实时汇总件数、重量与备样交期，一键生成样品申请。'],
+  ['meeting-scheduler', 'Meeting scheduler', '会议预约器', '选择工作日、时间、时长与时区，生成预约摘要与带参数的确认链接。'],
 ]
 
 export const BLOCK_CATALOG: BlockCatalogEntry[] = BLOCK_COPY.map(

@@ -97,6 +97,12 @@ import { TestimonialsBlock } from '../blocks/TestimonialsBlock'
 import { TimelineBlock } from '../blocks/TimelineBlock'
 import { TimelineVerticalBlock } from '../blocks/TimelineVerticalBlock'
 import { VideoTestimonialsBlock } from '../blocks/VideoTestimonialsBlock'
+import { TabbedHeroBlock } from '../blocks/TabbedHeroBlock'
+import { FactoryTourBlock } from '../blocks/FactoryTourBlock'
+import { ComplianceCheckerBlock } from '../blocks/ComplianceCheckerBlock'
+import { SailingScheduleBlock } from '../blocks/SailingScheduleBlock'
+import { EsgDashboardBlock } from '../blocks/EsgDashboardBlock'
+import { MeetingSchedulerBlock } from '../blocks/MeetingSchedulerBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -156,6 +162,7 @@ export const Pages: CollectionConfig = {
         CountdownBlock,
         TextMarqueeBlock,
         FlipWordsBlock,
+        TabbedHeroBlock,
         // Content & storytelling
         ContentBlock,
         MediaTextBlock,
@@ -203,6 +210,8 @@ export const Pages: CollectionConfig = {
         LandedCostBlock,
         FreightCompareBlock,
         FinishLabBlock,
+        ComplianceCheckerBlock,
+        SailingScheduleBlock,
         // Media & galleries
         GalleryBlock,
         MasonryBlock,
@@ -216,6 +225,7 @@ export const Pages: CollectionConfig = {
         HotspotBlock,
         HoverRevealListBlock,
         ParallaxDuoBlock,
+        FactoryTourBlock,
         // Social proof & company
         TestimonialsBlock,
         TestimonialListBlock,
@@ -235,6 +245,7 @@ export const Pages: CollectionConfig = {
         FaqSplitBlock,
         GlobalOfficesBlock,
         CapabilityRadarBlock,
+        EsgDashboardBlock,
         // Conversion & utilities
         CtaBlock,
         CtaSplitBlock,
@@ -247,6 +258,7 @@ export const Pages: CollectionConfig = {
         LanguageCardsBlock,
         CookieConsentBlock,
         SampleKitBlock,
+        MeetingSchedulerBlock,
       ]),
       minRows: 1,
     },

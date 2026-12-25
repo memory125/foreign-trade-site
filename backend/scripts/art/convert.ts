@@ -430,6 +430,78 @@ const sampleKit: ArtFn = (ctx) => {
   return s
 }
 
+const meetingScheduler: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 28) + R(34, 48, 194, 16, C.navy, 5) + R(34, 70, 156, 5, C.slate300, 2.5, 0.9)
+  // host card
+  s += card(372, 22, 194, 64, { rx: 16 })
+  s += avatar(ctx, 400, 54, 17, 'teal') + Cc(413, 65, 4.5, '#10b981', 1, 'stroke="#ffffff" stroke-width="2"')
+  s += R(426, 42, 78, 7, C.navy, 3.5, 0.9) + R(426, 55, 58, 5, C.slate400, 2.5, 0.85) + R(426, 66, 92, 5, C.slate300, 2.5, 0.85)
+  // date chips
+  const days = ['12', '13', '14', '15', '16']
+  days.forEach((d, i) => {
+    const x = 34 + i * 60
+    const active = i === 2
+    s += `<g filter="url(#liftSm)">${R(x, 104, 54, 56, active ? '#0f2238' : '#ffffff', 12, 1, active ? '' : `stroke="${C.slate200}"`)}</g>`
+    s += R(x + 15, 114, 24, 5, active ? C.mint : C.slate400, 2.5, 0.85)
+    s += T(x + 27, 144, 17, active ? '#ffffff' : C.navy, d, 800, 'text-anchor="middle"')
+    if (active) s += Cc(x + 27, 151, 2.5, C.mint)
+  })
+  // time slots
+  s += R(34, 176, 66, 6, C.slate500, 3, 0.85)
+  const slots = [
+    { t: '09:00', active: false, off: false },
+    { t: '09:30', active: true, off: false },
+    { t: '10:00', active: false, off: false },
+    { t: '14:00', active: false, off: false },
+    { t: '14:30', active: false, off: true },
+    { t: '15:00', active: false, off: false },
+  ]
+  slots.forEach((sl, i) => {
+    const x = 34 + (i % 3) * 100
+    const y = 192 + Math.floor(i / 3) * 38
+    if (sl.active) {
+      s += `<g filter="url(#liftSm)">${R(x, y, 92, 30, 'url(#gTeal)', 15)}</g>` + T(x + 46, y + 19.5, 10.5, '#ffffff', sl.t, 800, 'text-anchor="middle"')
+    } else {
+      s += R(x, y, 92, 30, sl.off ? '#f1f5f9' : '#ffffff', 15, 1, sl.off ? '' : `stroke="${C.slate200}"`)
+      s += T(x + 46, y + 19.5, 10.5, sl.off ? C.slate300 : C.slate600, sl.t, 700, 'text-anchor="middle"')
+      if (sl.off) s += Ln(x + 30, y + 15, x + 62, y + 15, C.slate300, 1.6)
+    }
+  })
+  // durations
+  s += R(34, 274, 54, 6, C.slate500, 3, 0.85)
+  const durations = [
+    { t: '30 min', active: false },
+    { t: '45 min', active: true },
+    { t: '60 min', active: false },
+  ]
+  durations.forEach((d, i) => {
+    const x = 34 + i * 100
+    s += R(x, 290, 92, 28, d.active ? '#e6f7f5' : '#ffffff', 14, 1, d.active ? `stroke="${C.teal}" stroke-width="1.6"` : `stroke="${C.slate200}"`)
+    s += T(x + 46, 308.5, 10, d.active ? C.teal : C.slate600, d.t, 800, 'text-anchor="middle"')
+  })
+  // timezone bar
+  s += R(34, 330, 292, 32, '#ffffff', 16, 1, `stroke="${C.slate200}"`) + icon('globe', 54, 346, 14, C.teal, 2.1) + T(68, 350.5, 10, C.navy, 'GMT+8 · Shanghai', 700) + chevron(308, 346, 'down', 5, C.slate500, 2.2)
+  // summary card
+  s += `<g filter="url(#lift)">${R(346, 104, 220, 272, '#0f2238', 22)}</g>`
+  s += ctx.clip(346, 104, 220, 272, 22, gridLines(346, 104, 220, 272, 24, '#ffffff', 0.05) + Cc(552, 126, 92, 'url(#rTeal)'))
+  s += iconBadge(374, 132, 13, 'clock', { bg: 'url(#gTeal)', size: 12 }) + R(394, 126, 104, 8, '#ffffff', 4, 0.92) + R(394, 139, 70, 5, C.slate400, 2.5, 0.75)
+  s += R(364, 160, 184, 1, '#ffffff', 0, 0.12)
+  const rows = [
+    { y: 178, l: 74, ic: 'pin' },
+    { y: 204, l: 58, ic: 'clock' },
+    { y: 230, l: 66, ic: 'sliders' },
+    { y: 256, l: 86, ic: 'globe' },
+  ]
+  rows.forEach((r) => {
+    s += icon(r.ic, 376, r.y, 12, C.mint, 2.1) + R(390, r.y - 3, r.l, 6, '#ffffff', 3, 0.78) + R(472, r.y - 2.5, 66, 5, C.slate400, 2.5, 0.5)
+  })
+  s += R(364, 280, 184, 1, '#ffffff', 0, 0.12)
+  s += avatar(ctx, 382, 304, 13, 'teal') + R(402, 296, 86, 6, '#ffffff', 3, 0.85) + R(402, 307, 62, 5, C.slate400, 2.5, 0.65)
+  s += `<g filter="url(#liftSm)">${button(362, 326, 188, 34, 'primary')}</g>`
+  s += R(380, 343, 92, 4, '#ffffff', 2, 0.92)
+  return s
+}
+
 export const convertArt: Record<string, ArtFn> = {
   cta,
   'cta-split': ctaSplit,
@@ -442,4 +514,5 @@ export const convertArt: Record<string, ArtFn> = {
   'language-cards': languageCards,
   'cookie-consent': cookieConsent,
   'sample-kit': sampleKit,
+  'meeting-scheduler': meetingScheduler,
 }

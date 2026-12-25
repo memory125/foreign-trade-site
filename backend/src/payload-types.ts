@@ -350,6 +350,47 @@ export interface Page {
             blockType: 'flip-words';
           }
         | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            autoRotate?: boolean | null;
+            interval?: number | null;
+            highlights?:
+              | {
+                  textEn: string;
+                  textZh?: string | null;
+                  icon?: ('check' | 'shield' | 'truck' | 'bolt') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            tabs: {
+              labelEn: string;
+              labelZh?: string | null;
+              kickerEn?: string | null;
+              kickerZh?: string | null;
+              titleEn: string;
+              titleZh?: string | null;
+              descriptionEn?: string | null;
+              descriptionZh?: string | null;
+              image?: (number | null) | Media;
+              statValue?: string | null;
+              statLabelEn?: string | null;
+              statLabelZh?: string | null;
+              stat2Value?: string | null;
+              stat2LabelEn?: string | null;
+              stat2LabelZh?: string | null;
+              linkLabelEn?: string | null;
+              linkLabelZh?: string | null;
+              linkHref?: string | null;
+              id?: string | null;
+            }[];
+            secondaryLabelEn?: string | null;
+            secondaryLabelZh?: string | null;
+            secondaryHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tabbed-hero';
+          }
+        | {
             headingEn?: string | null;
             headingZh?: string | null;
             bodyEn?: string | null;
@@ -1567,6 +1608,142 @@ export interface Page {
             blockType: 'finish-lab';
           }
         | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            marketLabelEn?: string | null;
+            marketLabelZh?: string | null;
+            documentsLabelEn?: string | null;
+            documentsLabelZh?: string | null;
+            certsLabelEn?: string | null;
+            certsLabelZh?: string | null;
+            labelingLabelEn?: string | null;
+            labelingLabelZh?: string | null;
+            tariffLabelEn?: string | null;
+            tariffLabelZh?: string | null;
+            clearanceLabelEn?: string | null;
+            clearanceLabelZh?: string | null;
+            markets: {
+              /**
+               * Short market code, e.g. EU, US, UK, GCC
+               */
+              code: string;
+              nameEn: string;
+              nameZh?: string | null;
+              summaryEn?: string | null;
+              summaryZh?: string | null;
+              /**
+               * Estimated import duty (English), e.g. 0–4.7% (MFN)
+               */
+              tariff?: string | null;
+              tariffZh?: string | null;
+              /**
+               * Customs clearance time (English), e.g. 2–5 days
+               */
+              clearance?: string | null;
+              clearanceZh?: string | null;
+              labelingEn?: string | null;
+              labelingZh?: string | null;
+              documents?:
+                | {
+                    docEn: string;
+                    docZh?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              certifications?:
+                | {
+                    nameEn: string;
+                    nameZh?: string | null;
+                    noteEn?: string | null;
+                    noteZh?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'compliance-checker';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            laneLabelEn?: string | null;
+            laneLabelZh?: string | null;
+            weekLabelEn?: string | null;
+            weekLabelZh?: string | null;
+            vesselLabelEn?: string | null;
+            vesselLabelZh?: string | null;
+            departureLabelEn?: string | null;
+            departureLabelZh?: string | null;
+            arrivalLabelEn?: string | null;
+            arrivalLabelZh?: string | null;
+            cutoffLabelEn?: string | null;
+            cutoffLabelZh?: string | null;
+            transitLabelEn?: string | null;
+            transitLabelZh?: string | null;
+            openLabelEn?: string | null;
+            openLabelZh?: string | null;
+            limitedLabelEn?: string | null;
+            limitedLabelZh?: string | null;
+            waitlistLabelEn?: string | null;
+            waitlistLabelZh?: string | null;
+            selectedLabelEn?: string | null;
+            selectedLabelZh?: string | null;
+            routes: {
+              /**
+               * Optional lane code, e.g. SZ–RTM
+               */
+              code?: string | null;
+              originEn: string;
+              originZh?: string | null;
+              destinationEn: string;
+              destinationZh?: string | null;
+              sailings: {
+                /**
+                 * Shared week key, e.g. W42 or 2026-W42
+                 */
+                week: string;
+                /**
+                 * Optional Chinese week label
+                 */
+                weekZh?: string | null;
+                vessel: string;
+                voyage?: string | null;
+                etd: string;
+                eta: string;
+                cutoff?: string | null;
+                transitDays?: string | null;
+                status?: ('open' | 'limited' | 'waitlist') | null;
+                noteEn?: string | null;
+                noteZh?: string | null;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'sailing-schedule';
+          }
+        | {
             headingEn?: string | null;
             headingZh?: string | null;
             subheadingEn?: string | null;
@@ -1783,6 +1960,58 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'parallax-duo';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            tourLabelEn?: string | null;
+            tourLabelZh?: string | null;
+            sceneLabelEn?: string | null;
+            sceneLabelZh?: string | null;
+            hotspotHintEn?: string | null;
+            hotspotHintZh?: string | null;
+            detailLabelEn?: string | null;
+            detailLabelZh?: string | null;
+            scenes: {
+              nameEn: string;
+              nameZh?: string | null;
+              captionEn?: string | null;
+              captionZh?: string | null;
+              image?: (number | null) | Media;
+              hotspots?:
+                | {
+                    /**
+                     * Horizontal position in %
+                     */
+                    x: number;
+                    /**
+                     * Vertical position in %
+                     */
+                    y: number;
+                    labelEn: string;
+                    labelZh?: string | null;
+                    detailEn?: string | null;
+                    detailZh?: string | null;
+                    statValue?: string | null;
+                    statLabelEn?: string | null;
+                    statLabelZh?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'factory-tour';
           }
         | {
             headingEn?: string | null;
@@ -2171,6 +2400,72 @@ export interface Page {
             blockType: 'capability-radar';
           }
         | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            progressLabelEn?: string | null;
+            progressLabelZh?: string | null;
+            metricsLabelEn?: string | null;
+            metricsLabelZh?: string | null;
+            actionsLabelEn?: string | null;
+            actionsLabelZh?: string | null;
+            pillars: {
+              nameEn: string;
+              nameZh?: string | null;
+              icon?: ('leaf' | 'recycle' | 'people' | 'energy' | 'water') | null;
+              /**
+               * Big figure, e.g. 42%
+               */
+              value: string;
+              /**
+               * Goal caption (English), e.g. 60% by 2030
+               */
+              target?: string | null;
+              targetZh?: string | null;
+              progress: number;
+              targetLabelEn?: string | null;
+              targetLabelZh?: string | null;
+              headlineEn: string;
+              headlineZh?: string | null;
+              summaryEn?: string | null;
+              summaryZh?: string | null;
+              metrics?:
+                | {
+                    labelEn: string;
+                    labelZh?: string | null;
+                    value: string;
+                    percent: number;
+                    targetPercent?: number | null;
+                    noteEn?: string | null;
+                    noteZh?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              actions?:
+                | {
+                    titleEn: string;
+                    titleZh?: string | null;
+                    descriptionEn?: string | null;
+                    descriptionZh?: string | null;
+                    icon?: ('leaf' | 'sun' | 'recycle' | 'shield' | 'people' | 'heart') | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'esg-dashboard';
+          }
+        | {
             titleEn: string;
             titleZh: string;
             descriptionEn?: string | null;
@@ -2400,6 +2695,70 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'sample-kit';
+          }
+        | {
+            eyebrowEn?: string | null;
+            eyebrowZh?: string | null;
+            headingEn?: string | null;
+            headingZh?: string | null;
+            subheadingEn?: string | null;
+            subheadingZh?: string | null;
+            hostNameEn?: string | null;
+            hostNameZh?: string | null;
+            hostRoleEn?: string | null;
+            hostRoleZh?: string | null;
+            hostNoteEn?: string | null;
+            hostNoteZh?: string | null;
+            dateLabelEn?: string | null;
+            dateLabelZh?: string | null;
+            timeLabelEn?: string | null;
+            timeLabelZh?: string | null;
+            timezoneLabelEn?: string | null;
+            timezoneLabelZh?: string | null;
+            durationLabelEn?: string | null;
+            durationLabelZh?: string | null;
+            summaryLabelEn?: string | null;
+            summaryLabelZh?: string | null;
+            durationUnitEn?: string | null;
+            durationUnitZh?: string | null;
+            daysToShow?: number | null;
+            durations?:
+              | {
+                  minutes: number;
+                  labelEn?: string | null;
+                  labelZh?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            timezones?:
+              | {
+                  labelEn: string;
+                  labelZh?: string | null;
+                  /**
+                   * IANA zone, e.g. Asia/Shanghai
+                   */
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            slots: {
+              /**
+               * 24h time, e.g. 09:30
+               */
+              time: string;
+              noteEn?: string | null;
+              noteZh?: string | null;
+              available?: boolean | null;
+              id?: string | null;
+            }[];
+            buttonLabelEn?: string | null;
+            buttonLabelZh?: string | null;
+            buttonHref?: string | null;
+            noteEn?: string | null;
+            noteZh?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'meeting-scheduler';
           }
       )[]
     | null;
@@ -2818,6 +3177,50 @@ export interface PagesSelect<T extends boolean = true> {
               buttonLabelZh?: T;
               buttonHref?: T;
               theme?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'tabbed-hero'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              autoRotate?: T;
+              interval?: T;
+              highlights?:
+                | T
+                | {
+                    textEn?: T;
+                    textZh?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              tabs?:
+                | T
+                | {
+                    labelEn?: T;
+                    labelZh?: T;
+                    kickerEn?: T;
+                    kickerZh?: T;
+                    titleEn?: T;
+                    titleZh?: T;
+                    descriptionEn?: T;
+                    descriptionZh?: T;
+                    image?: T;
+                    statValue?: T;
+                    statLabelEn?: T;
+                    statLabelZh?: T;
+                    stat2Value?: T;
+                    stat2LabelEn?: T;
+                    stat2LabelZh?: T;
+                    linkLabelEn?: T;
+                    linkLabelZh?: T;
+                    linkHref?: T;
+                    id?: T;
+                  };
+              secondaryLabelEn?: T;
+              secondaryLabelZh?: T;
+              secondaryHref?: T;
               id?: T;
               blockName?: T;
             };
@@ -4085,6 +4488,132 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'compliance-checker'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              marketLabelEn?: T;
+              marketLabelZh?: T;
+              documentsLabelEn?: T;
+              documentsLabelZh?: T;
+              certsLabelEn?: T;
+              certsLabelZh?: T;
+              labelingLabelEn?: T;
+              labelingLabelZh?: T;
+              tariffLabelEn?: T;
+              tariffLabelZh?: T;
+              clearanceLabelEn?: T;
+              clearanceLabelZh?: T;
+              markets?:
+                | T
+                | {
+                    code?: T;
+                    nameEn?: T;
+                    nameZh?: T;
+                    summaryEn?: T;
+                    summaryZh?: T;
+                    tariff?: T;
+                    tariffZh?: T;
+                    clearance?: T;
+                    clearanceZh?: T;
+                    labelingEn?: T;
+                    labelingZh?: T;
+                    documents?:
+                      | T
+                      | {
+                          docEn?: T;
+                          docZh?: T;
+                          id?: T;
+                        };
+                    certifications?:
+                      | T
+                      | {
+                          nameEn?: T;
+                          nameZh?: T;
+                          noteEn?: T;
+                          noteZh?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'sailing-schedule'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              laneLabelEn?: T;
+              laneLabelZh?: T;
+              weekLabelEn?: T;
+              weekLabelZh?: T;
+              vesselLabelEn?: T;
+              vesselLabelZh?: T;
+              departureLabelEn?: T;
+              departureLabelZh?: T;
+              arrivalLabelEn?: T;
+              arrivalLabelZh?: T;
+              cutoffLabelEn?: T;
+              cutoffLabelZh?: T;
+              transitLabelEn?: T;
+              transitLabelZh?: T;
+              openLabelEn?: T;
+              openLabelZh?: T;
+              limitedLabelEn?: T;
+              limitedLabelZh?: T;
+              waitlistLabelEn?: T;
+              waitlistLabelZh?: T;
+              selectedLabelEn?: T;
+              selectedLabelZh?: T;
+              routes?:
+                | T
+                | {
+                    code?: T;
+                    originEn?: T;
+                    originZh?: T;
+                    destinationEn?: T;
+                    destinationZh?: T;
+                    sailings?:
+                      | T
+                      | {
+                          week?: T;
+                          weekZh?: T;
+                          vessel?: T;
+                          voyage?: T;
+                          etd?: T;
+                          eta?: T;
+                          cutoff?: T;
+                          transitDays?: T;
+                          status?: T;
+                          noteEn?: T;
+                          noteZh?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
         gallery?:
           | T
           | {
@@ -4323,6 +4852,55 @@ export interface PagesSelect<T extends boolean = true> {
                     column?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'factory-tour'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              tourLabelEn?: T;
+              tourLabelZh?: T;
+              sceneLabelEn?: T;
+              sceneLabelZh?: T;
+              hotspotHintEn?: T;
+              hotspotHintZh?: T;
+              detailLabelEn?: T;
+              detailLabelZh?: T;
+              scenes?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    captionEn?: T;
+                    captionZh?: T;
+                    image?: T;
+                    hotspots?:
+                      | T
+                      | {
+                          x?: T;
+                          y?: T;
+                          labelEn?: T;
+                          labelZh?: T;
+                          detailEn?: T;
+                          detailZh?: T;
+                          statValue?: T;
+                          statLabelEn?: T;
+                          statLabelZh?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
               id?: T;
               blockName?: T;
             };
@@ -4760,6 +5338,69 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'esg-dashboard'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              progressLabelEn?: T;
+              progressLabelZh?: T;
+              metricsLabelEn?: T;
+              metricsLabelZh?: T;
+              actionsLabelEn?: T;
+              actionsLabelZh?: T;
+              pillars?:
+                | T
+                | {
+                    nameEn?: T;
+                    nameZh?: T;
+                    icon?: T;
+                    value?: T;
+                    target?: T;
+                    targetZh?: T;
+                    progress?: T;
+                    targetLabelEn?: T;
+                    targetLabelZh?: T;
+                    headlineEn?: T;
+                    headlineZh?: T;
+                    summaryEn?: T;
+                    summaryZh?: T;
+                    metrics?:
+                      | T
+                      | {
+                          labelEn?: T;
+                          labelZh?: T;
+                          value?: T;
+                          percent?: T;
+                          targetPercent?: T;
+                          noteEn?: T;
+                          noteZh?: T;
+                          id?: T;
+                        };
+                    actions?:
+                      | T
+                      | {
+                          titleEn?: T;
+                          titleZh?: T;
+                          descriptionEn?: T;
+                          descriptionZh?: T;
+                          icon?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
         cta?:
           | T
           | {
@@ -4992,6 +5633,67 @@ export interface PagesSelect<T extends boolean = true> {
                     icon?: T;
                     tone?: T;
                     featured?: T;
+                    id?: T;
+                  };
+              buttonLabelEn?: T;
+              buttonLabelZh?: T;
+              buttonHref?: T;
+              noteEn?: T;
+              noteZh?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'meeting-scheduler'?:
+          | T
+          | {
+              eyebrowEn?: T;
+              eyebrowZh?: T;
+              headingEn?: T;
+              headingZh?: T;
+              subheadingEn?: T;
+              subheadingZh?: T;
+              hostNameEn?: T;
+              hostNameZh?: T;
+              hostRoleEn?: T;
+              hostRoleZh?: T;
+              hostNoteEn?: T;
+              hostNoteZh?: T;
+              dateLabelEn?: T;
+              dateLabelZh?: T;
+              timeLabelEn?: T;
+              timeLabelZh?: T;
+              timezoneLabelEn?: T;
+              timezoneLabelZh?: T;
+              durationLabelEn?: T;
+              durationLabelZh?: T;
+              summaryLabelEn?: T;
+              summaryLabelZh?: T;
+              durationUnitEn?: T;
+              durationUnitZh?: T;
+              daysToShow?: T;
+              durations?:
+                | T
+                | {
+                    minutes?: T;
+                    labelEn?: T;
+                    labelZh?: T;
+                    id?: T;
+                  };
+              timezones?:
+                | T
+                | {
+                    labelEn?: T;
+                    labelZh?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              slots?:
+                | T
+                | {
+                    time?: T;
+                    noteEn?: T;
+                    noteZh?: T;
+                    available?: T;
                     id?: T;
                   };
               buttonLabelEn?: T;

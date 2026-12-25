@@ -388,6 +388,47 @@ const parallaxDuo: ArtFn = (ctx) => {
   return { bg: '#eef4f7', body: s }
 }
 
+const factoryTour: ArtFn = (ctx) => {
+  let s = eyebrow(34, 30, C.teal, 28) + R(34, 46, 192, 16, C.navy, 5) + R(34, 68, 228, 5, C.slate300, 2.5, 0.9)
+  s += pill(464, 34, 102, 26, '#ffffff', 1, C.slate200) + Cc(480, 47, 4, C.teal) + R(490, 44, 56, 6, C.slate500, 3, 0.85)
+  // tour stage
+  s += `<g filter="url(#lift)">${ctx.clip(34, 88, 532, 206, 22, photo(ctx, 34, 88, 532, 206, 'factory', undefined, 0))}</g>`
+  s += photoShade(ctx, 34, 88, 532, 206, 22)
+  s += pill(52, 102, 92, 24, '#0b1a2e', 0.55, 'rgba(255,255,255,.28)') + Cc(66, 114, 4, C.mint) + R(76, 111, 52, 6, '#ffffff', 3, 0.9)
+  // hotspots
+  s += Cc(176, 176, 24, C.mint, 0.16) + Cc(176, 176, 16, 'none', 1, 'stroke="#99f6e4" stroke-width="2"')
+  s += Cc(176, 176, 11, 'url(#gTeal)') + T(176, 180, 11, '#ffffff', '3', 800, 'text-anchor="middle"')
+  const pins = [
+    { x: 296, y: 138, n: '1' },
+    { x: 408, y: 214, n: '2' },
+  ]
+  pins.forEach((p) => {
+    s += `<g filter="url(#liftSm)">${Cc(p.x, p.y, 12, '#ffffff', 1)}</g>` + Cc(p.x, p.y, 9, '#0f2238') + T(p.x, p.y + 3.5, 10, '#ffffff', p.n, 800, 'text-anchor="middle"')
+  })
+  // stage arrows
+  s += Cc(56, 204, 14, '#0b1a2e', 0.55, 'stroke="#ffffff" stroke-opacity=".3"') + chevron(56, 204, 'left', 6, '#ffffff', 2.4)
+  s += Cc(544, 204, 14, '#0b1a2e', 0.55, 'stroke="#ffffff" stroke-opacity=".3"') + chevron(544, 204, 'right', 6, '#ffffff', 2.4)
+  s += R(52, 266, 164, 9, '#ffffff', 4, 0.95) + R(52, 281, 110, 6, '#ffffff', 3, 0.62)
+  // detail card
+  s += card(352, 242, 214, 88, { rx: 18 })
+  s += iconBadge(378, 268, 13, 'sparkle', { bg: 'url(#gTeal)', size: 12 })
+  s += R(400, 262, 94, 8, C.navy, 4, 0.9) + pill(400, 276, 48, 14, '#e6f7f5') + R(408, 280.5, 30, 5, C.teal, 2.5, 0.85)
+  s += lines(372, 296, [172, 128], { gap: 7, h: 5, fill: C.slate300, o: 0.95 })
+  s += T(546, 256, 17, C.teal, '12', 800, 'text-anchor="end"')
+  // scene thumbnails
+  const thumbs = [0, 1, 2, 3]
+  thumbs.forEach((i) => {
+    const x = 34 + i * 78
+    const active = i === 2
+    const im = photo(ctx, x + 4, 344, 70, 34, i % 2 === 0 ? 'factory' : 'machine', undefined, 0)
+    s += `<g filter="${active ? 'url(#liftSm)' : ''}">${ctx.clip(x, 340, 78, 42, 12, R(x, 340, 78, 42, '#0f2238', 0) + im + R(x, 340, 78, 42, '#0b1a2e', 0, 0.35))}</g>`
+    s += R(x, 340, 78, 42, 'none', 12, 1, active ? `stroke="${C.teal}" stroke-width="2.2"` : `stroke="${C.slate200}"`)
+    s += pill(x + 6, 350, 30, 16, active ? 'url(#gTeal)' : '#0b1a2e', active ? 1 : 0.6) + T(x + 21, 361.5, 8, '#ffffff', `0${i + 1}`, 800, 'text-anchor="middle"')
+  })
+  s += R(376, 374, 120, 5, C.slate300, 2.5, 0.85)
+  return s
+}
+
 export const mediaArt: Record<string, ArtFn> = {
   gallery,
   masonry,
@@ -401,4 +442,5 @@ export const mediaArt: Record<string, ArtFn> = {
   hotspots,
   'hover-reveal-list': hoverRevealList,
   'parallax-duo': parallaxDuo,
+  'factory-tour': factoryTour,
 }

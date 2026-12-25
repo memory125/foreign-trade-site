@@ -32,6 +32,7 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   countdown: { group: 'heroes', alt: 'Countdown banner with four number tiles' },
   'text-marquee': { group: 'heroes', alt: 'Scrolling oversized text marquee rows' },
   'flip-words': { group: 'heroes', alt: 'Centred headline with a rotating highlighted word' },
+  'tabbed-hero': { group: 'heroes', alt: 'Tabbed product hero with switching stage image, stats and calls to action' },
 
   // Content & storytelling
   content: { group: 'content', alt: 'Long-form rich text content section' },
@@ -81,6 +82,8 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   'landed-cost': { group: 'commerce', alt: 'Landed cost estimator with controls and stacked cost breakdown' },
   'freight-compare': { group: 'commerce', alt: 'Freight mode comparator with route strip and transit, cost and CO2 bars' },
   'finish-lab': { group: 'commerce', alt: 'Material and finish lab with swatches, sample plate and performance bars' },
+  'compliance-checker': { group: 'commerce', alt: 'Market compliance checker with destination tabs, documents and certification lists' },
+  'sailing-schedule': { group: 'commerce', alt: 'Sailing schedule board with lane tabs, week chips and departure rows' },
 
   // Media & galleries
   gallery: { group: 'media', alt: 'Three by two image gallery grid' },
@@ -95,6 +98,7 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   hotspots: { group: 'media', alt: 'Image with numbered hotspots and detail popup' },
   'hover-reveal-list': { group: 'media', alt: 'Hover reveal list with floating image preview' },
   'parallax-duo': { group: 'media', alt: 'Two overlapping images with floating badge' },
+  'factory-tour': { group: 'media', alt: 'Interactive factory tour with numbered hotspots and scene list' },
 
   // Social proof & company
   testimonials: { group: 'proof', alt: 'Three testimonial cards with ratings' },
@@ -115,6 +119,7 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   'faq-split': { group: 'proof', alt: 'FAQ accordion beside a contact card' },
   'global-offices': { group: 'proof', alt: 'Global office cards with live local clocks and open status' },
   'capability-radar': { group: 'proof', alt: 'Capability radar chart compared against an industry benchmark' },
+  'esg-dashboard': { group: 'proof', alt: 'Sustainability dashboard with pillar tabs, progress ring and indicator bars' },
 
   // Conversion & utilities
   cta: { group: 'convert', alt: 'Centred call-to-action banner with two buttons' },
@@ -128,6 +133,7 @@ export const BLOCK_PRESENTATION: Record<string, BlockPresentation> = {
   'language-cards': { group: 'convert', alt: 'English and Chinese language cards' },
   'cookie-consent': { group: 'convert', alt: 'Cookie consent bar floating over a page' },
   'sample-kit': { group: 'convert', alt: 'Sample kit builder with selectable samples and a kit summary tray' },
+  'meeting-scheduler': { group: 'convert', alt: 'Meeting scheduler with date chips, time slots and a confirmation summary card' },
 }
 
 /** Adds admin grouping and 3:2 layout preview thumbnails to block definitions. */

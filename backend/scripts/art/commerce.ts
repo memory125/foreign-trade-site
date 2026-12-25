@@ -801,6 +801,115 @@ const finishLab: ArtFn = (ctx) => {
   return s
 }
 
+const complianceChecker: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 30) + R(34, 48, 214, 16, C.navy, 5) + R(34, 70, 252, 5, C.slate300, 2.5, 0.9)
+  s += R(34, 82, 196, 5, C.slate300, 2.5, 0.8)
+  // market tabs
+  const tabs = [
+    { l: 34, active: true },
+    { l: 40, active: false },
+    { l: 40, active: false },
+    { l: 44, active: false },
+    { l: 36, active: false },
+  ]
+  tabs.forEach((t, i) => {
+    const x = 34 + i * 107
+    s += `<g filter="url(#liftSm)">${R(x, 104, 99, 32, t.active ? '#0f2238' : '#ffffff', 10, 1, t.active ? '' : `stroke="${C.slate200}"`)}</g>`
+    s += Cc(x + 16, 120, 6, t.active ? C.mint : C.slate200) + R(x + 28, 117, t.l, 6, t.active ? '#ffffff' : C.slate500, 3, t.active ? 0.95 : 0.85)
+  })
+  // documents card
+  s += card(34, 150, 248, 204, { rx: 18 })
+  s += iconBadge(56, 172, 11, 'file', { bg: '#e6f7f5', fg: C.teal, size: 11 }) + R(74, 168, 96, 7, C.navy, 3.5, 0.9) + R(252, 170, 14, 4, C.teal, 2, 0.8)
+  const docs = [126, 104, 138, 92]
+  docs.forEach((w, i) => {
+    const y = 198 + i * 36
+    s += Cc(56, y + 12, 9, '#e6f7f5') + icon('check', 56, y + 12, 11, C.teal, 3)
+    s += R(74, y + 3, w, 6, C.navy, 3, 0.82) + R(74, y + 15, w * 0.62, 4, C.slate400, 2, 0.75)
+    s += R(74, y + 29, 196, 1, C.slate200, 0, 0.9)
+  })
+  // certifications card
+  s += card(294, 150, 156, 122, { rx: 16 })
+  s += R(308, 166, 74, 7, C.navy, 3.5, 0.9)
+  const certs = [
+    { w: 52, c: '#e6f7f5', fg: C.teal, l: 30 },
+    { w: 60, c: '#fff7e6', fg: C.amber, l: 34 },
+    { w: 46, c: '#eef2ff', fg: '#6366f1', l: 24 },
+  ]
+  certs.forEach((c, i) => {
+    const y = 184 + i * 26
+    s += icon('shield', 320, y + 8, 12, c.fg, 2.3) + R(334, y + 5, 64, 6, C.slate500, 3, 0.85) + pill(388, y, c.w, 16, c.c) + R(396, y + 5.5, c.l, 5, c.fg, 2.5, 0.85)
+  })
+  // tariff + clearance card
+  s += card(458, 150, 108, 122, { rx: 16 })
+  s += R(470, 164, 52, 6, C.slate400, 3, 0.85) + T(470, 198, 19, C.navy, '4.2%', 800) + R(470, 206, 60, 4, C.slate300, 2, 0.8)
+  s += R(470, 222, 84, 1, C.slate200, 0, 0.9)
+  s += R(470, 232, 44, 6, C.slate400, 3, 0.85) + T(470, 262, 15, C.teal, '2–4d', 800)
+  // labeling card
+  s += card(294, 280, 272, 74, { rx: 16 })
+  s += iconBadge(318, 304, 13, 'layers', { bg: '#eef2ff', fg: '#6366f1', size: 13 })
+  s += R(340, 292, 96, 7, C.navy, 3.5, 0.9) + lines(340, 307, [188, 148], { gap: 7, h: 5, fill: C.slate300, o: 0.95 })
+  s += pill(340, 330, 66, 14, '#f1f5f9') + pill(412, 330, 56, 14, '#e6f7f5') + pill(474, 330, 40, 14, '#fff7e6')
+  s += R(34, 374, 202, 5, C.slate300, 2.5, 0.85)
+  return s
+}
+
+const sailingSchedule: ArtFn = (ctx) => {
+  let s = eyebrow(34, 32, C.teal, 30) + R(34, 48, 206, 16, C.navy, 5) + R(34, 70, 242, 5, C.slate300, 2.5, 0.9)
+  s += pill(430, 30, 136, 28, '#ffffff', 1, C.slate200) + Cc(448, 44, 4, C.teal) + R(458, 41, 92, 6, C.slate500, 3, 0.85)
+  // lane tabs
+  const lanes = [
+    { l: 58, active: true },
+    { l: 66, active: false },
+    { l: 60, active: false },
+  ]
+  lanes.forEach((t, i) => {
+    const x = 34 + i * 120
+    s += R(x, 94, 112, 30, t.active ? 'url(#gTeal)' : '#ffffff', 15, 1, t.active ? '' : `stroke="${C.slate200}"`)
+    s += Cc(x + 18, 109, 4, t.active ? '#ffffff' : C.slate300, t.active ? 0.95 : 1) + R(x + 30, 106, t.l, 6, t.active ? '#ffffff' : C.slate600, 3, t.active ? 0.95 : 0.85)
+  })
+  // week chips
+  const weeks = [
+    { l: 34, active: true },
+    { l: 34, active: false },
+    { l: 34, active: false },
+    { l: 34, active: false },
+  ]
+  weeks.forEach((w, i) => {
+    const x = 34 + i * 72
+    s += R(x, 138, 64, 24, w.active ? '#0f2238' : '#ffffff', 12, 1, w.active ? '' : `stroke="${C.slate200}"`)
+    s += R(x + 16, 147, w.l, 6, w.active ? C.mint : C.slate400, 3, w.active ? 0.95 : 0.9)
+  })
+  s += R(400, 147, 70, 6, C.slate400, 3, 0.6) + pill(516, 138, 50, 24, '#e6f7f5') + R(528, 147, 26, 6, C.teal, 3, 0.85)
+  // board
+  s += card(34, 176, 532, 192, { rx: 18 })
+  s += R(52, 190, 58, 6, C.slate400, 3, 0.7) + R(202, 190, 42, 6, C.slate400, 3, 0.7) + R(284, 190, 42, 6, C.slate400, 3, 0.7) + R(372, 190, 42, 6, C.slate400, 3, 0.7) + R(462, 190, 60, 6, C.slate400, 3, 0.7)
+  s += R(52, 202, 496, 1, C.slate200)
+  const rows = [
+    { vessel: 98, voy: 34, etd: 44, eta: 44, cut: 40, transit: 28, status: 'ok', active: true },
+    { vessel: 82, voy: 30, etd: 40, eta: 40, cut: 36, transit: 28, status: 'limited', active: false },
+    { vessel: 106, voy: 36, etd: 42, eta: 42, cut: 40, transit: 30, status: 'wait', active: false },
+  ]
+  rows.forEach((r, i) => {
+    const y = 212 + i * 38
+    if (r.active) {
+      s += R(44, y - 4, 512, 32, '#e6f7f5', 10, 1, `stroke="${C.teal}" stroke-opacity=".35"`)
+      s += R(44, y - 4, 4, 32, 'url(#gTeal)', 2)
+    }
+    s += `<g transform="translate(56 ${y + 2})">${icon('ship', 10, 10, 15, r.active ? C.teal : C.slate500, 2.1)}</g>`
+    s += R(78, y + 2, r.vessel, 7, C.navy, 3.5, 0.88) + pill(78, y + 14, r.voy + 14, 12, '#f1f5f9') + R(84, y + 17.5, r.voy, 5, C.slate500, 2.5, 0.8)
+    s += R(202, y + 4, r.etd, 6, C.navy, 3, 0.8) + R(202, y + 17, 28, 5, C.slate400, 2.5, 0.8)
+    s += R(284, y + 4, r.eta, 6, C.navy, 3, 0.8) + R(284, y + 17, 28, 5, C.slate400, 2.5, 0.8)
+    s += R(372, y + 9, r.cut, 6, C.slate500, 3, 0.85)
+    s += R(454, y + 9, r.transit, 6, C.slate500, 3, 0.85)
+    const st = r.status === 'ok' ? { bg: '#dcfce7', fg: '#15803d', w: 22 } : r.status === 'limited' ? { bg: '#fef3c7', fg: '#b45309', w: 22 } : { bg: '#fee2e2', fg: '#b91c1c', w: 22 }
+    s += pill(504, y + 3, 44, 22, st.bg) + Cc(516, y + 14, 3.5, st.fg) + R(524, y + 11, st.w, 6, st.fg, 3, 0.85)
+    if (i < rows.length - 1) s += R(56, y + 32, 492, 1, C.slate100)
+  })
+  s += R(54, 330, 168, 24, '#f1f5f9', 12) + icon('check', 68, 342, 11, C.teal, 2.6) + R(80, 339, 96, 6, C.navy, 3, 0.78)
+  s += button(412, 326, 136, 30, 'primary')
+  return s
+}
+
 export const commerceArt: Record<string, ArtFn> = {
   products,
   'product-list': productList,
@@ -823,4 +932,6 @@ export const commerceArt: Record<string, ArtFn> = {
   'landed-cost': landedCost,
   'freight-compare': freightCompare,
   'finish-lab': finishLab,
+  'compliance-checker': complianceChecker,
+  'sailing-schedule': sailingSchedule,
 }

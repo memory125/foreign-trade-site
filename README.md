@@ -2,7 +2,7 @@
 
 **Payload CMS 3 · Next.js 16 · next-intl · shadcn/ui · Tailwind CSS 4**
 
-一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **95 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 布局抽屉（紧凑工具条一键打开，点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松；Pages、Products 与各 Global 编辑页还提供中英文 **Preview** 一键预览（Draft Mode 绕过缓存）。
+一个可直接运行、前后端分离的外贸 B2B 企业官网示例：后台用 **Payload CMS** 管理内容，通过 **101 个可复用页面区块** 拼装页面；前台用 **Next.js 16** 服务端渲染，支持中英双语、产品目录、询盘转化与组件展示，页头导航与页脚同样由后台可视化配置。后台提供 **Create page** 创建页面向导（6 套模板）、独立 **Layout library** 布局库、中文 **操作指南** 与 **菜单与页面绑定指南**，编辑页内置 **Layout palette** 布局抽屉（紧凑工具条一键打开，点击/拖拽插入区块），区块行默认折叠并显示内容摘要，长页面搭建更轻松；Pages、Products 与各 Global 编辑页还提供中英文 **Preview** 一键预览（Draft Mode 绕过缓存）。
 
 [界面预览](#界面预览) · [主要特性](#主要特性) · [技术栈](#技术栈) · [架构](#架构) · [快速开始](#快速开始) · [页面构建器](#页面构建器) · [预览功能](#预览功能) · [自定义菜单与页脚](#自定义菜单与页脚) · [区块目录](#区块目录) · [目录结构](#目录结构) · [可用脚本](#可用脚本) · [环境变量](#环境变量) · [部署指南](#部署指南) · [常见问题与实现说明](#常见问题与实现说明) · [License](#license)
 
@@ -20,14 +20,14 @@
 | **产品目录（分类筛选 + 搜索）** | **联系我们（询盘表单）** |
 | ![产品目录](docs/screenshots/products-en.jpg) | ![联系我们](docs/screenshots/contact-en.jpg) |
 
-更多截图见 [`docs/screenshots/`](docs/screenshots/)，全部 95 个区块的预览与说明见 [`docs/BLOCKS.md`](docs/BLOCKS.md)。
+更多截图见 [`docs/screenshots/`](docs/screenshots/)，全部 101 个区块的预览与说明见 [`docs/BLOCKS.md`](docs/BLOCKS.md)。
 
 ---
 
 ## 主要特性
 
-- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并展示预览/进入编辑页入口）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 95 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页通过吸顶的 **Layout palette** 工具条打开右侧布局抽屉：中英文搜索、分组筛选、点击追加、拖拽插入到指定行（拖拽时抽屉自动隐藏并显示插入线）；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）与 **菜单指南**（`/admin/menu-guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
-- **95 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 抽屉与创建页面向导中展示。
+- **可视化页面构建器**：三种方式快速建页——**Create page** 向导（`/admin/create-page`，6 套模板一键创建并展示预览/进入编辑页入口）、**Layout library** 独立布局库（`/admin/layout-library`，搜索/分组浏览 101 个区块与 6 套模板），或 **Pages → Create New** 手动搭建。编辑页通过吸顶的 **Layout palette** 工具条打开右侧布局抽屉：中英文搜索、分组筛选、点击追加、拖拽插入到指定行（拖拽时抽屉自动隐藏并显示插入线）；所有区块行默认折叠并显示 `序号 · 区块类型 · 内容摘要`，支持 **Collapse All / Show All**。侧边栏、Dashboard 顶部与 Pages 列表均有快捷入口，另有独立中文 **操作指南**（`/admin/guide`）与 **菜单指南**（`/admin/menu-guide`）。前台通过动态路由 `/{locale}/{slug}` 实时渲染，无需改代码。
+- **101 个可复用区块 · 6 大分组**：首屏与横幅、内容与叙事、产品与外贸工具、图片与视频、口碑与公司、转化与工具。每个区块都配有定制的 **3:2 布局预览 SVG**，在 Layout library、Layout palette 抽屉与创建页面向导中展示。
 - **外贸业务专用区块**：装柜测算器（Container loading planner）、Incoterms 导航、全球市场地图、质检驾驶舱、规格配置器、价格计算器、产品对比板、360° 产品查看器、报价向导等。
 - **中英双语**：Payload 开启 `en` / `zh` 本地化，前台基于 next-intl 提供 `/en` 与 `/zh` 两套路由、导航与文案；区块内容使用成对的 `xxxEn` / `xxxZh` 字段维护双语。
 - **自定义菜单与页脚**：后台 **Globals → Header Menu / Footer** 分别配置页头导航与页脚。Header Menu 支持拖拽排序、双语标签（中文留空自动回退英文）、单层下拉菜单、站内/外链/锚点/`mailto:`、新窗口打开与 CTA 按钮；Footer 支持品牌标语覆盖、社交链接开关、自定义链接栏目、产品分类/联系方式/订阅开关、`{year}` / `{company}` 版权模板与底部法律链接。未保存对应 Global 时自动回退到内置默认菜单与页脚。主菜单、下拉子菜单、页面绑定、CTA 与页脚链接的逐步说明见后台 **Menu guide**（`/admin/menu-guide`）。
@@ -50,7 +50,7 @@
 | 前端站点 | Next.js **16.3**（App Router、React 19、Turbopack）+ next-intl 4 | `3000` |
 | UI | shadcn/ui（Radix UI）+ Tailwind CSS 4 + lucide-react | — |
 | 国际化 | Payload Localization（`en` / `zh`）+ next-intl 路由与消息目录 | — |
-| 图形与资源 | 95 张定制 SVG 布局预览（3:2，600×400）；`seed` 使用 sharp 生成演示产品图并上传至 Media | — |
+| 图形与资源 | 101 张定制 SVG 布局预览（3:2，600×400）；`seed` 使用 sharp 生成演示产品图并上传至 Media | — |
 
 ---
 
@@ -137,7 +137,7 @@ npm run dev                   # http://localhost:3000
 | <http://localhost:3000/en/about> · `/en/contact` | 关于我们 · 联系我们 / 询盘表单 |
 | <http://localhost:3001/admin> | Payload 管理后台（侧边栏 **Page Builder** 分组含以下四个入口） |
 | <http://localhost:3001/admin/create-page> | **Create page** 页面向导（选择模板 → 填写标题/Slug → 一键创建 → 预览中英文前台或进入编辑页） |
-| <http://localhost:3001/admin/layout-library> | **Layout library** 布局库（95 个区块 + 6 套页面模板） |
+| <http://localhost:3001/admin/layout-library> | **Layout library** 布局库（101 个区块 + 6 套页面模板） |
 | <http://localhost:3001/admin/guide> | **Build guide** 中文操作指南（页面搭建） |
 | <http://localhost:3001/admin/menu-guide> | **Menu guide** 菜单与页面绑定指南（主菜单 / 子菜单 / 绑定页面 / CTA / 页脚） |
 | <http://localhost:3001/admin/collections/pages> | Pages 页面列表（顶部有创建页/布局库/指南/菜单指南横幅） |
@@ -153,7 +153,7 @@ npm run dev                   # http://localhost:3000
 | 入口 | 地址 | 说明 |
 |---|---|---|
 | **Create page** 创建页面向导 | `/admin/create-page` | 两步向导：选择模板（6 套）→ 填写中英文标题与 Slug，一键创建；成功页可立即预览中英文前台或进入编辑页 |
-| **Layout library** 布局库 | `/admin/layout-library` | 独立浏览全部 95 个区块与 6 套模板：搜索、分组筛选、预览图与介绍；模板卡片可一键带入创建向导（`?template=<id>`） |
+| **Layout library** 布局库 | `/admin/layout-library` | 独立浏览全部 101 个区块与 6 套模板：搜索、分组筛选、预览图与介绍；模板卡片可一键带入创建向导（`?template=<id>`） |
 | **Build guide** 操作指南 | `/admin/guide` | 中文新手引导：创建页面 → 添加/拖拽布局 → 配置 Header Menu 并绑定页面 → 配置 Footer，附发布前检查清单与 FAQ |
 | **Menu guide** 菜单与页面绑定指南 | `/admin/menu-guide` | 独立菜单指引：先创建并发布页面 → 添加主菜单项 → 用 `/slug` 绑定页面 → 添加下拉子菜单 → CTA 按钮/保存/验证 → 页脚链接；附菜单结构示例、链接填写速查表、发布前检查清单与 FAQ |
 | Pages 页面列表 | `/admin/collections/pages` | 列表顶部横幅提供以上四个入口 |
@@ -174,8 +174,8 @@ npm run dev                   # http://localhost:3000
 
 ### 编辑页：Layout palette 抽屉与折叠摘要
 
-- **紧凑工具条**：`Page layout` 字段顶部是一条吸顶的 **Layout palette** 工具条（图标、`95 layouts` 徽标、提示文字、**+ Add layout** 按钮与 Layout library / Build guide 链接），不再像旧版那样占据大块页面空间；向下滚动长页面时工具条会停在文档操作栏下方，随时可以添加区块。
-- **右侧布局抽屉**：点击 **+ Add layout** 从右侧滑出 720px 宽的抽屉（移动端全屏），列出全部 95 个区块（3:2 预览图、中文名与英文名），支持中英文名称/简介/slug 搜索与 6 个分组筛选，卡片悬停显示 `+` 角标；支持 `Esc` 关闭、点击遮罩关闭、焦点管理与页面滚动锁定。
+- **紧凑工具条**：`Page layout` 字段顶部是一条吸顶的 **Layout palette** 工具条（图标、`101 layouts` 徽标、提示文字、**+ Add layout** 按钮与 Layout library / Build guide 链接），不再像旧版那样占据大块页面空间；向下滚动长页面时工具条会停在文档操作栏下方，随时可以添加区块。
+- **右侧布局抽屉**：点击 **+ Add layout** 从右侧滑出 720px 宽的抽屉（移动端全屏），列出全部 101 个区块（3:2 预览图、中文名与英文名），支持中英文名称/简介/slug 搜索与 6 个分组筛选，卡片悬停显示 `+` 角标；支持 `Esc` 关闭、点击遮罩关闭、焦点管理与页面滚动锁定。
 - **点击添加**：点击卡片即追加到布局末尾，抽屉自动关闭、Toast 提示并自动滚动到新行。
 - **拖拽插入**：按住抽屉中的卡片拖到页面布局区域（拖拽时抽屉自动隐藏露出页面），会出现青绿色插入线与目标高亮；在目标行上半部松开即插入到该行之前，下半部松开插入到该行之后（越过最后一行则追加到末尾）。
 - **行默认折叠 + 摘要**：每个区块行初始折叠，行头显示 `序号 · 区块类型 · 内容摘要`（如 `01 Hero banner · Quality you can trace`、`02 Feature grid · Our quality checkpoints`），摘要自动取该区块的主标题或首个子项，长页面也能一眼看清结构；面板右上角 **Collapse All / Show All** 可一键收起或展开全部行。
@@ -186,12 +186,12 @@ npm run dev                   # http://localhost:3000
 
 | 分组 | Group（后台英文标题） | 数量 | 代表区块 |
 |---|---|---:|---|
-| 首屏与横幅 | Heroes & banners | 9 | Hero banner、Hero carousel、Image hero、Video background hero、Image collage hero |
+| 首屏与横幅 | Heroes & banners | 10 | Hero banner、Tabbed hero、Hero carousel、Image hero、Video background hero、Image collage hero |
 | 内容与叙事 | Content & storytelling | 24 | Content section、Media + text rows、Bento grid、Timeline、Process wheel、Flip cards |
-| 产品与外贸工具 | Products & trade tools | 21 | Product spotlight、Container loading planner、Incoterms navigator、QC dashboard、Landed cost estimator |
-| 图片与视频 | Media & galleries | 12 | Gallery、Masonry gallery、Filterable gallery、Video gallery、Image hotspots、Horizontal showcase |
-| 口碑与公司 | Social proof & company | 18 | Testimonials、Logo cloud、Logo orbit、Team grid、Capability radar、Global offices & clocks |
-| 转化与工具 | Conversion & utilities | 11 | CTA banner、Split CTA、Inquiry form、Quote wizard、Sample kit builder、Cookie consent |
+| 产品与外贸工具 | Products & trade tools | 23 | Product spotlight、Container loading planner、Incoterms navigator、Compliance checker、Sailing schedule、Landed cost estimator |
+| 图片与视频 | Media & galleries | 13 | Gallery、Masonry gallery、Factory tour、Video gallery、Image hotspots、Horizontal showcase |
+| 口碑与公司 | Social proof & company | 19 | Testimonials、Logo cloud、Logo orbit、ESG dashboard、Team grid、Capability radar、Global offices & clocks |
+| 转化与工具 | Conversion & utilities | 12 | CTA banner、Split CTA、Inquiry form、Meeting scheduler、Quote wizard、Sample kit builder |
 
 > 分组标题与布局预览缩略图由 `Pages.ts` 中的 `withBlockPresentation()` 自动注入；分组标题为 `{ en, zh }` 双语对象，由 Payload 按后台界面语言解析（当前后台默认英文，显示英文分组名；在 `payload.config.ts` 配置后台 i18n 后可自动显示中文）。同一函数还通过区块的 `admin.components.Label` 注入 `BlockRowLabel`（注意：Payload 3.91 中 Blocks 使用 `Label`，Array 才使用 `RowLabel`），在编辑页行头渲染序号、区块名称与内容摘要。
 
@@ -216,9 +216,9 @@ npm run dev                   # http://localhost:3000
 
 ### Layout 布局预览图
 
-- **目录与注入**：`backend/src/blocks/blockPresentation.ts` 维护 95 个区块的 `{ group, alt }` 目录；`Pages.ts` 使用 `withBlockPresentation([...blocks])` 为每个区块自动注入 `admin.group` 与 `admin.images.thumbnail`（`{ url: '/block-previews/<slug>.svg', alt }`），**无需修改任何区块定义文件**。目录缺少某个已注册区块的元数据时会直接报错，避免漏配。
+- **目录与注入**：`backend/src/blocks/blockPresentation.ts` 维护 101 个区块的 `{ group, alt }` 目录；`Pages.ts` 使用 `withBlockPresentation([...blocks])` 为每个区块自动注入 `admin.group` 与 `admin.images.thumbnail`（`{ url: '/block-previews/<slug>.svg', alt }`），**无需修改任何区块定义文件**。目录缺少某个已注册区块的元数据时会直接报错，避免漏配。
 - **预览文件**：`backend/public/block-previews/<slug>.svg`，统一 600×400（3:2）、品牌色 navy / teal / sky / amber 的示意线框 + 迷你插画，用于传达版式结构，**并非真实页面截图**。
-- **生成器**：`backend/scripts/generate-block-previews.ts`（入口，校验目录与画面 slug 一一对应、写入 SVG 并清理过期文件）、`preview-kit.ts`（SVG 原语、色板与图案）、`art/*.ts`（按 6 个分组拆分的 95 个画面）、`preview-art.ts`（汇总）。重新生成：
+- **生成器**：`backend/scripts/generate-block-previews.ts`（入口，校验目录与画面 slug 一一对应、写入 SVG 并清理过期文件）、`preview-kit.ts`（SVG 原语、色板与图案）、`art/*.ts`（按 6 个分组拆分的 101 个画面）、`preview-art.ts`（汇总）。重新生成：
 
   ```bash
   cd backend
@@ -298,13 +298,13 @@ npm run dev                   # http://localhost:3000
 - **折叠行 + 内容摘要**：数组行默认折叠，行头显示 `序号 · 内容摘要`（如 `05 25+ · Years of experience`、`04 2022 · Global expansion`、`02 Products · /products`、`01 Quick links · 6 links`、`07 Catalog · /catalog`）；点击行头或箭头即可展开编辑。
 - **行内多列网格**：展开后行内子字段自动排成多列网格（嵌套数组、复选框、多行文本、上传/关联等字段独占整行），比原生纵向堆叠更紧凑；移动端自动降为单列。
 - **与原功能完全兼容**：拖拽排序、行右侧 `…` 菜单（上移 / 下移 / 下方插入 / 复制 / 粘贴 / 删除）、**Collapse All / Show All** 与文档保存校验均沿用 Payload 原生实现；Quick add 写入的是正常的表单状态，保存后与手动添加的行完全一致。新增的完整条目自动保持折叠，并记录到字段折叠偏好中。
-- **应用到其他数组**：在字段定义外包裹 `enhancedArray({ name, type: 'array', ... }, { compact: true, initCollapsed: true })` 即可；新增或移动组件后运行 `npm run generate:importmap` 并重启后端。当前未改造 95 个区块内部的数组字段。
+- **应用到其他数组**：在字段定义外包裹 `enhancedArray({ name, type: 'array', ... }, { compact: true, initCollapsed: true })` 即可；新增或移动组件后运行 `npm run generate:importmap` 并重启后端。当前未改造 101 个区块内部的数组字段。
 
 ---
 
 ## 区块目录
 
-完整目录（含 95 张预览图、slug、中文说明与英文 `alt` 描述）见 **[`docs/BLOCKS.md`](docs/BLOCKS.md)**。
+完整目录（含 101 张预览图、slug、中文说明与英文 `alt` 描述）见 **[`docs/BLOCKS.md`](docs/BLOCKS.md)**。
 
 | 分组 | 数量 | 分组内区块示例 |
 |---|---:|---|
@@ -324,7 +324,7 @@ foreign-trade-site/
 ├── backend/                              # Payload CMS 3 后端（:3001）
 │   ├── src/
 │   │   ├── app/(payload)/                # Payload 自动生成的 Admin + REST / GraphQL 路由；custom.scss 为 Page Builder 样式
-│   │   ├── blocks/                       # ★ 95 个页面区块定义 + blockPresentation.ts（分组/预览/行摘要）+ blockCatalog.ts（布局库目录）
+│   │   ├── blocks/                       # ★ 101 个页面区块定义 + blockPresentation.ts（分组/预览/行摘要）+ blockCatalog.ts（布局库目录）
 │   │   ├── collections/                  # Pages / Products / Categories / Inquiries / Media / Testimonials / Users
 │   │   ├── components/
 │   │   │   ├── AutoFillLogin.tsx         # 开发模式登录页自动填充
@@ -342,9 +342,9 @@ foreign-trade-site/
 │   │   ├── generate-block-previews.ts    # ★ 布局预览生成入口（npm run generate:previews）
 │   │   ├── patch-payload-root-layout.mjs # postinstall：为 Payload Admin 的 <body> 补 suppressHydrationWarning
 │   │   ├── preview-kit.ts                # SVG 原语、色板、图案与图标
-│   │   ├── preview-art.ts                # 汇总 95 个区块画面
+│   │   ├── preview-art.ts                # 汇总 101 个区块画面
 │   │   └── art/                          # 按 6 个分组拆分的预览画面绘制函数
-│   ├── public/block-previews/            # ★ 95 张 600×400（3:2）布局预览 SVG
+│   ├── public/block-previews/            # ★ 101 张 600×400（3:2）布局预览 SVG
 │   ├── media/                            # 上传的媒体文件（运行时生成，已 gitignore）
 │   ├── .env.example
 │   └── package.json
@@ -363,7 +363,7 @@ foreign-trade-site/
 │   ├── .env.example
 │   └── package.json
 ├── docs/
-│   ├── BLOCKS.md                         # ★ 95 个区块分组目录（含预览图与说明）
+│   ├── BLOCKS.md                         # ★ 101 个区块分组目录（含预览图与说明）
 │   └── screenshots/                      # README 截图（JPEG）
 ├── README.md
 └── LICENSE
@@ -380,7 +380,7 @@ foreign-trade-site/
 | `npm run dev` | 启动 Payload 开发服务器（`:3001`） |
 | `npm run postinstall` | `npm install` 后自动运行 `scripts/patch-payload-root-layout.mjs`：为 `@payloadcms/next` 的 Admin `<body>` 注入 `suppressHydrationWarning`（幂等），消除浏览器扩展导致的开发模式 hydration 误报 |
 | `npm run seed` | 重置并写入演示数据与管理员账号（⚠️ 清空 products / categories / testimonials / pages / media，并覆盖 Header Menu / Footer Global） |
-| `npm run generate:previews` | 按 `blockPresentation.ts` 重新生成 95 张区块布局预览 SVG |
+| `npm run generate:previews` | 按 `blockPresentation.ts` 重新生成 101 张区块布局预览 SVG |
 | `npm run generate:types` | 根据集合配置重新生成 `src/payload-types.ts` |
 | `npm run generate:importmap` | 重新生成 Admin importMap。新增/移动 `components/admin/*`、修改 `payload.config.ts` 的后台视图或区块组件路径后需执行（`importMap.js` 已提交），并重启后端 `npm run dev`（改 `payload.config.ts` 后必须重启） |
 | `npm run build` · `npm run start` | 生产构建 / 启动（`:3001`） |

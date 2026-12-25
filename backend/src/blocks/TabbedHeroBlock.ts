@@ -1,0 +1,61 @@
+import type { Block } from 'payload'
+
+export const TabbedHeroBlock: Block = {
+  slug: 'tabbed-hero',
+  labels: { singular: 'Tabbed product hero', plural: 'Tabbed product heroes' },
+  fields: [
+    { name: 'eyebrowEn', type: 'text', defaultValue: 'EXPORT-READY INDUSTRIAL SUPPLY' },
+    { name: 'eyebrowZh', type: 'text', defaultValue: '出口级工业供应' },
+    { name: 'autoRotate', type: 'checkbox', defaultValue: false },
+    { name: 'interval', type: 'number', defaultValue: 6, min: 3, max: 20 },
+    {
+      name: 'highlights',
+      type: 'array',
+      fields: [
+        { name: 'textEn', type: 'text', required: true },
+        { name: 'textZh', type: 'text' },
+        {
+          name: 'icon',
+          type: 'select',
+          defaultValue: 'check',
+          options: [
+            { label: 'Check', value: 'check' },
+            { label: 'Shield', value: 'shield' },
+            { label: 'Truck', value: 'truck' },
+            { label: 'Bolt', value: 'bolt' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'tabs',
+      type: 'array',
+      required: true,
+      minRows: 1,
+      maxRows: 5,
+      fields: [
+        { name: 'labelEn', type: 'text', required: true },
+        { name: 'labelZh', type: 'text' },
+        { name: 'kickerEn', type: 'text' },
+        { name: 'kickerZh', type: 'text' },
+        { name: 'titleEn', type: 'text', required: true },
+        { name: 'titleZh', type: 'text' },
+        { name: 'descriptionEn', type: 'textarea' },
+        { name: 'descriptionZh', type: 'textarea' },
+        { name: 'image', type: 'upload', relationTo: 'media' },
+        { name: 'statValue', type: 'text' },
+        { name: 'statLabelEn', type: 'text' },
+        { name: 'statLabelZh', type: 'text' },
+        { name: 'stat2Value', type: 'text' },
+        { name: 'stat2LabelEn', type: 'text' },
+        { name: 'stat2LabelZh', type: 'text' },
+        { name: 'linkLabelEn', type: 'text', defaultValue: 'Request a quote' },
+        { name: 'linkLabelZh', type: 'text', defaultValue: '获取报价' },
+        { name: 'linkHref', type: 'text', defaultValue: '/contact' },
+      ],
+    },
+    { name: 'secondaryLabelEn', type: 'text', defaultValue: 'Browse full catalogue' },
+    { name: 'secondaryLabelZh', type: 'text', defaultValue: '浏览全部产品' },
+    { name: 'secondaryHref', type: 'text', defaultValue: '/products' },
+  ],
+}

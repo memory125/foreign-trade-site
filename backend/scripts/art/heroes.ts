@@ -201,6 +201,47 @@ const flipWords: ArtFn = (ctx) => {
   return s
 }
 
+const tabbedHero: ArtFn = (ctx) => {
+  let s = R(0, 0, 600, 400, '#0b1a2e')
+  s += gridLines(0, 0, 600, 400, 26, '#ffffff', 0.05)
+  s += Cc(540, 60, 210, 'url(#rTeal)') + Cc(40, 380, 180, 'url(#rSky)')
+  // left copy
+  s += eyebrow(38, 74, C.mint, 34)
+  s += R(38, 96, 238, 22, '#ffffff', 7) + R(38, 128, 200, 22, '#ffffff', 7) + R(38, 160, 132, 22, 'url(#gMint)', 7)
+  s += lines(38, 204, [232, 190], { gap: 11, h: 5, fill: C.slate400, o: 0.8 })
+  const chips = [
+    { x: 38, w: 84 },
+    { x: 130, w: 92 },
+    { x: 230, w: 78 },
+  ]
+  chips.forEach((c) => {
+    s += pill(c.x, 244, c.w, 24, '#ffffff', 0.08, 'rgba(255,255,255,.18)') + icon('check', c.x + 14, 256, 10, C.mint, 2.4) + R(c.x + 24, 253, c.w - 38, 5, '#ffffff', 2.5, 0.8)
+  })
+  s += button(38, 290, 118, 34, 'primary') + button(166, 290, 104, 34, 'ghost')
+  // tabs over stage
+  const tabs = [
+    { x: 334, w: 64, active: true },
+    { x: 404, w: 76, active: false },
+    { x: 486, w: 62, active: false },
+  ]
+  tabs.forEach((t) => {
+    s += R(t.x, 54, t.w, 26, t.active ? 'url(#gTeal)' : '#ffffff', 13, t.active ? 1 : 0.08, t.active ? '' : 'stroke="#ffffff" stroke-opacity=".22"')
+    s += R(t.x + 14, 64.5, t.w - 28, 5, '#ffffff', 2.5, t.active ? 0.95 : 0.6)
+  })
+  // stage image
+  s += `<g filter="url(#lift)">${photo(ctx, 350, 94, 216, 232, 'foil', 'amber', 24)}</g>`
+  s += photoShade(ctx, 350, 94, 216, 232, 24)
+  s += pill(364, 108, 68, 22, '#0b1a2e', 0.55, 'rgba(255,255,255,.28)') + Cc(376, 119, 3.5, C.mint) + R(386, 116, 36, 5, '#ffffff', 2.5, 0.9)
+  // floating stat card
+  s += `<g filter="url(#lift)">${R(300, 254, 132, 78, '#ffffff', 18)}</g>`
+  s += iconBadge(324, 278, 13, 'shield', { bg: 'url(#gTeal)', size: 12 })
+  s += T(346, 284, 20, C.navy, '99.6%', 800) + R(314, 298, 92, 5, C.slate300, 2.5, 0.9) + R(314, 310, 62, 5, C.teal, 2.5, 0.75)
+  // dots
+  s += Cc(444, 352, 4, '#ffffff', 0.28) + Cc(460, 352, 4, C.mint) + Cc(476, 352, 4, '#ffffff', 0.28)
+  s += R(534, 348, 32, 6, '#ffffff', 3, 0.25)
+  return s
+}
+
 export const heroesArt: Record<string, ArtFn> = {
   hero,
   'hero-carousel': heroCarousel,
@@ -211,4 +252,5 @@ export const heroesArt: Record<string, ArtFn> = {
   countdown,
   'text-marquee': textMarquee,
   'flip-words': flipWords,
+  'tabbed-hero': tabbedHero,
 }
